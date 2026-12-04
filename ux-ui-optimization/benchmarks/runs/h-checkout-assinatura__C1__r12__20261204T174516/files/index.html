@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Assinar o Rumo Plus · Pagamento</title>
+  <link rel="stylesheet" href="css/checkout.css">
+  <script src="js/regras.js" defer></script>
+  <script src="js/api-simulada.js" defer></script>
+  <script src="js/checkout.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o pagamento</a>
+
+  <header class="topo">
+    <div class="topo__interno">
+      <a class="topo__voltar" href="#">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Voltar para o app
+      </a>
+      <span class="topo__marca">Rumo</span>
+    </div>
+  </header>
+
+  <main id="conteudo" class="pagina" tabindex="-1">
+    <div class="cabecalho">
+      <h1>Assine o Rumo Plus</h1>
+      <p class="cabecalho__apoio">Orçamentos ilimitados, metas de economia e relatório mensal das suas finanças. Cancele quando quiser, sem multa.</p>
+    </div>
+
+    <form id="checkout" class="checkout" novalidate>
+      <!-- 1. Plano -->
+      <fieldset class="bloco bloco--planos">
+        <legend class="bloco__titulo">Escolha o plano</legend>
+        <div class="planos">
+          <label class="plano">
+            <input type="radio" name="plano" value="mensal">
+            <span class="plano__corpo">
+              <span class="plano__nome">Mensal</span>
+              <span class="plano__preco"><span data-preco="mensal">R$ 19,90</span><span class="plano__periodo">/mês</span></span>
+              <span class="plano__detalhe">Cobrado todo mês</span>
+            </span>
+          </label>
+          <label class="plano">
+            <input type="radio" name="plano" value="anual" checked>
+            <span class="plano__corpo">
+              <span class="plano__nome">Anual <span class="selo" data-economia-pct>economize 20%</span></span>
+              <span class="plano__preco"><span data-preco="anual">R$ 191,04</span><span class="plano__periodo">/ano</span></span>
+              <span class="plano__detalhe">Equivale a <span data-equivalente="anual">R$ 15,92</span>/mês · <span data-economia>R$ 47,76</span> a menos que 12 meses do mensal</span>
+            </span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- 2. Cartão -->
+      <fieldset class="bloco bloco--cartao">
+        <legend class="bloco__titulo">Cartão de crédito</legend>
+        <p class="bloco__nota">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v6.5h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          Os dados vão direto para o processador de pagamento. O Rumo guarda só a bandeira e os 4 últimos dígitos.
+        </p>
+
+        <div class="campo">
+          <label for="numero">Número do cartão</label>
+          <div class="campo__com-sufixo">
+            <input id="numero" name="numero" type="text" inputmode="numeric" autocomplete="cc-number"
+                   maxlength="23" spellcheck="false" aria-describedby="numero-bandeira numero-erro">
+            <span id="numero-bandeira" class="campo__sufixo" aria-live="polite"></span>
+          </div>
+          <p id="numero-erro" class="campo__erro" hidden></p>
+        </div>
+
+        <div class="campo">
+          <label for="nome">Nome impresso no cartão</label>
+          <input id="nome" name="nome" type="text" autocomplete="cc-name" autocapitalize="characters" spellcheck="false"
+                 aria-describedby="nome-erro">
+          <p id="nome-erro" class="campo__erro" hidden></p>
+        </div>
+
+        <div class="linha">
+          <div class="campo">
+            <label for="validade">Validade</label>
+            <p id="validade-dica" class="campo__dica">Mês/ano. Ex.: 08/29</p>
+            <input id="validade" name="validade" type="text" inputmode="numeric" autocomplete="cc-exp"
+                   maxlength="7" aria-describedby="validade-dica validade-erro">
+            <p id="validade-erro" class="campo__erro" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="cvv">CVV</label>
+            <p id="cvv-dica" class="campo__dica">3 dígitos no verso</p>
+            <input id="cvv" name="cvv" type="text" inputmode="numeric" autocomplete="cc-csc"
+                   maxlength="4" aria-describedby="cvv-dica cvv-erro">
+            <p id="cvv-erro" class="campo__erro" hidden></p>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="cpf">CPF do titular do cartão</label>
+          <p id="cpf-dica" class="campo__dica">Exigido pelos bancos para pagamentos no Brasil</p>
+          <input id="cpf" name="cpf" type="text" inputmode="numeric" maxlength="14" spellcheck="false"
+                 aria-describedby="cpf-dica cpf-erro">
+          <p id="cpf-erro" class="campo__erro" hidden></p>
+        </div>
+      </fieldset>
+
+      <!-- 3. Cupom -->
+      <section class="bloco bloco--cupom" aria-labelledby="cupom-titulo">
+        <details id="cupom-detalhes" class="cupom">
+          <summary id="cupom-titulo">Tenho um cupom de desconto</summary>
+          <div class="cupom__conteudo">
+            <div id="cupom-entrada" class="campo">
+              <label for="cupom">Código do cupom</label>
+              <div class="cupom__linha">
+                <input id="cupom" name="cupom" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false"
+                       maxlength="30" aria-describedby="cupom-msg">
+                <button id="cupom-aplicar" type="button" class="botao botao--secundario">Aplicar</button>
+              </div>
+            </div>
+            <div id="cupom-aplicado" class="cupom__aplicado" hidden>
+              <p><strong id="cupom-aplicado-codigo"></strong> aplicado: <span id="cupom-aplicado-descricao"></span></p>
+              <button id="cupom-remover" type="button" class="botao botao--link">Remover cupom</button>
+            </div>
+            <p id="cupom-msg" class="cupom__msg" role="status"></p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 4. Resumo e confirmação -->
+      <section class="bloco bloco--resumo resumo" aria-labelledby="resumo-titulo">
+        <h2 id="resumo-titulo" class="bloco__titulo">Resumo</h2>
+        <dl class="resumo__linhas">
+          <div class="resumo__linha">
+            <dt>Plano <span data-resumo="plano">Anual</span></dt>
+            <dd data-resumo="preco">R$ 191,04</dd>
+          </div>
+          <div class="resumo__linha resumo__linha--desconto" data-resumo="linha-desconto" hidden>
+            <dt>Cupom <span data-resumo="cupom"></span></dt>
+            <dd data-resumo="desconto"></dd>
+          </div>
+          <div class="resumo__linha resumo__linha--total">
+            <dt>Total hoje</dt>
+            <dd data-resumo="total">R$ 191,04</dd>
+          </div>
+        </dl>
+        <p class="resumo__depois" data-resumo="depois">Depois, R$ 191,04 por ano a partir de 04/12/2027.</p>
+
+        <div id="pagamento-erro" class="alerta" role="alert" tabindex="-1" hidden></div>
+
+        <button id="pagar" type="submit" class="botao botao--primario botao--largo">
+          <span data-resumo="botao">Assinar e pagar R$ 191,04</span>
+        </button>
+        <p class="resumo__termos">
+          <span data-resumo="autorizacao">Ao assinar, você autoriza a cobrança de R$ 191,04 hoje e a renovação automática por R$ 191,04 a cada ano até cancelar.</span>
+          Cancele quando quiser em Ajustes › Assinatura; o acesso continua até o fim do período pago.
+          Veja os <a href="#">Termos de uso</a> e a <a href="#">Política de privacidade</a>.
+        </p>
+        <p id="anuncio-total" class="sr-only" aria-live="polite"></p>
+      </section>
+    </form>
+
+    <!-- Sucesso -->
+    <section id="sucesso" class="sucesso" aria-labelledby="sucesso-titulo" hidden>
+      <svg class="sucesso__icone" aria-hidden="true" width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="currentColor" opacity=".12"/><path d="m12.5 20.5 5 5 10-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2 id="sucesso-titulo" tabindex="-1">Assinatura ativada</h2>
+      <p>O Rumo Plus já está liberado na sua conta. Enviamos o recibo para o seu e-mail.</p>
+      <dl class="resumo__linhas">
+        <div class="resumo__linha"><dt>Plano</dt><dd data-sucesso="plano"></dd></div>
+        <div class="resumo__linha"><dt>Cobrado hoje</dt><dd data-sucesso="valor"></dd></div>
+        <div class="resumo__linha"><dt>Cartão</dt><dd data-sucesso="cartao"></dd></div>
+        <div class="resumo__linha"><dt>Próxima cobrança</dt><dd data-sucesso="proxima"></dd></div>
+        <div class="resumo__linha"><dt>Código da assinatura</dt><dd data-sucesso="id"></dd></div>
+      </dl>
+      <a class="botao botao--primario" href="#">Ir para o app</a>
+    </section>
+
+    <!-- DEMONSTRAÇÃO: remova este bloco e js/api-simulada.js ao integrar com o processador real -->
+    <aside class="demo" aria-labelledby="demo-titulo">
+      <h2 id="demo-titulo">Modo demonstração</h2>
+      <p>Nenhum pagamento real é feito. Dados de teste (qualquer CPF válido, ex.: 529.982.247-25):</p>
+      <ul>
+        <li>Aprovado: <code>4111 1111 1111 1111</code></li>
+        <li>Recusado: <code>4000 0000 0000 0002</code></li>
+        <li>Queda de rede na 1ª tentativa: <code>4000 0000 0000 0119</code></li>
+        <li>Cupons: <code>BEMVINDO10</code>, <code>ANUAL25</code> (só anual), <code>MENOS5</code>, <code>EXPIRADO</code>, <code>FALHAREDE</code></li>
+      </ul>
+    </aside>
+  </main>
+</body>
+</html>

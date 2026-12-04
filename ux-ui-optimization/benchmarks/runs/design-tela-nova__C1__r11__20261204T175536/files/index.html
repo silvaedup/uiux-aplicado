@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b5e6b">
+  <title>Comunicar sinistro | Sua Seguradora</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o formulário</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <span class="brand" aria-label="Sua Seguradora">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm0 2.2 6 2.2V11c0 3.9-2.5 7.4-6 8.8-3.5-1.4-6-4.9-6-8.8V6.4l6-2.2Z"/></svg>
+        Sua Seguradora
+      </span>
+      <a class="help-link" href="tel:08000000000">Ajuda 24h: 0800 000 0000</a>
+    </div>
+  </header>
+
+  <main id="conteudo" class="page">
+    <!-- ===== Formulário ===== -->
+    <section id="tela-form" aria-labelledby="titulo">
+      <h1 id="titulo">Comunicar sinistro</h1>
+      <p class="lead">Conte o que aconteceu e envie fotos. Depois do envio você recebe um número de protocolo para acompanhar o atendimento.</p>
+
+      <div class="notice" role="note">
+        <strong>Alguém se feriu ou há risco agora?</strong>
+        Ligue primeiro para 192 (SAMU) ou 193 (Bombeiros). Você pode preencher este formulário depois.
+      </div>
+
+      <!-- Resumo de erros: aparece só após tentativa de envio -->
+      <div id="resumo-erros" class="error-summary" tabindex="-1" hidden>
+        <h2>Corrija <span id="resumo-qtd"></span> para enviar</h2>
+        <ul id="resumo-lista"></ul>
+      </div>
+
+      <form id="form-sinistro" action="/api/sinistros" method="post" enctype="multipart/form-data" novalidate>
+
+        <!-- 1. Dados do segurado -->
+        <fieldset class="card">
+          <legend><span class="card__title">Seus dados</span></legend>
+
+          <div class="field">
+            <label for="nome">Nome completo</label>
+            <input id="nome" name="nome" type="text" autocomplete="name" required>
+          </div>
+
+          <div class="field">
+            <label for="cpf">CPF</label>
+            <p class="hint" id="cpf-dica">Somente números ou com pontos. Ex.: 123.456.789-09</p>
+            <input id="cpf" name="cpf" type="text" inputmode="numeric" autocomplete="off" maxlength="14" aria-describedby="cpf-dica" required>
+          </div>
+
+          <div class="field">
+            <label for="apolice">Número da apólice <span class="opt">(opcional)</span></label>
+            <p class="hint" id="apolice-dica">Está no e-mail de contratação ou no app. Se não tiver, localizamos pelo CPF.</p>
+            <input id="apolice" name="apolice" type="text" inputmode="numeric" autocomplete="off" aria-describedby="apolice-dica">
+          </div>
+
+          <div class="field">
+            <label for="celular">Celular com DDD</label>
+            <p class="hint" id="celular-dica">Vamos ligar ou mandar mensagem para este número. Ex.: (11) 98765-4321</p>
+            <input id="celular" name="celular" type="tel" autocomplete="tel-national" maxlength="15" aria-describedby="celular-dica" required>
+          </div>
+
+          <div class="field">
+            <label for="email">E-mail</label>
+            <p class="hint" id="email-dica">O protocolo e as atualizações chegam aqui.</p>
+            <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-dica" required>
+          </div>
+        </fieldset>
+
+        <!-- 2. O que aconteceu -->
+        <fieldset class="card">
+          <legend><span class="card__title">O que aconteceu</span></legend>
+
+          <fieldset class="field" id="tipo-grupo">
+            <legend class="label">Tipo de sinistro</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="tipo" value="colisao" required><span>Colisão ou batida</span></label>
+              <label class="choice"><input type="radio" name="tipo" value="roubo-furto"><span>Roubo ou furto</span></label>
+              <label class="choice"><input type="radio" name="tipo" value="vidros"><span>Vidros, faróis ou retrovisores</span></label>
+              <label class="choice"><input type="radio" name="tipo" value="incendio"><span>Incêndio</span></label>
+              <label class="choice"><input type="radio" name="tipo" value="alagamento"><span>Alagamento ou enchente</span></label>
+              <label class="choice"><input type="radio" name="tipo" value="danos-eletricos"><span>Danos elétricos</span></label>
+              <label class="choice"><input type="radio" name="tipo" value="outro"><span>Outro</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field" id="campo-bo" hidden>
+            <label for="bo">Número do boletim de ocorrência <span class="opt">(opcional)</span></label>
+            <p class="hint" id="bo-dica">Em roubo ou furto o B.O. é necessário para a indenização. Se ainda não fez, pode enviar depois.</p>
+            <input id="bo" name="bo" type="text" autocomplete="off" aria-describedby="bo-dica">
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="data">Data</label>
+              <input id="data" name="data" type="date" required>
+            </div>
+            <div class="field">
+              <label for="hora">Hora aprox. <span class="opt">(opcional)</span></label>
+              <input id="hora" name="hora" type="time">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="local">Local</label>
+            <p class="hint" id="local-dica">Rua e número, ou um ponto de referência, e a cidade.</p>
+            <input id="local" name="local" type="text" autocomplete="off" aria-describedby="local-dica" required>
+          </div>
+        </fieldset>
+
+        <!-- 3. Descrição -->
+        <fieldset class="card">
+          <legend><span class="card__title">Descrição</span></legend>
+          <div class="field">
+            <label for="descricao">Conte com suas palavras o que aconteceu</label>
+            <p class="hint" id="descricao-dica">Ajuda a análise: como aconteceu, o que foi danificado e se havia outras pessoas ou veículos envolvidos.</p>
+            <textarea id="descricao" name="descricao" rows="6" minlength="30" maxlength="2000" aria-describedby="descricao-dica descricao-contador" required></textarea>
+            <p class="counter" id="descricao-contador" aria-live="polite">0 de 2000 caracteres</p>
+          </div>
+        </fieldset>
+
+        <!-- 4. Fotos -->
+        <fieldset class="card">
+          <legend><span class="card__title">Fotos <span class="opt">(opcional, mas acelera a análise)</span></span></legend>
+          <ul class="tips">
+            <li>Uma foto geral, mostrando o local ou o bem inteiro</li>
+            <li>Fotos de perto de cada dano</li>
+            <li>Placa do veículo ou documentos, se houver</li>
+          </ul>
+
+          <div class="field">
+            <input class="sr-only" id="fotos" name="fotos" type="file" accept="image/*" multiple aria-describedby="fotos-dica">
+            <label for="fotos" class="upload">
+              <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path fill="currentColor" d="M9 3 7.2 5H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9Zm3 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
+              <span class="upload__title">Tirar foto ou escolher da galeria</span>
+              <span class="upload__meta" id="fotos-dica">Até 10 fotos, de até 10 MB cada (JPG, PNG ou HEIC)</span>
+            </label>
+          </div>
+
+          <p class="photo-count" id="fotos-status" role="status" aria-live="polite"></p>
+          <ul class="photos" id="fotos-lista" aria-label="Fotos adicionadas"></ul>
+        </fieldset>
+
+        <!-- 5. Declaração -->
+        <div class="card card--plain">
+          <div class="field">
+            <label class="check">
+              <input type="checkbox" id="declaracao" name="declaracao" required>
+              <span>Declaro que as informações são verdadeiras e autorizo o uso dos meus dados para análise deste sinistro, conforme a <a href="/privacidade" target="_blank" rel="noopener">política de privacidade<span class="sr-only"> (abre em nova aba)</span></a>.</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Erro de envio (rede/servidor) -->
+        <div id="erro-envio" class="alert alert--error" role="alert" hidden>
+          <p><strong>Não conseguimos enviar seu comunicado.</strong> Confira a internet e tente de novo. O que você preencheu continua aqui.</p>
+        </div>
+
+        <div class="submit-bar">
+          <button type="submit" class="btn btn--primary" id="btn-enviar">
+            <span class="btn__label">Enviar comunicado</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== Sucesso ===== -->
+    <section id="tela-sucesso" class="success" aria-labelledby="sucesso-titulo" tabindex="-1" hidden>
+      <div class="success__icon" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="m9.6 16.2-4.2-4.2-1.4 1.4 5.6 5.6 10-10-1.4-1.4z"/></svg>
+      </div>
+      <h1 id="sucesso-titulo">Comunicado enviado</h1>
+      <p>Seu número de protocolo é</p>
+      <p class="protocol" id="protocolo"></p>
+      <p>Enviamos uma cópia para <strong id="sucesso-email"></strong>.</p>
+
+      <h2>O que acontece agora</h2>
+      <ol class="steps">
+        <li>Um analista confere as informações e as fotos.</li>
+        <li>Entramos em contato pelo celular informado se precisarmos de mais algum documento.</li>
+        <li>Você acompanha cada etapa pelo protocolo, no app ou pelo 0800 000 0000.</li>
+      </ol>
+      <a class="btn btn--secondary" href="/">Voltar ao início</a>
+    </section>
+  </main>
+</body>
+</html>

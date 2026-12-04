@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Assinar o Centavo Plus · Pagamento</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-inner">
+      <a class="marca" href="#" aria-label="Centavo, voltar ao app">
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="13" fill="var(--brand)"/><path d="M18.5 10.2a6 6 0 1 0 0 7.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M14 6v3M14 19v3" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span>Centavo</span>
+      </a>
+      <p class="seguro">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M4 7V5a4 4 0 0 1 8 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="2.5" y="7" width="11" height="8" rx="1.5" fill="currentColor"/></svg>
+        Pagamento criptografado
+      </p>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ====== Checkout ====== -->
+    <div id="checkout">
+      <div class="intro">
+        <h1>Assine o Centavo Plus</h1>
+        <p class="sub">Contas e cartões ilimitados, metas de economia e relatório mensal por categoria.</p>
+      </div>
+
+      <form id="form-checkout" class="grade" novalidate>
+        <div class="coluna-principal">
+          <div id="resumo-erros" class="resumo-erros" tabindex="-1" hidden>
+            <h2 id="resumo-erros-titulo">Corrija para continuar:</h2>
+            <ul></ul>
+          </div>
+
+          <!-- Plano -->
+          <fieldset class="bloco">
+            <legend><span class="legenda">Escolha o plano</span></legend>
+            <div class="planos">
+              <label class="plano">
+                <input type="radio" name="plano" value="mensal" checked>
+                <span class="plano-corpo">
+                  <span class="plano-nome">Mensal</span>
+                  <span class="plano-preco"><strong data-preco="mensal">R$ 19,90</strong> por mês</span>
+                  <span class="plano-nota">Sem fidelidade. Cancele quando quiser.</span>
+                </span>
+              </label>
+              <label class="plano">
+                <input type="radio" name="plano" value="anual">
+                <span class="plano-corpo">
+                  <span class="plano-nome">Anual <span class="selo" data-economia>Economize R$ 58,90</span></span>
+                  <span class="plano-preco"><strong data-preco="anual">R$ 179,90</strong> por ano</span>
+                  <span class="plano-nota" data-equivalente>Equivale a R$ 14,99 por mês, pago de uma vez.</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Cartão -->
+          <fieldset class="bloco" id="bloco-cartao">
+            <legend><span class="legenda">Cartão de crédito</span></legend>
+            <p class="nota-bloco">Todos os campos são obrigatórios.</p>
+
+            <div class="campo">
+              <label for="numero">Número do cartão</label>
+              <div class="com-adorno">
+                <input id="numero" name="numero" type="text" inputmode="numeric" autocomplete="cc-number"
+                       maxlength="23" spellcheck="false" aria-describedby="numero-dica">
+                <span class="bandeira" id="bandeira" aria-hidden="true"></span>
+              </div>
+              <p class="dica" id="numero-dica">Visa, Mastercard, Elo, American Express ou Hipercard. <span id="bandeira-texto"></span></p>
+            </div>
+
+            <div class="campo">
+              <label for="nome">Nome impresso no cartão</label>
+              <input id="nome" name="nome" type="text" autocomplete="cc-name" autocapitalize="characters" spellcheck="false">
+            </div>
+
+            <div class="linha-2">
+              <div class="campo">
+                <label for="validade">Validade</label>
+                <input id="validade" name="validade" type="text" inputmode="numeric" autocomplete="cc-exp"
+                       maxlength="7" aria-describedby="validade-dica">
+                <p class="dica" id="validade-dica">Mês e ano. Ex.: 08/29</p>
+              </div>
+              <div class="campo">
+                <label for="cvv">Código de segurança</label>
+                <input id="cvv" name="cvv" type="text" inputmode="numeric" autocomplete="cc-csc"
+                       maxlength="4" aria-describedby="cvv-dica">
+                <p class="dica" id="cvv-dica">3 dígitos no verso (Amex: 4 na frente).</p>
+              </div>
+            </div>
+
+            <div class="campo">
+              <label for="cpf">CPF do titular do cartão</label>
+              <input id="cpf" name="cpf" type="text" inputmode="numeric" autocomplete="off"
+                     maxlength="14" aria-describedby="cpf-dica">
+              <p class="dica" id="cpf-dica">A operadora de pagamento usa para confirmar o titular. Com ou sem pontos.</p>
+            </div>
+          </fieldset>
+        </div>
+
+        <!-- Resumo / extrato -->
+        <aside class="coluna-resumo" aria-labelledby="resumo-titulo">
+          <div class="extrato">
+            <h2 id="resumo-titulo">Resumo</h2>
+
+            <dl class="linhas" id="linhas">
+              <div class="linha">
+                <dt>Plano <span id="r-plano">Mensal</span></dt>
+                <dd id="r-subtotal">R$ 19,90</dd>
+              </div>
+              <div class="linha desconto" id="r-linha-desconto" hidden>
+                <dt>Cupom <span id="r-cupom"></span></dt>
+                <dd id="r-desconto"></dd>
+              </div>
+              <div class="linha total">
+                <dt>Total hoje</dt>
+                <dd id="r-total">R$ 19,90</dd>
+              </div>
+            </dl>
+            <p class="vivo" id="anuncio-total" aria-live="polite"></p>
+
+            <p class="renovacao" id="r-renovacao">Depois, R$ 19,90 por mês, cobrado automaticamente a partir de —.</p>
+
+            <!-- Cupom -->
+            <div class="cupom">
+              <button type="button" class="link-btn" id="abrir-cupom" aria-expanded="false" aria-controls="cupom-painel">
+                Tenho um cupom de desconto
+              </button>
+              <div id="cupom-painel" hidden>
+                <label for="cupom">Cupom de desconto <span class="opcional">(opcional)</span></label>
+                <div class="cupom-linha">
+                  <input id="cupom" name="cupom" type="text" autocomplete="off" autocapitalize="characters"
+                         spellcheck="false" maxlength="30" aria-describedby="cupom-status">
+                  <button type="button" class="btn-sec" id="aplicar-cupom">Aplicar</button>
+                </div>
+                <p id="cupom-status" class="cupom-status" role="status"></p>
+              </div>
+              <div id="cupom-aplicado" class="cupom-aplicado" hidden>
+                <p><span class="chip" id="cupom-chip"></span> <span id="cupom-descricao"></span></p>
+                <button type="button" class="link-btn" id="remover-cupom">Remover cupom</button>
+              </div>
+            </div>
+
+            <div id="erro-pagamento" class="alerta-erro" role="alert" hidden></div>
+
+            <button type="submit" class="btn-pri" id="btn-assinar">
+              <span class="btn-rotulo">Assinar e pagar R$ 19,90</span>
+            </button>
+            <p class="miudo">Ao assinar, você concorda com os <a href="#">Termos de uso</a> e autoriza a cobrança recorrente no cartão informado. O Centavo não guarda o número do cartão: ele vai direto para a operadora de pagamento.</p>
+          </div>
+        </aside>
+      </form>
+    </div>
+
+    <!-- ====== Confirmação ====== -->
+    <section id="confirmacao" class="confirmacao" hidden aria-labelledby="conf-titulo">
+      <svg aria-hidden="true" class="conf-icone" width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="var(--success-soft)"/><path d="M14 24.5l7 7 13-14" fill="none" stroke="var(--success)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h1 id="conf-titulo" tabindex="-1">Assinatura ativa</h1>
+      <p>Você já pode usar tudo do Centavo Plus. Enviamos o comprovante para o seu e-mail.</p>
+      <dl class="linhas conf-linhas">
+        <div class="linha"><dt>Plano</dt><dd id="c-plano"></dd></div>
+        <div class="linha"><dt>Valor cobrado</dt><dd id="c-valor"></dd></div>
+        <div class="linha"><dt>Cartão</dt><dd id="c-cartao"></dd></div>
+        <div class="linha"><dt>Próxima cobrança</dt><dd id="c-proxima"></dd></div>
+        <div class="linha"><dt>Código da assinatura</dt><dd id="c-id" class="mono"></dd></div>
+      </dl>
+      <a class="btn-pri" href="#">Ir para o painel</a>
+    </section>
+  </main>
+
+  <script src="checkout-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

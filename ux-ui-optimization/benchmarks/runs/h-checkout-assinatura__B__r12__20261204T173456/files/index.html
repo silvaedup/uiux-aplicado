@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assinar o Rumo Premium · Checkout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Rumo, voltar ao app">
+      <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+      Rumo
+    </a>
+    <span class="secure">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Pagamento seguro
+    </span>
+  </header>
+
+  <main class="page" id="checkout">
+    <h1>Assine o Rumo Premium</h1>
+    <p class="lead">Metas ilimitadas, conexão automática com seus bancos e relatórios mensais. Cancele quando quiser, direto no app.</p>
+
+    <form id="checkout-form" class="layout" novalidate>
+      <div class="col-main">
+        <div id="error-summary" class="error-summary" role="alert" tabindex="-1" hidden></div>
+
+        <!-- 1. Plano -->
+        <fieldset class="section">
+          <legend class="section-title">Escolha o plano</legend>
+          <div class="plans">
+            <label class="plan">
+              <input type="radio" name="plan" value="monthly">
+              <span class="plan-body">
+                <span class="plan-name">Mensal</span>
+                <span class="plan-price"><strong>R$&nbsp;19,90</strong>/mês</span>
+                <span class="plan-note">Cobrado todo mês</span>
+              </span>
+            </label>
+            <label class="plan">
+              <input type="radio" name="plan" value="annual" checked>
+              <span class="plan-body">
+                <span class="plan-name">Anual <span class="badge">Economize 25%</span></span>
+                <span class="plan-price"><strong>R$&nbsp;14,92</strong>/mês</span>
+                <span class="plan-note">R$&nbsp;179,00 cobrados uma vez por ano</span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- 2. Cartão -->
+        <fieldset class="section">
+          <legend class="section-title">Dados do cartão de crédito</legend>
+
+          <div class="field">
+            <label for="card-number">Número do cartão</label>
+            <div class="input-wrap">
+              <input id="card-number" name="cardNumber" inputmode="numeric" autocomplete="cc-number"
+                     aria-describedby="card-number-error" maxlength="23" placeholder="0000 0000 0000 0000">
+              <span id="card-brand" class="card-brand" aria-live="polite"></span>
+            </div>
+            <p class="field-error" id="card-number-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="card-name">Nome impresso no cartão</label>
+            <input id="card-name" name="cardName" autocomplete="cc-name" autocapitalize="characters"
+                   aria-describedby="card-name-error" spellcheck="false">
+            <p class="field-error" id="card-name-error"></p>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="card-exp">Validade <span class="hint">MM/AA</span></label>
+              <input id="card-exp" name="cardExp" inputmode="numeric" autocomplete="cc-exp"
+                     aria-describedby="card-exp-error" maxlength="5" placeholder="MM/AA">
+              <p class="field-error" id="card-exp-error"></p>
+            </div>
+            <div class="field">
+              <label for="card-cvv">Código de segurança <span class="hint" id="cvv-hint">3 dígitos no verso</span></label>
+              <input id="card-cvv" name="cardCvv" inputmode="numeric" autocomplete="cc-csc"
+                     aria-describedby="cvv-hint card-cvv-error" maxlength="4">
+              <p class="field-error" id="card-cvv-error"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="cpf">CPF do titular</label>
+            <input id="cpf" name="cpf" inputmode="numeric" autocomplete="off"
+                   aria-describedby="cpf-hint cpf-error" maxlength="14" placeholder="000.000.000-00">
+            <p class="hint-line" id="cpf-hint">Exigido pela operadora para emitir a nota fiscal.</p>
+            <p class="field-error" id="cpf-error"></p>
+          </div>
+        </fieldset>
+      </div>
+
+      <!-- 3. Resumo + cupom -->
+      <aside class="col-side" aria-labelledby="summary-title">
+        <div class="receipt">
+          <h2 id="summary-title" class="section-title">Resumo da assinatura</h2>
+
+          <dl class="lines" aria-live="polite">
+            <div class="line"><dt id="sum-plan">Plano Anual</dt><dd id="sum-base">R$&nbsp;179,00</dd></div>
+            <div class="line discount" id="sum-discount-row" hidden>
+              <dt id="sum-discount-label">Cupom</dt><dd id="sum-discount">−R$&nbsp;0,00</dd>
+            </div>
+            <div class="line total"><dt>Total hoje</dt><dd id="sum-total">R$&nbsp;179,00</dd></div>
+          </dl>
+          <p class="renewal" id="sum-renewal"></p>
+
+          <div class="coupon">
+            <div id="coupon-form-area">
+              <label for="coupon">Cupom de desconto <span class="hint">opcional</span></label>
+              <div class="coupon-row">
+                <input id="coupon" name="coupon" autocomplete="off" autocapitalize="characters"
+                       spellcheck="false" aria-describedby="coupon-msg">
+                <button type="button" class="btn-secondary" id="coupon-apply">Aplicar</button>
+              </div>
+            </div>
+            <div id="coupon-applied" class="coupon-applied" hidden>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              <span id="coupon-applied-text"></span>
+              <button type="button" class="link-btn" id="coupon-remove">Remover</button>
+            </div>
+            <p id="coupon-msg" class="coupon-msg" aria-live="polite"></p>
+          </div>
+
+          <button type="submit" class="btn-primary" id="submit-btn">
+            <span class="btn-label">Assinar e pagar R$&nbsp;179,00</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+          <p class="fine">Ao assinar, você concorda com os <a href="#">Termos de uso</a>. A renovação é automática; cancele quando quiser em Ajustes › Assinatura, sem multa.</p>
+        </div>
+      </aside>
+    </form>
+  </main>
+
+  <!-- Sucesso -->
+  <main class="page success" id="success" tabindex="-1" hidden>
+    <div class="success-card">
+      <svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+      <h1>Assinatura ativa</h1>
+      <p id="success-text"></p>
+      <a class="btn-primary" href="#">Abrir o Rumo</a>
+    </div>
+  </main>
+
+  <script src="checkout.js"></script>
+</body>
+</html>

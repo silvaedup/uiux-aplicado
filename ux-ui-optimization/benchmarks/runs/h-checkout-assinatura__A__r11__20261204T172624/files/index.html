@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assinar Premium · Granix</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#" class="logo" aria-label="Granix, página inicial">
+      <span class="logo-mark" aria-hidden="true">G</span> Granix
+    </a>
+    <span class="secure-badge">
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      Pagamento seguro
+    </span>
+  </header>
+
+  <main class="checkout">
+    <form id="checkout-form" class="checkout-form" novalidate>
+      <h1>Assine o Granix Premium</h1>
+      <p class="lead">Orçamentos ilimitados, sincronização com seus bancos e relatórios mensais. Cancele quando quiser.</p>
+
+      <!-- 1. Plano -->
+      <fieldset class="section">
+        <legend><span class="step">1</span> Escolha seu plano</legend>
+
+        <div class="plans">
+          <label class="plan">
+            <input type="radio" name="plan" value="monthly">
+            <span class="plan-body">
+              <span class="plan-name">Mensal</span>
+              <span class="plan-price"><strong>R$ 19,90</strong>/mês</span>
+              <span class="plan-note">Cobrado todo mês</span>
+            </span>
+          </label>
+
+          <label class="plan">
+            <input type="radio" name="plan" value="annual" checked>
+            <span class="plan-body">
+              <span class="plan-tag">Economize 20%</span>
+              <span class="plan-name">Anual</span>
+              <span class="plan-price"><strong>R$ 15,92</strong>/mês</span>
+              <span class="plan-note">R$ 191,04 cobrados uma vez por ano</span>
+            </span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- 2. Cartão -->
+      <fieldset class="section">
+        <legend><span class="step">2</span> Dados do cartão</legend>
+
+        <div class="field">
+          <label for="card-number">Número do cartão</label>
+          <div class="input-icon">
+            <input id="card-number" name="cardNumber" inputmode="numeric" autocomplete="cc-number"
+                   placeholder="0000 0000 0000 0000" maxlength="23" aria-describedby="card-number-error">
+            <span id="card-brand" class="card-brand" aria-live="polite"></span>
+          </div>
+          <p class="error" id="card-number-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="card-name">Nome impresso no cartão</label>
+          <input id="card-name" name="cardName" autocomplete="cc-name" placeholder="Como aparece no cartão"
+                 aria-describedby="card-name-error">
+          <p class="error" id="card-name-error"></p>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="card-expiry">Validade</label>
+            <input id="card-expiry" name="cardExpiry" inputmode="numeric" autocomplete="cc-exp"
+                   placeholder="MM/AA" maxlength="5" aria-describedby="card-expiry-error">
+            <p class="error" id="card-expiry-error"></p>
+          </div>
+          <div class="field">
+            <label for="card-cvv">CVV</label>
+            <input id="card-cvv" name="cardCvv" inputmode="numeric" autocomplete="cc-csc"
+                   placeholder="123" maxlength="4" aria-describedby="card-cvv-error">
+            <p class="error" id="card-cvv-error"></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="cpf">CPF do titular</label>
+          <input id="cpf" name="cpf" inputmode="numeric" placeholder="000.000.000-00" maxlength="14"
+                 aria-describedby="cpf-error">
+          <p class="error" id="cpf-error"></p>
+        </div>
+      </fieldset>
+
+      <!-- 3. Cupom -->
+      <fieldset class="section">
+        <legend><span class="step">3</span> Cupom de desconto <span class="optional">(opcional)</span></legend>
+        <div class="coupon">
+          <input id="coupon" name="coupon" placeholder="Digite seu cupom" autocomplete="off"
+                 aria-label="Código do cupom" aria-describedby="coupon-msg">
+          <button type="button" id="coupon-apply" class="btn btn-secondary">Aplicar</button>
+        </div>
+        <p class="coupon-msg" id="coupon-msg" aria-live="polite"></p>
+      </fieldset>
+    </form>
+
+    <!-- Resumo -->
+    <aside class="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">Resumo</h2>
+      <dl class="summary-lines">
+        <div><dt id="sum-plan-label">Plano Anual</dt><dd id="sum-subtotal">R$ 191,04</dd></div>
+        <div id="sum-discount-row" class="discount" hidden><dt id="sum-discount-label">Cupom</dt><dd id="sum-discount">− R$ 0,00</dd></div>
+        <div class="total"><dt>Total hoje</dt><dd id="sum-total">R$ 191,04</dd></div>
+      </dl>
+      <p class="renewal" id="sum-renewal"></p>
+
+      <button type="submit" form="checkout-form" id="submit-btn" class="btn btn-primary">
+        <span class="btn-label">Assinar agora</span>
+        <span class="spinner" aria-hidden="true"></span>
+      </button>
+      <p class="form-error" id="form-error" role="alert"></p>
+
+      <ul class="perks">
+        <li>7 dias de garantia: não gostou, devolvemos tudo</li>
+        <li>Cancele a qualquer momento pelo app</li>
+        <li>Seus dados de cartão são criptografados</li>
+      </ul>
+    </aside>
+  </main>
+
+  <!-- Sucesso -->
+  <div class="success" id="success" hidden>
+    <div class="success-card" role="dialog" aria-modal="true" aria-labelledby="success-title" tabindex="-1">
+      <div class="success-icon" aria-hidden="true">✓</div>
+      <h2 id="success-title">Assinatura confirmada!</h2>
+      <p id="success-text"></p>
+      <a href="#" class="btn btn-primary">Ir para o app</a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

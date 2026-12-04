@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assinar o Saldo Claro Plus · Checkout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="#" aria-label="Saldo Claro, voltar ao app">
+      <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28"><rect width="28" height="28" rx="8" fill="currentColor"/><path d="M8 18.5l4.5-4.5 3 3L21 11.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Saldo Claro
+    </a>
+    <p class="seguro">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      Pagamento criptografado
+    </p>
+  </header>
+
+  <main id="conteudo">
+    <form id="checkout" class="checkout" novalidate>
+      <div class="coluna-principal">
+        <h1>Assine o Saldo Claro Plus</h1>
+        <p class="lead">Contas ilimitadas, metas com alerta e relatórios mensais. Cancele quando quiser em Configurações › Assinatura.</p>
+
+        <fieldset class="bloco">
+          <legend><h2>1. Escolha o plano</h2></legend>
+          <div class="planos">
+            <label class="plano">
+              <input type="radio" name="plano" value="mensal">
+              <span class="plano-corpo">
+                <span class="plano-nome">Mensal</span>
+                <span class="plano-preco"><strong>R$ 19,90</strong> por mês</span>
+                <span class="plano-nota">Cobrado todo mês</span>
+              </span>
+            </label>
+            <label class="plano">
+              <input type="radio" name="plano" value="anual" checked>
+              <span class="plano-corpo">
+                <span class="plano-nome">Anual <span class="selo">Economize R$ 60,00</span></span>
+                <span class="plano-preco"><strong>R$ 14,90</strong> por mês</span>
+                <span class="plano-nota">R$ 178,80 cobrados uma vez por ano</span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="bloco">
+          <legend><h2>2. Dados do cartão</h2></legend>
+          <p class="dica bandeiras">Crédito: Visa, Mastercard, Elo e American Express.</p>
+
+          <div class="campo">
+            <label for="numero">Número do cartão</label>
+            <div class="com-sufixo">
+              <input id="numero" name="numero" inputmode="numeric" autocomplete="cc-number" maxlength="23" aria-describedby="numero-erro" spellcheck="false">
+              <span id="bandeira" class="bandeira" aria-live="polite"></span>
+            </div>
+            <p id="numero-erro" class="erro" hidden></p>
+          </div>
+
+          <div class="campo">
+            <label for="nome">Nome impresso no cartão</label>
+            <input id="nome" name="nome" autocomplete="cc-name" autocapitalize="characters" spellcheck="false" aria-describedby="nome-erro">
+            <p id="nome-erro" class="erro" hidden></p>
+          </div>
+
+          <div class="linha">
+            <div class="campo">
+              <label for="validade">Validade</label>
+              <input id="validade" name="validade" inputmode="numeric" autocomplete="cc-exp" maxlength="5" aria-describedby="validade-dica validade-erro">
+              <p id="validade-dica" class="dica">MM/AA, ex.: 08/29</p>
+              <p id="validade-erro" class="erro" hidden></p>
+            </div>
+            <div class="campo">
+              <label for="cvv">Código de segurança</label>
+              <input id="cvv" name="cvv" inputmode="numeric" autocomplete="cc-csc" maxlength="4" aria-describedby="cvv-dica cvv-erro">
+              <p id="cvv-dica" class="dica">3 dígitos no verso do cartão</p>
+              <p id="cvv-erro" class="erro" hidden></p>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="cpf">CPF do titular do cartão</label>
+            <input id="cpf" name="cpf" inputmode="numeric" autocomplete="off" maxlength="14" aria-describedby="cpf-dica cpf-erro">
+            <p id="cpf-dica" class="dica">Exigido pelo banco emissor. Ex.: 123.456.789-09</p>
+            <p id="cpf-erro" class="erro" hidden></p>
+          </div>
+        </fieldset>
+      </div>
+
+      <aside class="coluna-resumo" aria-labelledby="resumo-titulo">
+        <section class="recibo">
+          <h2 id="resumo-titulo">Resumo</h2>
+
+          <dl class="linhas-recibo">
+            <div><dt id="r-plano">Plano Anual</dt><dd id="r-preco">R$ 178,80</dd></div>
+            <div id="r-desconto-linha" class="desconto" hidden><dt id="r-desconto-rotulo">Cupom</dt><dd id="r-desconto">−R$ 0,00</dd></div>
+            <div class="total"><dt>Total hoje</dt><dd id="r-total">R$ 178,80</dd></div>
+          </dl>
+          <p class="renovacao" id="r-renovacao"></p>
+
+          <div class="cupom" id="cupom-area">
+            <div class="campo">
+              <label for="cupom">Cupom de desconto <span class="opcional">(opcional)</span></label>
+              <div class="cupom-linha">
+                <input id="cupom" name="cupom" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="cupom-msg">
+                <button type="button" id="aplicar-cupom" class="btn-secundario">Aplicar</button>
+              </div>
+            </div>
+            <div id="cupom-aplicado" class="cupom-aplicado" hidden>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Cupom <strong id="cupom-codigo"></strong> aplicado</span>
+              <button type="button" id="remover-cupom" class="link-btn">Remover cupom</button>
+            </div>
+            <p id="cupom-msg" class="cupom-msg" role="status" aria-live="polite"></p>
+          </div>
+
+          <p id="erro-pagamento" class="alerta" role="alert" hidden></p>
+
+          <button type="submit" id="pagar" class="btn-principal">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="pagar-texto">Assinar e pagar R$ 178,80</span>
+          </button>
+          <p class="letra-miuda">Ao assinar, você autoriza a cobrança automática no fim de cada período até cancelar. Sem multa de cancelamento.</p>
+        </section>
+      </aside>
+    </form>
+
+    <section id="sucesso" class="sucesso" hidden aria-labelledby="sucesso-titulo">
+      <svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
+      <h1 id="sucesso-titulo" tabindex="-1">Assinatura ativa</h1>
+      <p id="sucesso-texto"></p>
+      <a class="btn-principal" href="#">Ir para o painel</a>
+    </section>
+
+    <details class="demo">
+      <summary>Modo demonstração: cartões e cupons de teste</summary>
+      <ul>
+        <li><code>4242 4242 4242 4242</code> aprovado</li>
+        <li><code>4000 0000 0000 0002</code> recusado pelo banco</li>
+        <li>Cupons: <code>BEMVINDO10</code> (10% em qualquer plano), <code>ANUAL30</code> (R$ 30 só no anual), <code>NATAL2025</code> (expirado)</li>
+        <li>CPF válido de teste: <code>529.982.247-25</code></li>
+      </ul>
+    </details>
+  </main>
+</body>
+</html>

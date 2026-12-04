@@ -1,0 +1,73 @@
+{
+ "tool_calls": 3,
+ "tools": {
+  "Skill": 1,
+  "Bash": 2
+ },
+ "skill_invoked": true,
+ "skill_reads": [
+  "cat .claude/skills/ux-ui-web-completo/references/arquitetura.md; ls -la; git log --oneline | head"
+ ],
+ "result": {
+  "subtype": "success",
+  "is_error": false,
+  "duration_ms": 52601,
+  "duration_api_ms": 52339,
+  "num_turns": 5,
+  "total_cost_usd": 0.2660108,
+  "usage": {
+   "input_tokens": 8,
+   "cache_creation_input_tokens": 16875,
+   "cache_read_input_tokens": 103894,
+   "output_tokens": 5510,
+   "output_tokens_details": {
+    "thinking_tokens": 978
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 16875,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2570,
+     "cache_read_input_tokens": 31559,
+     "cache_creation_input_tokens": 2588,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2588
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 8,
+    "outputTokens": 5510,
+    "cacheReadInputTokens": 103894,
+    "cacheCreationInputTokens": 16875,
+    "webSearchRequests": 0,
+    "costUSD": 0.2660108,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 978,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 16875,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "api_error_status": null
+ },
+ "final_text": "Minha recomendação: **um monólito modular** (uma aplicação só, dividida por áreas do negócio), **um PostgreSQL compartilhado entre todas as clínicas** com isolamento por `tenant_id` + Row-Level Security, e um escopo de lançamento enxuto. Escrevi as duas decisões principais como ADRs, que vocês três devem revisar e aceitar:\n- `docs/adr/0001-monolito-modular.md`\n- `docs/adr/0002-multi-tenancy.md`\n\n**Suposições** (me corrijam se alguma estiver errada): web responsivo, sem app nativo nem modo offline; dezenas a poucas centenas de clínicas no primeiro ano; vocês ainda não escolheram a stack.\n\n## 1. Por que monólito modular e não microsserviços\n\n| Critério | Monólito modular | Microsserviços |\n|---|---|---|\n| Tempo até lançar | Rápido: um deploy, um pipeline | Lento: rede, filas, vários pipelines |\n| Consistência | Transação local (fechar atendimento e gerar a cobrança juntos) | Consistência eventual, mais difícil de acertar |\n| Infra e operação | Baixa | Alta, pesada para 3 devs |\n| Mudar fronteiras depois | Barato (é refatoração) | Caro (é migração) |\n| Escala independente | Não tem | Tem |\n\nNinguém sabe ainda onde ficam as fronteiras certas do domínio. As primeiras clínicas vão mostrar. Microsserviços gastariam boa parte dos 4 meses em infraestrutura que nenhum cliente vê.\n\n## 2. Módulos (por área do negócio, não por camada técnica)\n\n```\n┌──────────────────────── App (1 deploy) ─────────────────────────┐\n│ contas       → clínica (tenant), usuários, perfis               │\n│ cadastro     → tutores, pacientes (animais)                     │\n│ agenda       → horários, profissionais, salas, status           │\n│ prontuario   → atendimentos, anamnese, exames, prescrições,     │\n│                vacinas, anexos                                  │\n│ financeiro   → contas a receber, caixa, formas de pagamento     │\n│ assinatura   → cobrança do SaaS das clínicas (gateway)          │\n│ notificacoes → lembretes (WhatsApp/e-mail) via fila             │\n└──────┬───────────────────┬──────────────────────┬───────────────┘\n   PostgreSQL         Object storage           Worker de jobs\n   (RLS por tenant)   (anexos, PDFs)           (lembretes, relatórios)\n```\n\n- **Cada módulo é dono das próprias tabelas.** Os outros módulos só acessam esses dados pela interface pública do módulo ou por evento interno. Exemplo: `prontuario` emite `AtendimentoFinalizado` e `financeiro` cria o lançamento a receber.\n- **Configurem a regra de imports no CI desde a primeira semana** (lint de imports ou teste de arquitetura). Sem isso o monólito vira bola de lama.\n- **Stack:** usem a que os três já dominam. Quatro meses não dão para aprender framework novo. Se não houver preferência, TypeScript (NestJS) + React ou Django + HTMX/React funcionam bem. O essencial é PostgreSQL.\n\n## 3. Decisões de dados que valem desde o primeiro dia\n\n- **Multi-tenancy:** toda tabela de negócio tem `tenant_id NOT NULL`, e os índices começam por ele. A aplicação faz `SET LOCAL app.tenant_id` em cada transação, e políticas RLS barram o que o código esquecer de filtrar. Tenham um teste automático por endpoint garantindo que o usuário da clínica A não lê dados da clínica B.\n- **Agenda sem conflito de horário:** usem uma exclusion constraint do Postgres (`btree_gist` sobre `tstzrange` por profissional). Assim o próprio banco impede dois agendamentos no mesmo horário, inclusive em requisições simultâneas.\n- **Prontuário:** é um documento clínico e legal. Registro finalizado não se edita. Correção vira um adendo, guardando autor e data/hora, sem `DELETE`. Confirmem os requisitos de guarda e assinatura nas normas do CFMV (com advogado ou consultor veterinário). Eu não conferi os detalhes vigentes.\n- **Dinheiro:** valores em centavos (inteiro) e lançamentos sem exclusão (estorno é um lançamento novo).\n- **Auditoria e LGPD:** log de quem viu e alterou o prontuário e os dados do tutor. Façam também uma rotina para exportar e excluir os dados de um tutor e de uma clínica inteira (o banco compartilhado exige isso explicitamente).\n\n## 4. API, segurança e operação\n\n- REST com `/api/v1`, paginação por cursor, um formato de erro padrão (`code`, `message`, `field`) e perfis por clínica: admin, veterinário, recepção e financeiro. Recepção não vê o prontuário completo.\n- Hospedagem em PaaS gerenciado com Postgres gerenciado, backup point-in-time, e **um teste de restauração antes do lançamento**.\n- Sentry para erros, logs estruturados com `tenant_id`, alerta de fila parada.\n- Pagamentos (Pix e cartão) e assinatura do SaaS por um gateway (Asaas, Pagar.me, Stripe). Não guardem dados de cartão.\n\n## 5. Escopo e cronograma (~16 semanas, 3 devs)\n\n| Semanas | Entrega |\n|---|---|\n| 1–2 | Base: auth, tenants + RLS, CI com regra de imports, deploy em staging, cadastro de tutores e pacientes |\n| 3–6 | Agenda (dev A) · Prontuário básico: atendimento, anamnese, prescrição em PDF, vacinas (dev B) · Financeiro: contas a receber e caixa ligados ao atendimento (dev C) |\n| 7–10 | Lembretes de consulta e vacina, anexos, relatórios simples, assinatura do SaaS |\n| 11–13 | **Piloto com 2 ou 3 clínicas reais**, correções |\n| 14–16 | Endurecimento: segurança, teste de restauração, onboarding, migração de dados por planilha |\n\n**Fica fora do lançamento:** emissão de nota fiscal de serviço (é municipal e complexa; depois, integrar um provedor), estoque e farmácia, internação, app nativo, integração com laboratórios. O piloto da semana 11 é o que mais reduz risco. Não deixem para o fim.\n\n## Três respostas que mudariam este plano\n\n1. Qual stack vocês três dominam hoje?\n2. Emitir nota fiscal é obrigatório para as primeiras clínicas comprarem?\n3. Alguma clínica-alvo tem internet instável a ponto de exigir modo offline?\n\nOs ADRs estão com status \"proposta\" e foram adicionados ao git (staged) mas não commitados. Cada um tem um gatilho para revisitar, como uma rede hospitalar exigir isolamento físico ou um módulo precisar escalar sozinho."
+}

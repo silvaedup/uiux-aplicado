@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assinar Plano Premium · Cofrinho</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a href="#" class="logo" aria-label="Cofrinho, página inicial">
+      <span class="logo-mark" aria-hidden="true">₢</span> Cofrinho
+    </a>
+    <span class="secure-badge">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 1a5 5 0 0 0-5 5v4H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5Zm-3 9V6a3 3 0 1 1 6 0v4H9Z"/></svg>
+      Pagamento seguro
+    </span>
+  </header>
+
+  <main class="checkout">
+    <form id="checkout-form" class="checkout-form" novalidate>
+      <h1>Assine o Cofrinho Premium</h1>
+      <p class="subtitle">Orçamentos ilimitados, metas, relatórios e sincronização com todos os seus bancos.</p>
+
+      <!-- 1. Plano -->
+      <section class="card-section">
+        <fieldset>
+          <legend><span class="step">1</span> Escolha seu plano</legend>
+          <div class="plans">
+            <label class="plan">
+              <input type="radio" name="plan" value="monthly" />
+              <span class="plan-body">
+                <span class="plan-name">Mensal</span>
+                <span class="plan-price"><strong>R$ 19,90</strong>/mês</span>
+                <span class="plan-note">Cancele quando quiser</span>
+              </span>
+            </label>
+            <label class="plan">
+              <input type="radio" name="plan" value="yearly" checked />
+              <span class="plan-body">
+                <span class="plan-tag">Economize 25%</span>
+                <span class="plan-name">Anual</span>
+                <span class="plan-price"><strong>R$ 14,99</strong>/mês</span>
+                <span class="plan-note">R$ 179,90 cobrados uma vez por ano</span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- 2. Pagamento -->
+      <section class="card-section">
+        <fieldset>
+          <legend><span class="step">2</span> Dados do cartão</legend>
+
+          <div class="field">
+            <label for="card-number">Número do cartão</label>
+            <div class="input-icon">
+              <input id="card-number" name="cardNumber" type="text" inputmode="numeric"
+                     autocomplete="cc-number" placeholder="0000 0000 0000 0000" maxlength="23"
+                     aria-describedby="card-number-error" required />
+              <span id="card-brand" class="card-brand" aria-live="polite"></span>
+            </div>
+            <p class="error" id="card-number-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="card-name">Nome impresso no cartão</label>
+            <input id="card-name" name="cardName" type="text" autocomplete="cc-name"
+                   placeholder="Como aparece no cartão" aria-describedby="card-name-error" required />
+            <p class="error" id="card-name-error"></p>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="card-expiry">Validade</label>
+              <input id="card-expiry" name="cardExpiry" type="text" inputmode="numeric"
+                     autocomplete="cc-exp" placeholder="MM/AA" maxlength="5"
+                     aria-describedby="card-expiry-error" required />
+              <p class="error" id="card-expiry-error"></p>
+            </div>
+            <div class="field">
+              <label for="card-cvv">CVV</label>
+              <input id="card-cvv" name="cardCvv" type="text" inputmode="numeric"
+                     autocomplete="cc-csc" placeholder="123" maxlength="4"
+                     aria-describedby="card-cvv-error" required />
+              <p class="error" id="card-cvv-error"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="cpf">CPF do titular</label>
+            <input id="cpf" name="cpf" type="text" inputmode="numeric"
+                   placeholder="000.000.000-00" maxlength="14"
+                   aria-describedby="cpf-error" required />
+            <p class="error" id="cpf-error"></p>
+          </div>
+        </fieldset>
+      </section>
+    </form>
+
+    <!-- Resumo -->
+    <aside class="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">Resumo do pedido</h2>
+
+      <div class="summary-line">
+        <span id="summary-plan">Plano Anual</span>
+        <span id="summary-subtotal">R$ 179,90</span>
+      </div>
+
+      <div class="coupon">
+        <label for="coupon-input">Cupom de desconto</label>
+        <div class="coupon-row">
+          <input id="coupon-input" type="text" placeholder="Ex.: BEMVINDO10" autocomplete="off"
+                 aria-describedby="coupon-msg" />
+          <button type="button" id="coupon-btn" class="btn-secondary">Aplicar</button>
+        </div>
+        <p id="coupon-msg" class="coupon-msg" aria-live="polite"></p>
+      </div>
+
+      <div class="summary-line discount" id="discount-line" hidden>
+        <span>Desconto <span id="discount-code"></span></span>
+        <span id="summary-discount">− R$ 0,00</span>
+      </div>
+
+      <div class="summary-total">
+        <span>Total hoje</span>
+        <span id="summary-total">R$ 179,90</span>
+      </div>
+      <p class="renewal" id="summary-renewal"></p>
+
+      <button type="submit" form="checkout-form" id="submit-btn" class="btn-primary">
+        <span class="btn-label">Assinar agora</span>
+      </button>
+
+      <p class="fineprint">
+        Ao assinar, você concorda com os <a href="#">Termos de Uso</a> e a
+        <a href="#">Política de Privacidade</a>. A renovação é automática e pode ser cancelada a qualquer momento nas configurações.
+      </p>
+    </aside>
+  </main>
+
+  <!-- Sucesso -->
+  <div id="success" class="success" hidden role="dialog" aria-modal="true" aria-labelledby="success-title">
+    <div class="success-box">
+      <div class="success-icon" aria-hidden="true">✓</div>
+      <h2 id="success-title">Assinatura confirmada!</h2>
+      <p id="success-text"></p>
+      <button type="button" class="btn-primary" id="success-close">Ir para o app</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

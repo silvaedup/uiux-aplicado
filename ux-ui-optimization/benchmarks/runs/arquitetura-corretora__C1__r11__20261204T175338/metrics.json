@@ -1,0 +1,75 @@
+{
+ "tool_calls": 5,
+ "tools": {
+  "Skill": 1,
+  "Bash": 3,
+  "Write": 1
+ },
+ "skill_invoked": true,
+ "skill_reads": [
+  ".claude/skills/ux-ui-web-completo/references; cat $S/architecture/workflow.md $S/architecture/patterns.md $S/security/appsec-architecture.md",
+  "0261204T175338/proj/.claude/skills/ux-ui-web-completo && cat templates/ADR.md; sed -n 1,60p references/architecture/operations.md | head -60"
+ ],
+ "result": {
+  "subtype": "success",
+  "is_error": false,
+  "duration_ms": 65007,
+  "duration_api_ms": 64658,
+  "num_turns": 7,
+  "total_cost_usd": 0.3661808,
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 25023,
+   "cache_read_input_tokens": 148884,
+   "output_tokens": 6809,
+   "output_tokens_details": {
+    "thinking_tokens": 1302
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 25023,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 3226,
+     "cache_read_input_tokens": 38713,
+     "cache_creation_input_tokens": 2965,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2965
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 10,
+    "outputTokens": 6809,
+    "cacheReadInputTokens": 148884,
+    "cacheCreationInputTokens": 25023,
+    "webSearchRequests": 0,
+    "costUSD": 0.3661808,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 1302,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 25023,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "api_error_status": null
+ },
+ "final_text": "**Recomendação:** façam um monólito modular, com um deploy só e um banco PostgreSQL, separado em módulos por área de negócio (clientes, produção, sinistros, financeiro), e não por camada técnica. Microsserviços com 2 devs atrasariam a entrega e trariam problemas de consistência justamente no financeiro.\n\nRegistrei essa decisão em `docs/adr/0001-monolito-modular.md`, no repositório.\n\n**O que eu supus** (se algo estiver errado, me avise, porque muda a resposta):\n1. O sistema é para **uma** corretora, não um SaaS vendido para várias.\n2. Vocês podem usar a stack que já dominam. A estrutura abaixo funciona em qualquer uma.\n3. O volume é de dezenas de milhares de apólices. Isso dá menos de uma gravação por segundo, então escala não é o problema. O difícil vai ser manter o financeiro consistente, guardar histórico, cumprir a LGPD e integrar com as seguradoras.\n\n## 0. Antes de escrever código\nJá existem sistemas prontos para corretoras. Gastem um ou dois dias avaliando um ou dois deles. Se cobrirem mais de 80% do que vocês precisam, comprar sai mais barato do que construir. Se forem construir, que seja pelo que diferencia vocês.\n\n## 1. Opções\n\n| Critério | Monólito modular | Microsserviços |\n|---|---|---|\n| Operação para 2 devs | 1 app + 1 banco gerenciado | Vários serviços, mensageria, rastreamento entre serviços |\n| Comissão consistente com endosso | Transação no mesmo banco | Consistência eventual (um serviço atualiza depois do outro), com saga e compensação |\n| Mudar fronteira entre módulos (vai acontecer) | Mover uma pasta | Mudar contratos e migrar dados entre bancos |\n| Tempo até a primeira entrega | Semanas | Meses |\n\n## 2. Módulos\n\n```mermaid\nflowchart LR\n  UI[Front web] --> API[API do monólito]\n  subgraph Monólito\n    API --> CLI[clientes]\n    API --> PROD[produção: cotação, proposta, apólice, endosso, renovação]\n    API --> SIN[sinistros]\n    API --> FIN[financeiro: comissões, conciliação, repasses]\n    PROD --> CLI\n    SIN --> PROD\n    PROD -- evento EndossoEmitido / ParcelaPaga --> FIN\n    INT[integrações: um adaptador por seguradora] --> PROD\n    INT --> FIN\n    DOC[documentos] ; AUD[auditoria] ; ACE[acesso/permissões]\n  end\n  API --> PG[(PostgreSQL: um schema por módulo)]\n  DOC --> S3[(Armazenamento de arquivos: PDFs, fotos)]\n  INT <--> SEG[Seguradoras]\n```\n\n```\nsrc/\n  modules/\n    clientes/     { domain/ application/ infra/ api/ index.ts ← única porta pública }\n    producao/\n    sinistros/\n    financeiro/\n    integracoes/  { seguradora-x/ seguradora-y/ }\n    documentos/  acesso/  auditoria/\n  shared/         (dinheiro, datas, erros; nada de regra de negócio)\n```\n\nRegras que fazem a estrutura funcionar:\n- Um módulo só importa o `index` de outro. Nunca lê tabela alheia. Coloquem um lint de dependências no CI desde o primeiro dia, porque isso é o que impede o monólito de virar uma bagunça.\n- Quando um módulo precisa reagir a algo que aconteceu em outro, usem eventos internos gravados numa tabela na mesma transação (padrão outbox). Exemplo: a emissão de um endosso dispara o recálculo das comissões previstas.\n- Usem camadas internas (domain/application) só onde há regra de negócio, como produção e financeiro. Em cadastro simples, um CRUD direto basta.\n\n## 3. Modelo de dados: o que é caro errar depois\n\n- **A apólice nunca é editada no lugar.** Cada alteração vira um **endosso** (inclusão, exclusão, alteração de cobertura, cancelamento) com a diferença de prêmio. O estado atual da apólice é a original mais os endossos. Sem isso, vocês perdem o histórico e não conseguem explicar uma comissão.\n- **Entidades principais:** `Pessoa` (CPF/CNPJ), `Seguradora`, `Ramo/Produto`, `Proposta`, `Apolice` (número, seguradora, vigência, status), `Endosso`, `ItemSegurado`, `Cobertura`, `Parcela`, `Comissao` (parcela, % e valor previsto, valor recebido, status), `ExtratoSeguradora`, `Repasse` (produtor), `Sinistro` (apólice, data da ocorrência, data do aviso, protocolo na seguradora, status, andamentos), `Documento`, `RegistroAuditoria`.\n- **Dinheiro:** usem `numeric` ou centavos inteiros, nunca `float`. A comissão normalmente incide sobre o prêmio líquido (sem IOF), mas confirmem a regra de cada seguradora. Guardem o percentual que valia no momento do cálculo.\n- **Conciliação:** a comissão nasce \"prevista\" quando a apólice ou o endosso é emitido. Ela passa a \"recebida\" quando bate com a linha do extrato da seguradora. As divergências vão para uma fila de tratamento manual.\n- **Sinistro, do ponto de vista da corretora:** quem regula e paga é a seguradora. O sistema de vocês registra o aviso, os documentos, o protocolo e os prazos.\n\n## 4. API (exemplos)\n```\nPOST /apolices/{id}/endossos       Idempotency-Key obrigatório\nGET  /apolices?cliente=&vencendo_ate=&cursor=\nPOST /sinistros                    → 201 + Location\nPOST /financeiro/extratos          (upload) → job de conciliação\nGET  /financeiro/comissoes?status=divergente\n```\n- Erros no formato RFC 9457 (`application/problem+json`).\n- Paginação por cursor.\n- Bloqueio otimista com campo `versao` nas edições, para que dois usuários não se sobrescrevam sem perceber.\n\n## 5. Segurança, LGPD e operação\n- **Permissões:** papéis fixos (admin, financeiro, produtor, atendimento) mais regras de atributo. Exemplo: o produtor só vê a própria carteira. A decisão fica centralizada numa função `pode(usuario, acao, recurso)`, testada com uma tabela de casos.\n- **Auditoria append-only** (só acrescenta, nunca altera) de toda mudança em valor, percentual, permissão, exclusão e exportação, com valores de antes e depois.\n- **LGPD:**\n  - Base legal principal: execução de contrato e obrigação regulatória (SUSEP).\n  - Sinistro de vida ou saúde envolve **dado sensível**. Restrinjam o acesso e criptografem.\n  - Definam o prazo de retenção por tipo de dado e um processo para atender os direitos do titular.\n  - Validem tudo com um jurídico ou DPO. Isto não é parecer jurídico.\n- **Integrações com seguradoras:**\n  - Um adaptador por seguradora, que traduz o formato dela para o de vocês.\n  - Jobs com retentativa e idempotência.\n  - Guardem o payload bruto recebido.\n  - Tenham um simulador de cada seguradora para os testes.\n- **Exclusão lógica** de clientes e apólices.\n- **Operação:**\n  - Banco gerenciado com backup e PITR (restauração para qualquer momento), e um teste de restauração por trimestre.\n  - Migrações versionadas no padrão expandir → migrar → contrair.\n  - Logs estruturados sem CPF.\n\n## 6. Ordem sugerida\n1. Clientes + produção (apólice e endosso). É o núcleo, e o maior risco está no modelo de endossos.\n2. Financeiro: comissão prevista e depois conciliação com o extrato de **uma** seguradora real.\n3. Sinistros.\n4. Demais integrações.\n\nO primeiro teste de verdade: peguem dados anonimizados de 3 apólices reais com endosso e confiram se a comissão calculada bate com o extrato da seguradora.\n\n**Quando revisitar a decisão:**\n- Se vocês forem vender o sistema para outras corretoras, a tenancy (isolamento de dados por cliente) vira a primeira decisão a tomar.\n- Se as integrações começarem a derrubar ou pesar no app, extraiam só elas para um worker separado.\n- Se a equipe passar de uns 6 devs.\n\nPara refinar: qual stack vocês dominam, e quantas seguradoras precisam integrar logo no início?"
+}
