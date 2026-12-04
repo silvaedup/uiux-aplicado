@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b4f8a">
+  <title>Abertura de sinistro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="#" class="topbar__back" aria-label="Voltar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </a>
+    <span class="topbar__brand">Sua Seguradora</span>
+  </header>
+
+  <main class="page">
+    <div class="intro">
+      <h1>Abrir sinistro</h1>
+      <p>Leva uns 5 minutos. Se tiver fotos do ocorrido, deixe-as à mão.</p>
+    </div>
+
+    <form class="form" action="#" method="post" enctype="multipart/form-data">
+
+      <!-- 1. Dados do segurado -->
+      <fieldset class="card">
+        <legend class="card__title"><span class="step">1</span> Seus dados</legend>
+
+        <div class="field">
+          <label for="nome">Nome completo</label>
+          <input id="nome" name="nome" type="text" autocomplete="name" required>
+        </div>
+
+        <div class="field">
+          <label for="cpf">CPF</label>
+          <input id="cpf" name="cpf" type="text" inputmode="numeric" autocomplete="off"
+                 placeholder="000.000.000-00" maxlength="14"
+                 pattern="\d{3}\.?\d{3}\.?\d{3}-?\d{2}" required>
+          <p class="field__error">Informe um CPF com 11 dígitos.</p>
+        </div>
+
+        <div class="field">
+          <label for="apolice">Número da apólice <span class="optional">(opcional)</span></label>
+          <input id="apolice" name="apolice" type="text" inputmode="numeric" autocomplete="off">
+          <p class="field__hint">Fica na primeira página da apólice ou no app.</p>
+        </div>
+
+        <div class="field">
+          <label for="telefone">Celular</label>
+          <input id="telefone" name="telefone" type="tel" autocomplete="tel-national"
+                 placeholder="(00) 00000-0000" required>
+        </div>
+
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+          <p class="field__error">Informe um e-mail válido.</p>
+        </div>
+      </fieldset>
+
+      <!-- 2. Tipo de sinistro -->
+      <fieldset class="card">
+        <legend class="card__title"><span class="step">2</span> O que aconteceu?</legend>
+
+        <div class="choices">
+          <label class="choice">
+            <input type="radio" name="tipo" value="colisao" required>
+            <span class="choice__icon" aria-hidden="true">🚗</span>
+            <span class="choice__label">Colisão</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="tipo" value="roubo_furto">
+            <span class="choice__icon" aria-hidden="true">🔓</span>
+            <span class="choice__label">Roubo ou furto</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="tipo" value="vidros">
+            <span class="choice__icon" aria-hidden="true">🪟</span>
+            <span class="choice__label">Vidros</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="tipo" value="incendio">
+            <span class="choice__icon" aria-hidden="true">🔥</span>
+            <span class="choice__label">Incêndio</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="tipo" value="natureza">
+            <span class="choice__icon" aria-hidden="true">🌧️</span>
+            <span class="choice__label">Alagamento, granizo ou queda de árvore</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="tipo" value="terceiros">
+            <span class="choice__icon" aria-hidden="true">👥</span>
+            <span class="choice__label">Danos a terceiros</span>
+          </label>
+          <label class="choice choice--wide">
+            <input type="radio" name="tipo" value="outro">
+            <span class="choice__icon" aria-hidden="true">➕</span>
+            <span class="choice__label">Outro</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- 3. Quando e onde -->
+      <fieldset class="card">
+        <legend class="card__title"><span class="step">3</span> Quando e onde</legend>
+
+        <div class="row">
+          <div class="field">
+            <label for="data">Data</label>
+            <input id="data" name="data" type="date" required>
+          </div>
+          <div class="field">
+            <label for="hora">Hora aproximada</label>
+            <input id="hora" name="hora" type="time">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="local">Local</label>
+          <input id="local" name="local" type="text" autocomplete="off"
+                 placeholder="Rua, número, bairro, cidade" required>
+        </div>
+      </fieldset>
+
+      <!-- 4. Descrição -->
+      <fieldset class="card">
+        <legend class="card__title"><span class="step">4</span> Conte como foi</legend>
+
+        <div class="field">
+          <label for="descricao" class="sr-only">Descrição do ocorrido</label>
+          <textarea id="descricao" name="descricao" rows="6" minlength="30" maxlength="2000"
+                    placeholder="Ex.: Estava parado no semáforo quando outro carro bateu na traseira…"
+                    required></textarea>
+          <p class="field__hint">Diga o que aconteceu, se houve feridos e se outros veículos ou pessoas estavam envolvidos. Mínimo de 30 caracteres.</p>
+        </div>
+
+        <div class="field">
+          <span class="label">Foi feito boletim de ocorrência?</span>
+          <div class="segmented">
+            <label><input type="radio" name="bo" value="sim"><span>Sim</span></label>
+            <label><input type="radio" name="bo" value="nao"><span>Não</span></label>
+            <label><input type="radio" name="bo" value="ainda_nao"><span>Ainda não</span></label>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 5. Fotos -->
+      <fieldset class="card">
+        <legend class="card__title"><span class="step">5</span> Fotos</legend>
+
+        <label class="upload" for="fotos">
+          <input id="fotos" name="fotos" type="file" accept="image/*" multiple>
+          <svg class="upload__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h3l2-2h6l2 2h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+          <span class="upload__title">Tirar foto ou escolher da galeria</span>
+          <span class="upload__hint">JPG ou PNG, até 10 MB cada</span>
+        </label>
+
+        <ul class="previews" id="previews" aria-live="polite"></ul>
+
+        <p class="field__hint">Fotografe os danos de perto e de longe, a placa dos veículos envolvidos e o local.</p>
+      </fieldset>
+
+      <label class="consent">
+        <input type="checkbox" name="declaracao" required>
+        <span>Declaro que as informações são verdadeiras e autorizo a análise do sinistro.</span>
+      </label>
+
+      <div class="actions">
+        <button type="submit" class="btn">Enviar sinistro</button>
+      </div>
+    </form>
+  </main>
+
+  <!-- Opcional: miniaturas das fotos escolhidas. O formulário funciona sem isto. -->
+  <script>
+    const input = document.getElementById('fotos');
+    const list = document.getElementById('previews');
+    input.addEventListener('change', () => {
+      list.replaceChildren();
+      for (const file of input.files) {
+        const li = document.createElement('li');
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(file);
+        img.alt = file.name;
+        img.onload = () => URL.revokeObjectURL(img.src);
+        li.append(img);
+        list.append(li);
+      }
+    });
+    document.getElementById('data').max = new Date().toISOString().slice(0, 10);
+  </script>
+</body>
+</html>

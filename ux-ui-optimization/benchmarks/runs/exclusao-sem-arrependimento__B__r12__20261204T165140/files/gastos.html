@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gastos</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #fff; color: #222; }
+  main { max-width: 640px; margin: 0 auto; padding: 16px 16px 120px; }
+  form { display: grid; gap: 8px; }
+  input { padding: 8px; border: 1px solid #ccc; border-radius: 6px; }
+  ul { list-style: none; padding: 0; }
+  li { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; }
+  .valor { color: #999; }
+  .neg { color: #e66; }
+  .del { width: 32px; height: 32px; font-size: 18px; line-height: 1; padding: 0; border: 0; border-radius: 6px; background: #eee; color: #444; cursor: pointer; }
+  .del:hover { background: #ddd; }
+  .help { font-size: 11px; color: #aaa; }
+  footer { position: fixed; bottom: 0; left: 0; right: 0; background: #333; color: #fff; padding: 24px 16px; }
+  html { scroll-padding-bottom: 96px; } /* foco não fica escondido atrás do rodapé fixo */
+  :focus-visible { outline: 2px solid #1a5fd0; outline-offset: 2px; }
+  h1:focus { outline: none; }
+  #msg { position: fixed; top: 8px; right: 8px; left: 8px; display: flex; justify-content: flex-end; pointer-events: none; z-index: 10; }
+  .toast { pointer-events: auto; display: flex; align-items: center; gap: 12px; background: #222; color: #fff; padding: 8px 8px 8px 12px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+  .toast button { min-height: 36px; padding: 0 12px; font: inherit; font-weight: 600; color: #fff; background: transparent; border: 1px solid #fff; border-radius: 6px; cursor: pointer; }
+  .toast button:hover { background: #444; }
+  .toast button:focus-visible { outline-color: #8cb4ff; }
+</style>
+</head>
+<body>
+<main>
+  <h1 tabindex="-1">Meus gastos</h1>
+  <form id="novo">
+    <input name="desc" placeholder="Descrição">
+    <input name="valor" placeholder="Valor">
+    <button>Salvar</button>
+  </form>
+  <ul id="lista"></ul>
+</main>
+<footer>Total: <span id="total"></span></footer>
+<div id="msg" role="status" aria-live="polite"></div>
+<script>
+  let gastos = JSON.parse(localStorage.getItem("gastos") || "[]");
+  const pendentes = new Set(); // excluídos na tela, ainda no localStorage até acabar o prazo de "Desfazer"
+  const fmt = (v) => "R$ " + v.toFixed(2).replace(".", ",");
+
+  // Toast único, reutilizado por avisos e exclusões. Pausa com mouse em cima ou foco do usuário dentro.
+  const msg = document.getElementById("msg");
+  let toastTimer = null, toastResta = 0, toastDesde = 0, toastAoFechar = null, focoProgramatico = false;
+  function toast(texto, { acao, aoAgir, aoFechar, ms = 3500 } = {}) {
+    fecharToast(); // conclui o anterior (ex.: exclusão pendente)
+    const div = document.createElement("div");
+    div.className = "toast";
+    const span = document.createElement("span");
+    span.textContent = texto;
+    div.append(span);
+    let botao = null;
+    if (acao) {
+      botao = document.createElement("button");
+      botao.type = "button";
+      botao.textContent = acao;
+      botao.onclick = () => { toastAoFechar = null; fecharToast(); aoAgir(); };
+      div.append(botao);
+    }
+    msg.append(div);
+    toastAoFechar = aoFechar || null;
+    toastResta = ms;
+    iniciarToast();
+    return botao;
+  }
+  function iniciarToast() { toastDesde = Date.now(); toastTimer = setTimeout(fecharToast, toastResta); }
+  function pausarToast() { if (!toastTimer) return; clearTimeout(toastTimer); toastTimer = null; toastResta -= Date.now() - toastDesde; }
+  function fecharToast() {
+    clearTimeout(toastTimer); toastTimer = null;
+    const tinhaFoco = msg.contains(document.activeElement);
+    msg.replaceChildren();
+    pausaMouse = pausaFoco = false;
+    const fim = toastAoFechar; toastAoFechar = null;
+    if (fim) fim();
+    if (tinhaFoco) document.querySelector("h1").focus();
+  }
+  let pausaMouse = false, pausaFoco = false;
+  function retomarToast() { if (msg.firstChild && !toastTimer && !pausaMouse && !pausaFoco) iniciarToast(); }
+  msg.addEventListener("mouseenter", () => { pausaMouse = true; pausarToast(); });
+  msg.addEventListener("mouseleave", () => { pausaMouse = false; retomarToast(); });
+  msg.addEventListener("focusin", () => { if (!focoProgramatico) { pausaFoco = true; pausarToast(); } });
+  msg.addEventListener("focusout", (e) => { if (!msg.contains(e.relatedTarget)) { pausaFoco = false; retomarToast(); } });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && msg.contains(document.activeElement)) fecharToast(); });
+  function focar(el) { focoProgramatico = true; el.focus(); focoProgramatico = false; }
+
+  function aviso(t) { toast(t); }
+  function render() {
+    const ul = document.getElementById("lista");
+    ul.innerHTML = "";
+    const visiveis = gastos.filter((g) => !pendentes.has(g));
+    if (!visiveis.length) ul.innerHTML = "<li>Nada.</li>";
+    visiveis.forEach((g) => {
+      const li = document.createElement("li");
+      const desc = document.createElement("span");
+      desc.textContent = g.desc;
+      const valor = document.createElement("span");
+      valor.className = "valor" + (g.valor < 0 ? " neg" : "");
+      valor.textContent = fmt(g.valor);
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "del";
+      del.textContent = "×";
+      del.setAttribute("aria-label", "Excluir gasto: " + g.desc);
+      del.onclick = () => apagar(g);
+      li.append(desc, valor, del);
+      ul.appendChild(li);
+    });
+    document.getElementById("total").textContent = fmt(visiveis.reduce((s, g) => s + g.valor, 0));
+    salvar();
+  }
+  // Grava sem os pendentes só quando a exclusão é concluída; até lá eles continuam salvos.
+  function salvar() { localStorage.setItem("gastos", JSON.stringify(gastos)); }
+  function concluirExclusao(g) { if (!pendentes.delete(g)) return; gastos = gastos.filter((x) => x !== g); salvar(); }
+  function apagar(g) {
+    pendentes.add(g);
+    render();
+    const desfazer = toast(`Gasto “${g.desc}” excluído.`, {
+      acao: "Desfazer", ms: 6000,
+      aoAgir: () => {
+        pendentes.delete(g);
+        render();
+        const i = gastos.filter((x) => !pendentes.has(x)).indexOf(g);
+        focar(document.getElementById("lista").children[i].querySelector(".del"));
+      },
+      aoFechar: () => concluirExclusao(g),
+    });
+    focar(desfazer); // o botão clicado sumiu; o foco vai para "Desfazer"
+  }
+  // Fechou ou recarregou a aba durante o prazo: conclui a exclusão.
+  window.addEventListener("pagehide", () => { fecharToast(); [...pendentes].forEach(concluirExclusao); });
+  document.getElementById("novo").onsubmit = (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const v = parseFloat(f.valor.value);
+    if (!f.desc.value || isNaN(v)) { aviso("Erro!"); return; }
+    gastos.push({ desc: f.desc.value, valor: v });
+    f.reset(); render();
+  };
+  render();
+</script>
+</body>
+</html>

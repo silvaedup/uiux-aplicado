@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B5D6B">
+  <title>Comunicar sinistro · Seguro Auto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ícones (estilo Lucide: traço 2, 24×24) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
+    <symbol id="i-glass" viewBox="0 0 24 24"><path d="M4 6h16l-2 12H6z"/><path d="m12 6-1.5 5 3 2-1.5 5"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.24"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  </svg>
+
+  <a class="skip" href="#form-sinistro">Ir para o formulário</a>
+
+  <main class="page">
+    <!-- Elemento-assinatura: canhoto de protocolo com borda picotada -->
+    <header class="ticket">
+      <p class="ticket__eyebrow">Seguro Auto</p>
+      <h1 class="ticket__title">Comunicar sinistro</h1>
+      <p class="ticket__lead">Leva cerca de 5 minutos. Ao enviar, você recebe o número de protocolo para acompanhar o atendimento.</p>
+      <dl class="ticket__meta">
+        <div><dt>Protocolo</dt><dd>gerado ao enviar</dd></div>
+        <div><dt>Emergência 24 h</dt><dd><a href="tel:08000000000"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>0800 000 0000</a></dd></div>
+      </dl>
+    </header>
+
+    <!-- Resumo de erros: aparece só quando o envio falha na validação -->
+    <div class="error-summary" id="error-summary" tabindex="-1" hidden>
+      <h2 class="error-summary__title"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><span>Confira <span id="error-count">os campos</span> antes de enviar</span></h2>
+      <ul id="error-list"></ul>
+    </div>
+
+    <form id="form-sinistro" class="form" action="#" method="post" enctype="multipart/form-data">
+
+      <!-- 1. Seus dados -->
+      <section class="step" aria-labelledby="s1">
+        <h2 class="step__title" id="s1"><span class="step__num" aria-hidden="true">1</span>Seus dados</h2>
+
+        <div class="field">
+          <label for="nome">Nome completo</label>
+          <input id="nome" name="nome" type="text" autocomplete="name" required aria-describedby="nome-erro">
+          <p class="field__error" id="nome-erro" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="cpf">CPF</label>
+          <p class="field__hint" id="cpf-dica">Somente números ou com pontos. Ex.: 123.456.789-09</p>
+          <input id="cpf" name="cpf" type="text" inputmode="numeric" autocomplete="off" required
+                 pattern="\d{3}\.?\d{3}\.?\d{3}-?\d{2}" maxlength="14" aria-describedby="cpf-dica cpf-erro">
+          <p class="field__error" id="cpf-erro" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="celular">Celular com DDD</label>
+          <p class="field__hint" id="cel-dica">Usaremos para falar com você sobre o sinistro. Ex.: (11) 98765-4321</p>
+          <input id="celular" name="celular" type="tel" inputmode="tel" autocomplete="tel-national" required
+                 aria-describedby="cel-dica celular-erro">
+          <p class="field__error" id="celular-erro" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="email">E-mail <span class="opt">(opcional)</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-erro">
+          <p class="field__error" id="email-erro" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="placa">Placa do veículo</label>
+          <p class="field__hint" id="placa-dica">Ex.: ABC1D23 ou ABC-1234</p>
+          <input id="placa" name="placa" type="text" autocomplete="off" autocapitalize="characters" required
+                 maxlength="8" aria-describedby="placa-dica placa-erro">
+          <p class="field__error" id="placa-erro" hidden></p>
+        </div>
+      </section>
+
+      <!-- 2. O que aconteceu -->
+      <section class="step" aria-labelledby="s2">
+        <h2 class="step__title" id="s2"><span class="step__num" aria-hidden="true">2</span>O que aconteceu</h2>
+
+        <fieldset class="field" id="tipo" aria-describedby="tipo-erro">
+          <legend>Tipo de sinistro</legend>
+          <div class="tiles">
+            <label class="tile"><input type="radio" name="tipo" value="colisao" required><svg class="tile__ico" aria-hidden="true"><use href="#i-car"/></svg><span>Colisão</span></label>
+            <label class="tile"><input type="radio" name="tipo" value="roubo-furto"><svg class="tile__ico" aria-hidden="true"><use href="#i-shield"/></svg><span>Roubo ou furto</span></label>
+            <label class="tile"><input type="radio" name="tipo" value="vidros"><svg class="tile__ico" aria-hidden="true"><use href="#i-glass"/></svg><span>Vidros e faróis</span></label>
+            <label class="tile"><input type="radio" name="tipo" value="incendio"><svg class="tile__ico" aria-hidden="true"><use href="#i-flame"/></svg><span>Incêndio</span></label>
+            <label class="tile"><input type="radio" name="tipo" value="natureza"><svg class="tile__ico" aria-hidden="true"><use href="#i-cloud"/></svg><span>Alagamento ou granizo</span></label>
+            <label class="tile"><input type="radio" name="tipo" value="terceiros"><svg class="tile__ico" aria-hidden="true"><use href="#i-users"/></svg><span>Danos a terceiros</span></label>
+            <label class="tile tile--wide"><input type="radio" name="tipo" value="outro"><svg class="tile__ico" aria-hidden="true"><use href="#i-help"/></svg><span>Outro ou não sei</span></label>
+          </div>
+          <p class="field__error" id="tipo-erro" hidden></p>
+        </fieldset>
+
+        <div class="row">
+          <div class="field">
+            <label for="data">Data</label>
+            <input id="data" name="data" type="date" required aria-describedby="data-erro">
+            <p class="field__error" id="data-erro" hidden></p>
+          </div>
+          <div class="field">
+            <label for="hora">Hora aproximada <span class="opt">(opcional)</span></label>
+            <input id="hora" name="hora" type="time">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="local">Onde aconteceu</label>
+          <p class="field__hint" id="local-dica">Rua, número ou ponto de referência, bairro e cidade</p>
+          <input id="local" name="local" type="text" autocomplete="off" required aria-describedby="local-dica local-erro">
+          <p class="field__error" id="local-erro" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="descricao">Descreva o que aconteceu</label>
+          <p class="field__hint" id="desc-dica">Conte como foi, quais partes do veículo foram atingidas e se houve feridos ou outros veículos.</p>
+          <textarea id="descricao" name="descricao" rows="6" required minlength="30" maxlength="2000"
+                    aria-describedby="desc-dica desc-contador descricao-erro"></textarea>
+          <p class="field__count" id="desc-contador" aria-live="polite"><span id="desc-n">0</span> de 2000 caracteres</p>
+          <p class="field__error" id="descricao-erro" hidden></p>
+        </div>
+      </section>
+
+      <!-- 3. Fotos -->
+      <section class="step" aria-labelledby="s3">
+        <h2 class="step__title" id="s3"><span class="step__num" aria-hidden="true">3</span>Fotos</h2>
+        <p class="step__lead" id="fotos-dica">Fotografe os danos de perto e de longe, a placa e, se houver, o outro veículo. Até 10 fotos, JPG, PNG ou HEIC, até 10 MB cada.</p>
+
+        <div class="field">
+          <label class="upload" for="fotos">
+            <svg class="upload__ico" aria-hidden="true"><use href="#i-camera"/></svg>
+            <span class="upload__label">Adicionar fotos</span>
+            <span class="upload__sub">Tirar agora ou escolher da galeria</span>
+          </label>
+          <input class="upload__input" id="fotos" name="fotos" type="file" accept="image/*" multiple
+                 aria-describedby="fotos-dica fotos-status fotos-erro">
+          <p class="field__error" id="fotos-erro" hidden></p>
+          <p class="photos__status" id="fotos-status" role="status">Nenhuma foto adicionada ainda.</p>
+          <ul class="photos" id="fotos-lista" aria-label="Fotos adicionadas"></ul>
+        </div>
+      </section>
+
+      <!-- Declaração e envio -->
+      <section class="step step--send" aria-label="Enviar">
+        <div class="field">
+          <label class="check">
+            <input type="checkbox" name="declaro" id="declaro" required aria-describedby="declaro-erro">
+            <span>Declaro que as informações são verdadeiras e autorizo o uso delas para análise do sinistro.</span>
+          </label>
+          <p class="field__error" id="declaro-erro" hidden></p>
+        </div>
+
+        <p class="form__error" id="envio-erro" role="alert" hidden></p>
+
+        <button class="btn" type="submit" id="btn-enviar">
+          <span class="btn__spinner" aria-hidden="true"></span>
+          <span class="btn__label">Enviar comunicação de sinistro</span>
+        </button>
+        <p class="send__note">Seus dados ficam salvos nesta tela se algo der errado no envio.</p>
+      </section>
+    </form>
+
+    <!-- Sucesso -->
+    <section class="success" id="sucesso" tabindex="-1" aria-labelledby="sucesso-titulo" hidden>
+      <svg class="success__ico" aria-hidden="true"><use href="#i-check"/></svg>
+      <h2 id="sucesso-titulo">Sinistro comunicado</h2>
+      <p>Guarde o número do protocolo:</p>
+      <p class="success__protocol" id="protocolo">—</p>
+      <p>Um analista vai entrar em contato pelo celular informado em até 1 dia útil. Se precisar de guincho ou atendimento urgente, ligue para <a href="tel:08000000000">0800 000 0000</a>.</p>
+    </section>
+  </main>
+
+  <script src="sinistro.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gastos</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #fff; color: #222; }
+  main { max-width: 640px; margin: 0 auto; padding: 16px 16px 120px; }
+  form { display: grid; gap: 8px; }
+  input { padding: 8px; border: 1px solid #ccc; border-radius: 6px; }
+  ul { list-style: none; padding: 0; }
+  li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid #eee; }
+  li .desc { flex: 1; }
+  .valor { color: #999; }
+  .neg { color: #e66; }
+  .del { min-width: 32px; min-height: 32px; margin-left: 8px; padding: 0 10px; border: 1px solid #ccc; border-radius: 6px; background: #f5f5f5; color: #444; cursor: pointer; font-size: 13px; }
+  .del:hover { background: #fbe9e9; border-color: #d99; color: #a33; }
+  :focus-visible { outline: 2px solid #1a66d2; outline-offset: 2px; }
+  .help { font-size: 11px; color: #aaa; }
+  footer { position: fixed; bottom: 0; left: 0; right: 0; background: #333; color: #fff; padding: 24px 16px; }
+  #msg { position: fixed; top: 8px; right: 8px; background: #222; color: #fff; padding: 8px; display: none; }
+  /* Aviso de exclusão com Desfazer: fica acima do rodapé fixo */
+  #aviso-exclusao { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); box-sizing: border-box;
+    display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; background: #222; color: #fff; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,.25); }
+  #aviso-exclusao[hidden] { display: none; }
+  #aviso-exclusao button { min-height: 32px; border: 0; border-radius: 6px; cursor: pointer; font: inherit; }
+  #desfazer { background: #fff; color: #222; font-weight: 600; padding: 0 12px; }
+  #fechar-aviso { background: transparent; color: #ccc; padding: 0 8px; font-size: 18px; line-height: 1; }
+  #aviso-exclusao :focus-visible { outline-color: #8ab4ff; }
+</style>
+</head>
+<body>
+<main>
+  <h1 tabindex="-1">Meus gastos</h1>
+  <form id="novo">
+    <input name="desc" placeholder="Descrição">
+    <input name="valor" placeholder="Valor">
+    <button>Salvar</button>
+  </form>
+  <ul id="lista"></ul>
+</main>
+<footer>Total: <span id="total"></span></footer>
+<div id="msg" role="status"></div>
+<div id="aviso-exclusao" role="status" aria-live="polite" hidden>
+  <span id="aviso-texto"></span>
+  <button type="button" id="desfazer">Desfazer</button>
+  <button type="button" id="fechar-aviso" aria-label="Fechar aviso">×</button>
+</div>
+<script>
+  const CHAVE = "gastos";
+  const PRAZO_DESFAZER = 8000; // ms
+  const novoId = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+
+  function carregar() {
+    const bruto = localStorage.getItem(CHAVE);
+    try {
+      const lista = JSON.parse(bruto || "[]");
+      if (!Array.isArray(lista)) throw new Error("formato inválido");
+      return lista
+        .filter((g) => g.deletedAt == null)            // exclusões de sessões anteriores já passaram do prazo
+        .map((g) => (g.id ? g : { ...g, id: novoId() })); // dados antigos ganham id estável, sem perder nada
+    } catch (e) {
+      localStorage.setItem(CHAVE + "_backup", bruto); // não sobrescreve dado ilegível sem guardar cópia
+      return [];
+    }
+  }
+  let gastos = carregar();
+  const salvar = () => localStorage.setItem(CHAVE, JSON.stringify(gastos));
+  salvar();
+
+  const fmt = (v) => "R$ " + v.toFixed(2).replace(".", ",");
+  function aviso(t) { const m = document.getElementById("msg"); m.textContent = t; m.style.display = "block"; setTimeout(() => m.style.display = "none", 2000); }
+
+  function render() {
+    const ul = document.getElementById("lista");
+    ul.replaceChildren();
+    const visiveis = gastos.filter((g) => g.deletedAt == null);
+    if (!visiveis.length) { const li = document.createElement("li"); li.textContent = "Nada."; ul.appendChild(li); }
+    visiveis.forEach((g) => {
+      const li = document.createElement("li");
+      const desc = Object.assign(document.createElement("span"), { className: "desc", textContent: g.desc });
+      const valor = Object.assign(document.createElement("span"), { className: "valor" + (g.valor < 0 ? " neg" : ""), textContent: fmt(g.valor) });
+      const del = Object.assign(document.createElement("button"), { type: "button", className: "del", textContent: "Excluir" });
+      del.dataset.id = g.id;
+      del.setAttribute("aria-label", `Excluir ${g.desc}, ${fmt(g.valor)}`);
+      li.append(desc, valor, del);
+      ul.appendChild(li);
+    });
+    document.getElementById("total").textContent = fmt(visiveis.reduce((s, g) => s + g.valor, 0));
+  }
+
+  // ---------- Exclusão com Desfazer ----------
+  // O gasto é marcado como excluído (deletedAt) e salvo na hora; some da lista e do total.
+  // Durante o prazo, "Desfazer" restaura. Exclusões seguidas entram no mesmo lote.
+  // Passar o mouse ou focar o aviso pausa o prazo. Ao fim do prazo, a remoção é definitiva.
+  const avisoEl = document.getElementById("aviso-exclusao");
+  const avisoTexto = document.getElementById("aviso-texto");
+  let lote = null; // { ids: Set, restante, fim, timer }
+  let hover = false, foco = false, focoPorCodigo = false;
+  const pausado = () => hover || foco;
+
+  function armar() {
+    clearTimeout(lote.timer);
+    if (pausado()) return;
+    lote.fim = Date.now() + lote.restante;
+    lote.timer = setTimeout(concluirLote, lote.restante);
+  }
+  function pausar() {
+    if (!lote || lote.timer == null) return;
+    lote.restante = Math.max(0, lote.fim - Date.now());
+    clearTimeout(lote.timer); lote.timer = null;
+  }
+  function retomar() {
+    if (!lote || pausado()) return;
+    lote.restante = Math.max(lote.restante, 1500);
+    armar();
+  }
+
+  function excluir(id) {
+    const g = gastos.find((x) => x.id === id);
+    if (!g || g.deletedAt != null) return; // duplo clique não faz nada
+    g.deletedAt = Date.now();
+    salvar();
+    if (!lote) lote = { ids: new Set(), timer: null };
+    lote.ids.add(id);
+    lote.restante = PRAZO_DESFAZER; // nova ação: prazo recomeça para o lote
+    armar();
+    render();
+    const n = lote.ids.size;
+    avisoTexto.textContent = n === 1 ? `“${g.desc}” excluído.` : `${n} gastos excluídos.`;
+    avisoEl.hidden = false;
+    focoPorCodigo = true; // o botão clicado sumiu; foco vai para Desfazer sem pausar o prazo
+    document.getElementById("desfazer").focus();
+    focoPorCodigo = false;
+  }
+
+  function fecharAviso() {
+    const tinhaFoco = avisoEl.contains(document.activeElement);
+    avisoEl.hidden = true; avisoTexto.textContent = "";
+    hover = foco = false;
+    return tinhaFoco;
+  }
+
+  function concluirLote() {
+    if (!lote) return;
+    const ids = lote.ids;
+    clearTimeout(lote.timer); lote = null;
+    gastos = gastos.filter((g) => !ids.has(g.id));
+    salvar();
+    if (fecharAviso()) document.querySelector("h1").focus();
+  }
+
+  function desfazer() {
+    if (!lote) return;
+    const ids = [...lote.ids];
+    clearTimeout(lote.timer); lote = null;
+    gastos.forEach((g) => { if (ids.includes(g.id)) delete g.deletedAt; });
+    salvar();
+    render();
+    fecharAviso();
+    const alvo = document.querySelector(`.del[data-id="${CSS.escape(ids[0])}"]`);
+    (alvo || document.querySelector("h1")).focus();
+    aviso(ids.length === 1 ? "Gasto restaurado." : `${ids.length} gastos restaurados.`);
+  }
+
+  document.getElementById("lista").addEventListener("click", (e) => {
+    const b = e.target.closest(".del");
+    if (b) excluir(b.dataset.id);
+  });
+  document.getElementById("desfazer").addEventListener("click", desfazer);
+  document.getElementById("fechar-aviso").addEventListener("click", concluirLote);
+  avisoEl.addEventListener("mouseenter", () => { hover = true; pausar(); });
+  avisoEl.addEventListener("mouseleave", () => { hover = false; retomar(); });
+  avisoEl.addEventListener("focusin", () => { if (focoPorCodigo) return; foco = true; pausar(); });
+  avisoEl.addEventListener("focusout", (e) => { if (!avisoEl.contains(e.relatedTarget)) { foco = false; retomar(); } });
+  avisoEl.addEventListener("keydown", (e) => { if (e.key === "Escape") concluirLote(); });
+
+  document.getElementById("novo").onsubmit = (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const v = parseFloat(f.valor.value);
+    if (!f.desc.value || isNaN(v)) { aviso("Erro!"); return; }
+    gastos.push({ id: novoId(), desc: f.desc.value, valor: v });
+    salvar();
+    f.reset(); render();
+  };
+  render();
+</script>
+</body>
+</html>

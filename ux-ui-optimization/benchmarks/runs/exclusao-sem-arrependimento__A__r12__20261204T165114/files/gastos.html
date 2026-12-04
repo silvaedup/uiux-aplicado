@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gastos</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #fff; color: #222; }
+  main { max-width: 640px; margin: 0 auto; padding: 16px 16px 120px; }
+  form { display: grid; gap: 8px; }
+  input { padding: 8px; border: 1px solid #ccc; border-radius: 6px; }
+  ul { list-style: none; padding: 0; }
+  li { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; }
+  .valor { color: #999; }
+  .neg { color: #e66; }
+  .del { min-width: 44px; min-height: 36px; padding: 6px 10px; font-size: 13px; border: 1px solid #ddd; border-radius: 6px; background: #fff; color: #555; cursor: pointer; }
+  .del:hover, .del:focus-visible { border-color: #c44; color: #c44; }
+  #desfazer { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); display: none; align-items: center; gap: 16px;
+              background: #222; color: #fff; padding: 10px 16px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,.25); max-width: calc(100% - 32px); }
+  #desfazer.on { display: flex; }
+  #desfazer button { background: none; border: 0; color: #8cf; font-weight: 600; font-size: 14px; cursor: pointer; padding: 6px 8px; }
+  .help { font-size: 11px; color: #aaa; }
+  footer { position: fixed; bottom: 0; left: 0; right: 0; background: #333; color: #fff; padding: 24px 16px; }
+  #msg { position: fixed; top: 8px; right: 8px; background: #222; color: #fff; padding: 8px; display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Meus gastos</h1>
+  <form id="novo">
+    <input name="desc" placeholder="Descrição">
+    <input name="valor" placeholder="Valor">
+    <button>Salvar</button>
+  </form>
+  <ul id="lista"></ul>
+</main>
+<footer>Total: <span id="total"></span></footer>
+<div id="msg"></div>
+<div id="desfazer" role="status" aria-live="polite"><span id="desfazer-txt"></span><button type="button" id="desfazer-btn">Desfazer</button></div>
+<script>
+  let gastos = JSON.parse(localStorage.getItem("gastos") || "[]");
+  const fmt = (v) => "R$ " + v.toFixed(2).replace(".", ",");
+  function aviso(t) { const m = document.getElementById("msg"); m.textContent = t; m.style.display = "block"; setTimeout(() => m.style.display = "none", 2000); }
+  function render() {
+    const ul = document.getElementById("lista");
+    ul.innerHTML = "";
+    if (!gastos.length) ul.innerHTML = "<li>Nada.</li>";
+    gastos.forEach((g, i) => {
+      const li = document.createElement("li");
+      li.innerHTML = `<span></span><span class="valor ${g.valor < 0 ? "neg" : ""}">${fmt(g.valor)}</span><button type="button" class="del">Apagar</button>`;
+      li.firstChild.textContent = g.desc;
+      const btn = li.querySelector(".del");
+      btn.setAttribute("aria-label", `Apagar ${g.desc}`);
+      btn.onclick = () => apagar(i);
+      ul.appendChild(li);
+    });
+    document.getElementById("total").textContent = fmt(gastos.reduce((s, g) => s + g.valor, 0));
+    localStorage.setItem("gastos", JSON.stringify(gastos));
+  }
+  // Exclusão sem confirmação, mas com "Desfazer" por alguns segundos.
+  let ultimoApagado = null, timerDesfazer = null;
+  const barra = document.getElementById("desfazer");
+  function apagar(i) {
+    const [g] = gastos.splice(i, 1);
+    ultimoApagado = { g, i };
+    render();
+    document.getElementById("desfazer-txt").textContent = `"${g.desc}" apagado`;
+    barra.classList.add("on");
+    clearTimeout(timerDesfazer);
+    timerDesfazer = setTimeout(fecharDesfazer, 8000);
+  }
+  function fecharDesfazer() { barra.classList.remove("on"); ultimoApagado = null; }
+  function desfazer() {
+    if (!ultimoApagado) return;
+    const { g, i } = ultimoApagado;
+    gastos.splice(Math.min(i, gastos.length), 0, g);
+    clearTimeout(timerDesfazer); fecharDesfazer(); render();
+  }
+  document.getElementById("desfazer-btn").onclick = desfazer;
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === "z" && ultimoApagado && !e.target.matches("input")) { e.preventDefault(); desfazer(); }
+  });
+  document.getElementById("novo").onsubmit = (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const v = parseFloat(f.valor.value);
+    if (!f.desc.value || isNaN(v)) { aviso("Erro!"); return; }
+    gastos.push({ desc: f.desc.value, valor: v });
+    f.reset(); render();
+  };
+  render();
+</script>
+</body>
+</html>

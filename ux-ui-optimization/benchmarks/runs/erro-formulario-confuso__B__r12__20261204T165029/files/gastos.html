@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gastos</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #fff; color: #222; }
+  main { max-width: 640px; margin: 0 auto; padding: 16px 16px 120px; }
+  form { display: grid; gap: 8px; }
+  label { font-weight: 600; }
+  .campo { display: grid; gap: 4px; }
+  input { padding: 10px; font-size: 16px; border: 1px solid #767676; border-radius: 6px; }
+  input[aria-invalid="true"] { border: 2px solid #b3261e; }
+  .erro { color: #b3261e; font-size: 15px; margin: 0; }
+  .erro:empty { display: none; }
+  .erro::before { content: "⚠ "; }
+  button[type="submit"] { padding: 10px; font-size: 16px; }
+  ul { list-style: none; padding: 0; }
+  li { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; }
+  .valor { color: #999; }
+  .neg { color: #e66; }
+  .del { width: 16px; height: 16px; font-size: 10px; padding: 0; border: 0; background: #eee; cursor: pointer; }
+  .help { font-size: 11px; color: #aaa; }
+  footer { position: fixed; bottom: 0; left: 0; right: 0; background: #333; color: #fff; padding: 24px 16px; }
+  #msg { position: fixed; top: 8px; right: 8px; background: #222; color: #fff; padding: 8px; display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Meus gastos</h1>
+  <form id="novo" novalidate>
+    <div class="campo">
+      <label for="desc">Descrição</label>
+      <input id="desc" name="desc" placeholder="Ex.: Mercado" aria-describedby="erro-desc">
+      <p class="erro" id="erro-desc" aria-live="polite"></p>
+    </div>
+    <div class="campo">
+      <label for="valor">Valor (R$)</label>
+      <input id="valor" name="valor" inputmode="decimal" placeholder="Ex.: 25,90" aria-describedby="erro-valor">
+      <p class="erro" id="erro-valor" aria-live="polite"></p>
+    </div>
+    <button type="submit">Salvar</button>
+  </form>
+  <ul id="lista"></ul>
+</main>
+<footer>Total: <span id="total"></span></footer>
+<div id="msg" role="status"></div>
+<script>
+  let gastos = JSON.parse(localStorage.getItem("gastos") || "[]");
+  const fmt = (v) => "R$ " + v.toFixed(2).replace(".", ",");
+  function aviso(t) { const m = document.getElementById("msg"); m.textContent = t; m.style.display = "block"; setTimeout(() => m.style.display = "none", 2000); }
+  function render() {
+    const ul = document.getElementById("lista");
+    ul.innerHTML = "";
+    if (!gastos.length) ul.innerHTML = "<li>Nada.</li>";
+    gastos.forEach((g, i) => {
+      const li = document.createElement("li");
+      li.innerHTML = `<span>${g.desc}</span><span class="valor ${g.valor < 0 ? "neg" : ""}">${fmt(g.valor)}</span><button class="del" onclick="apagar(${i})">x</button>`;
+      ul.appendChild(li);
+    });
+    document.getElementById("total").textContent = fmt(gastos.reduce((s, g) => s + g.valor, 0));
+    localStorage.setItem("gastos", JSON.stringify(gastos));
+  }
+  function apagar(i) { if (confirm("Tem certeza?")) { gastos.splice(i, 1); render(); } }
+  // Aceita "25,90", "25.90", "R$ 1.234,56" e "-10". Devolve NaN se não for número.
+  function lerValor(txt) {
+    let s = txt.replace(/R\$|\s/gi, "").replace("−", "-");
+    if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
+    return /^-?\d+(\.\d+)?$/.test(s) ? Number(s) : NaN;
+  }
+  function erroCampo(input, texto) {
+    input.setAttribute("aria-invalid", texto ? "true" : "false");
+    document.getElementById("erro-" + input.name).textContent = texto;
+  }
+  const form = document.getElementById("novo");
+  // Some o erro assim que ela começa a corrigir o campo
+  form.addEventListener("input", (e) => erroCampo(e.target, ""));
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const desc = f.desc.value.trim();
+    const v = lerValor(f.valor.value);
+    const erroDesc = desc ? "" : "Escreva com o que foi o gasto. Ex.: Mercado";
+    const erroValor = !f.valor.value.trim()
+      ? "Digite quanto custou. Ex.: 25,90"
+      : isNaN(v) ? "Use só números, com vírgula nos centavos. Ex.: 25,90"
+      : "";
+    erroCampo(f.desc, erroDesc);
+    erroCampo(f.valor, erroValor);
+    if (erroDesc) { f.desc.focus(); return; }
+    if (erroValor) { f.valor.focus(); return; }
+    gastos.push({ desc, valor: v });
+    f.reset(); render();
+    aviso("Gasto salvo.");
+    f.desc.focus();
+  };
+  render();
+</script>
+</body>
+</html>
