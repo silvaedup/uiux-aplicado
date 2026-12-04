@@ -30,8 +30,11 @@ if (!file || !fs.existsSync(file)) { console.error("Uso: node gastos-checks.cjs 
 const http = require("http");
 const ROOT = path.dirname(path.resolve(file));
 const server = http.createServer((req, res) => {
-  const p = path.join(ROOT, decodeURIComponent(req.url.split("?")[0]));
-  if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
+  // A página testada é código não confiável: URI malformada não derruba o servidor (antes: exceção
+  // não tratada) e o caminho precisa ficar dentro de ROOT com separador (antes: "/x/files-outro" passava).
+  let p;
+  try { p = path.resolve(ROOT, "." + decodeURIComponent(req.url.split("?")[0])); } catch { res.writeHead(400); return res.end(); }
+  if (!p.startsWith(ROOT + path.sep) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { "content-type": p.endsWith(".html") ? "text/html; charset=utf-8" : "application/octet-stream" });
   fs.createReadStream(p).pipe(res);
 });
