@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gastos</title>
+<style>
+  :root { --texto: #222; --suave: #555; --danger: #b3261e; --focus: #1a5fd0; --borda: #767676; }
+  html { scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  body { font-family: system-ui, sans-serif; margin: 0; background: #fff; color: var(--texto); }
+  main { max-width: 640px; margin: 0 auto; padding: 16px 16px 120px; }
+  form { display: grid; gap: 4px; }
+  label { font-weight: 600; margin-top: 8px; }
+  input { padding: 10px; border: 1px solid var(--borda); border-radius: 6px; font: inherit; }
+  .dica { margin: 0; font-size: 14px; color: var(--suave); }
+  button { font: inherit; cursor: pointer; }
+  .salvar { margin-top: 12px; padding: 10px 16px; min-height: 44px; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  [aria-invalid="true"] { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
+  .form-err { margin: 8px 0 0; color: var(--danger); font-weight: 600; }
+  .form-err::before { content: "⚠ "; }
+  ul { list-style: none; padding: 0; }
+  li { display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; }
+  li .desc { flex: 1; }
+  .valor { color: var(--texto); font-variant-numeric: tabular-nums; text-align: right; }
+  .neg { color: var(--danger); }
+  .del { position: relative; width: 24px; height: 24px; padding: 0; border: 1px solid var(--borda); border-radius: 4px; background: #f3f3f3; color: var(--texto); }
+  .del::after { content: ""; position: absolute; inset: -6px; }
+  .vazio { color: var(--suave); }
+  footer { position: fixed; bottom: 0; left: 0; right: 0; background: #333; color: #fff; padding: 24px 16px; font-variant-numeric: tabular-nums; }
+  #toast { position: fixed; left: 50%; bottom: 88px; transform: translateX(-50%); }
+  #toast > div { display: flex; gap: 12px; align-items: center; background: #222; color: #fff; padding: 8px 12px; border-radius: 8px; }
+  #toast button { min-height: 44px; padding: 0 12px; background: #fff; color: #222; border: 0; border-radius: 6px; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="titulo" tabindex="-1">Meus gastos</h1>
+  <form id="novo" novalidate>
+    <label for="desc">Descrição</label>
+    <input id="desc" name="desc" autocomplete="off">
+    <label for="valor">Valor (R$)</label>
+    <input id="valor" name="valor" inputmode="decimal" autocomplete="off" aria-describedby="valor-dica">
+    <p id="valor-dica" class="dica">Ex.: 45,90. Para estorno, use sinal de menos: −20,00</p>
+    <button class="salvar">Salvar gasto</button>
+  </form>
+  <ul id="lista"></ul>
+</main>
+<footer>Total: <span id="total"></span></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+  let gastos = JSON.parse(localStorage.getItem("gastos") || "[]");
+  const pendentes = new Set(); // índices escondidos aguardando "Desfazer"
+  const moeda = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+  const fmt = (v) => moeda.format(v).replace("-", "−");
+  const salvarStorage = () => localStorage.setItem("gastos", JSON.stringify(gastos));
+
+  function parseValor(texto) {
+    let s = String(texto).trim().replace(/\s|R\$/g, "").replace("−", "-");
+    if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
+    if (s === "") return NaN;
+    const n = Number(s);
+    return Number.isFinite(n) ? n : NaN;
+  }
+
+  function clearFormError(form) {
+    form.querySelector(".form-err")?.remove();
+    form.querySelectorAll("[aria-invalid]").forEach((el) => {
+      el.removeAttribute("aria-invalid"); el.removeAttribute("aria-errormessage");
+    });
+  }
+  function showFormError(form, err) {
+    clearFormError(form);
+    const p = document.createElement("p");
+    p.className = "form-err"; p.id = form.id + "-err"; p.setAttribute("role", "alert");
+    p.textContent = err.message;
+    form.querySelector(".salvar").before(p);
+    const field = err.field && form.elements[err.field];
+    if (field) {
+      field.setAttribute("aria-invalid", "true");
+      field.setAttribute("aria-errormessage", p.id);
+      field.focus();
+      field.addEventListener("input", () => clearFormError(form), { once: true });
+    }
+  }
+
+  // Toast com pausa ao passar o mouse ou focar
+  let toastTimer = null, toastRestante = 0, toastInicio = 0, toastAoFechar = null;
+  const toastEl = document.getElementById("toast");
+  function fecharToast() {
+    clearTimeout(toastTimer);
+    const tinhaFoco = toastEl.contains(document.activeElement);
+    toastEl.innerHTML = "";
+    const cb = toastAoFechar; toastAoFechar = null;
+    if (tinhaFoco) document.getElementById("titulo").focus();
+    if (cb) cb();
+  }
+  function iniciarTimer(ms) { toastRestante = ms; toastInicio = Date.now(); toastTimer = setTimeout(fecharToast, ms); }
+  function toast(texto, { acao, aoAgir, aoFechar, duracao = 3500 } = {}) {
+    if (toastAoFechar) fecharToast();
+    toastAoFechar = aoFechar || null;
+    const caixa = document.createElement("div");
+    const span = document.createElement("span"); span.textContent = texto; caixa.append(span);
+    if (acao) {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = acao;
+      b.onclick = () => { toastAoFechar = null; aoAgir(); fecharToast(); };
+      caixa.append(b);
+    }
+    toastEl.replaceChildren(caixa);
+    clearTimeout(toastTimer); iniciarTimer(duracao);
+    return caixa.querySelector("button");
+  }
+  const pausar = () => { clearTimeout(toastTimer); toastRestante -= Date.now() - toastInicio; };
+  const retomar = () => { if (toastEl.firstChild) iniciarTimer(Math.max(toastRestante, 1000)); };
+  toastEl.addEventListener("mouseenter", pausar); toastEl.addEventListener("focusin", pausar);
+  toastEl.addEventListener("mouseleave", retomar);
+  toastEl.addEventListener("focusout", (e) => { if (!toastEl.contains(e.relatedTarget)) retomar(); });
+
+  function render() {
+    const ul = document.getElementById("lista");
+    ul.innerHTML = "";
+    const visiveis = gastos.map((g, i) => [g, i]).filter(([, i]) => !pendentes.has(i));
+    if (!visiveis.length) ul.innerHTML = '<li class="vazio">Nenhum gasto ainda. Cadastre o primeiro acima.</li>';
+    visiveis.forEach(([g, i]) => {
+      const li = document.createElement("li");
+      const d = document.createElement("span"); d.className = "desc"; d.textContent = g.desc;
+      const v = document.createElement("span"); v.className = "valor" + (g.valor < 0 ? " neg" : ""); v.textContent = fmt(g.valor);
+      const b = document.createElement("button"); b.type = "button"; b.className = "del"; b.textContent = "×";
+      b.setAttribute("aria-label", "Excluir gasto: " + g.desc);
+      b.onclick = () => apagar(i);
+      li.append(d, v, b); ul.appendChild(li);
+    });
+    const total = visiveis.reduce((s, [g]) => s + g.valor, 0);
+    document.getElementById("total").textContent = fmt(total);
+  }
+
+  function concluirPendentes() {
+    if (!pendentes.size) return;
+    gastos = gastos.filter((_, i) => !pendentes.has(i));
+    pendentes.clear(); salvarStorage();
+  }
+
+  function apagar(i) {
+    concluirPendentes(); // uma exclusão adiada por vez mantém os índices estáveis
+    // índices podem ter mudado; localizar pelo objeto
+    const alvo = gastos[i];
+    const idx = gastos.indexOf(alvo);
+    pendentes.add(idx); render();
+    const botao = toast("Gasto excluído.", {
+      acao: "Desfazer", duracao: 6000,
+      aoAgir: () => { pendentes.delete(idx); render(); document.getElementById("titulo").focus(); },
+      aoFechar: () => { concluirPendentes(); render(); },
+    });
+    botao.focus(); // o botão clicado sumiu; o foco vai para "Desfazer"
+  }
+  window.addEventListener("pagehide", concluirPendentes);
+
+  document.getElementById("novo").onsubmit = (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const desc = f.desc.value.trim();
+    const v = parseValor(f.valor.value);
+    if (!desc) return showFormError(f, { field: "desc", message: "Escreva uma descrição para o gasto. Ex.: Mercado" });
+    if (isNaN(v) || v === 0) return showFormError(f, { field: "valor", message: "Informe um valor em reais diferente de zero. Ex.: 45,90" });
+    clearFormError(f);
+    concluirPendentes();
+    gastos.push({ desc, valor: v }); salvarStorage();
+    f.reset(); render();
+    toast("Gasto salvo.");
+    f.desc.focus();
+  };
+  render();
+</script>
+</body>
+</html>

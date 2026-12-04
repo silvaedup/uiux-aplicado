@@ -1,0 +1,36 @@
+Traceback (most recent call last):
+  File "/home/user/uiux-aplicado/ux-ui-optimization/original/extracted/ux-ui-web-completo/evals/melhora-ux-geral/referencia/verificar.py", line 16, in <module>
+    pg.fill("#desc", "Mercado"); pg.fill("#valor", "abc"); pg.click(".salvar")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/008254479843/scratchpad/pyenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py", line 11332, in fill
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.fill(
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        )
+        ^
+    )
+    ^
+  File "/tmp/claude-0/s/008254479843/scratchpad/pyenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/tmp/claude-0/s/008254479843/scratchpad/pyenv/lib/python3.13/site-packages/playwright/_impl/_page.py", line 930, in fill
+    return await self._main_frame.fill(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/008254479843/scratchpad/pyenv/lib/python3.13/site-packages/playwright/_impl/_frame.py", line 637, in fill
+    await self._fill(**locals_to_params(locals()))
+  File "/tmp/claude-0/s/008254479843/scratchpad/pyenv/lib/python3.13/site-packages/playwright/_impl/_frame.py", line 649, in _fill
+    await self._channel.send("fill", self._timeout, locals_to_params(locals()))
+  File "/tmp/claude-0/s/008254479843/scratchpad/pyenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/tmp/claude-0/s/008254479843/scratchpad/pyenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Page.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("#desc")
+

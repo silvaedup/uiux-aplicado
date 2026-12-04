@@ -1,0 +1,6 @@
+upstream/*/
+!upstream/README.md
+__pycache__/
+*.pyc
+node_modules/
+benchmarks/runs/**/workdir/
