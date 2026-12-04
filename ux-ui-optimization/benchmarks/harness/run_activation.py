@@ -58,6 +58,9 @@ def run(case, group, rep, a):
         elif ev.get("type") == "result":
             cost = ev.get("total_cost_usd")
     shutil.rmtree(work.parent, ignore_errors=True)
+    if "hit your" in out or not cost:
+        print(f"{rid}: LIMITE DE USO ou falha sem custo; parando.", flush=True)
+        sys.exit(3)
     refs = sorted({Path(r).stem for r in reads if r.startswith(("references", "knowledge"))})
     exp = case.get("expect_refs", [])
     hit = [any(alt in refs for alt in e.split("|")) for e in exp]

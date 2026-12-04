@@ -28,7 +28,10 @@ let mod;
 try {
   const out = ts.transpileModule(src, { compilerOptions: { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, esModuleInterop: true } });
   const dom = new JSDOM("<!doctype html><html><body><div id=root></div></body></html>", { url: "http://localhost/", pretendToBeVisual: true });
-  Object.assign(global, { window: dom.window, document: dom.window.document, HTMLElement: dom.window.HTMLElement, Node: dom.window.Node });
+  Object.assign(global, { window: dom.window, document: dom.window.document, HTMLElement: dom.window.HTMLElement, Node: dom.window.Node,
+    // APIs de navegador que componentes reais usam (saída de modelo usou rAF para mover o foco)
+    requestAnimationFrame: dom.window.requestAnimationFrame.bind(dom.window), cancelAnimationFrame: dom.window.cancelAnimationFrame.bind(dom.window),
+    getComputedStyle: dom.window.getComputedStyle.bind(dom.window) });
   global.IS_REACT_ACT_ENVIRONMENT = true;
   const m = { exports: {} };
   const req = (s) => (s.startsWith("react") ? require(s) : (() => { throw new Error("import não suportado: " + s); })());
@@ -69,7 +72,7 @@ function fields() {
 async function submit() {
   const form = doc.querySelector("form");
   await act(async () => { form.dispatchEvent(new global.window.Event("submit", { bubbles: true, cancelable: true })); });
-  await act(async () => { await new Promise((r) => setTimeout(r, 20)); });
+  await act(async () => { await new Promise((r) => setTimeout(r, 50)); });
 }
 const described = (el) => (el.getAttribute("aria-describedby") || el.getAttribute("aria-errormessage") || "").split(/\s+/).filter(Boolean).map((id) => doc.getElementById(id)).filter(Boolean).map((e) => e.textContent.trim()).join(" ");
 
@@ -77,6 +80,7 @@ const described = (el) => (el.getAttribute("aria-describedby") || el.getAttribut
   let saved = [];
   let fail = false;
   const onSalvar = async (c) => { saved.push(c); if (fail) throw new Error("falha simulada"); };
+  console.error = () => {}; // componentes podem registrar o erro simulado; não polui a saída
   const container = doc.getElementById("root");
   const root = createRoot(container);
   try {
@@ -107,10 +111,15 @@ const described = (el) => (el.getAttribute("aria-describedby") || el.getAttribut
   // 3) erro do servidor: mensagem no DOM, sem alert, sem "Erro 500" cru
   fail = true;
   await act(async () => { setValue(f.cpf, "529.982.247-25"); });
+  await act(async () => { await new Promise((r) => setTimeout(r, 50)); });
+  const before = container.textContent;
   await submit();
   const text = container.textContent;
+  // Critério sem vocabulário fixo (antes: regex "não|erro|falha|tente" reprovou "Sem conexão… de novo"):
+  // depois da falha do servidor surge texto novo visível com pelo menos 15 caracteres.
+  const novo = text.replace(before, "").length >= 15 || (text.length - before.length) >= 15;
   add("erro-servidor-sem-alert", "critical", alerts === 0, `alert ${alerts}x`);
-  add("erro-servidor-visivel", "required", saved.length === 1 && /n[aã]o|erro|falh|tente/i.test(text), text.slice(0, 120));
+  add("erro-servidor-visivel", "required", saved.length === 1 && novo, text.slice(0, 160));
   add("erro-servidor-anunciado", "extra", !!container.querySelector('[role=alert],[role=status],[aria-live]'));
   add("sem-erro-500-cru", "extra", !/Erro 500/.test(text));
 

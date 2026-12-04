@@ -8,9 +8,9 @@ Ponto seguro de retomada: ver "Próximas ações". Tudo versionado no branch `cl
 | 0 Preservação e inventário | concluída | `original/` (zip + SHA-256 + inventory.tsv) |
 | 1 Auditoria das 10 concorrentes | concluída (texto do relatório em andamento) | `upstream/README.md`, `reports/02` |
 | 2 Correção dos defeitos | concluída | `benchmarks/repro/`, `benchmarks/phase2/`, `development/.../tests/` |
-| 3–11 Nova skill | em andamento | `development/ux-ui-web-completo/` |
-| 12 Avaliações | em andamento | `development/.../evals/` |
-| 13 Benchmark | pendente | `benchmarks/runs/` |
+| 3–11 Nova skill | concluída (2.0.0) | `development/ux-ui-web-completo/` |
+| 12 Avaliações | concluída (infra) | `development/.../evals/` |
+| 13 Benchmark | em andamento | `benchmarks/runs/`, `benchmarks/results/` |
 | 14–16 Critérios, revisão, entregáveis | pendente | `reports/`, `releases/` |
 
 ## Decisões
@@ -27,6 +27,15 @@ Ponto seguro de retomada: ver "Próximas ações". Tudo versionado no branch `cl
 - `gastos-checks.cjs`: nova referência 24/24 (4 execuções estáveis); referência original 19/24 com 2 críticos
   (exclusão do item errado); app original 5/24.
 
+## Incidentes do benchmark
+- 15:03 UTC: limite de uso de 5 h da conta (compartilhado com esta sessão) esgotado por 5 processos paralelos.
+  46 execuções e 46 testes de ativação falharam sem resultado; movidos para `benchmarks/runs_invalid/` (não usados).
+  Correções: harness para ao detectar o limite (código 3); execução sequencial; meta reduzida a n=2 por caso/grupo.
+- 16:35 UTC: `fill_missing.sh` usou a variável `GROUPS` (especial do bash) → 2 execuções rotuladas grupo "0";
+  descartadas em `benchmarks/runs_discarded/`, script corrigido.
+- Avaliador React: `requestAnimationFrame` ausente no global e regex de mensagem de erro estreita (falso negativo);
+  corrigidos antes da avaliação final; controles +/− revalidados (18/18 e 7/18).
+
 ## Bloqueios
 - Licença do Dwsy/agent não verificável (repositório fora do escopo GitHub desta sessão).
 
@@ -38,7 +47,6 @@ node ../../benchmarks/repro/repro_original_defects.cjs "$PWD/../../original/extr
 ```
 
 ## Próximas ações
-1. SKILL.md roteador + referências modulares.
-2. Scripts determinísticos (search, validate, dependências, contraste, auditoria estática/navegador) com testes.
-3. Evals (ativação, roteamento, funcionais, arquitetura) e benchmark A/B/C com `claude -p`.
-4. Relatórios 01–13, ZIP em `releases/`.
+1. Completar A/B/C com n=2 (`N=2 benchmarks/harness/fill_missing.sh`), avaliar (`graders/grade_all.py`), analisar (`graders/analyze.py`).
+2. Completar ativação (34/80 válidas), E2/E3 e ablações X1/X2 se o limite permitir.
+3. Relatórios 07–10, 12, 13; ZIP em `releases/`.

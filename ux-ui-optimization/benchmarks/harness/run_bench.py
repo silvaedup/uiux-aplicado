@@ -73,7 +73,7 @@ def parse_stream(path: Path, skill_dir_marker: str, name: str = SKILL_NAME):
                         p = inp.get("file_path") or inp.get("path") or inp.get("command") or s
                         m["skill_reads"].append(str(p)[-140:])
         elif ev.get("type") == "result":
-            m["result"] = {k: ev.get(k) for k in ("subtype", "is_error", "duration_ms", "duration_api_ms", "num_turns", "total_cost_usd", "usage", "modelUsage")}
+            m["result"] = {k: ev.get(k) for k in ("subtype", "is_error", "duration_ms", "duration_api_ms", "num_turns", "total_cost_usd", "usage", "modelUsage", "api_error_status")}
             m["final_text"] = ev.get("result", "")
     return m
 
@@ -115,6 +115,10 @@ def run_one(case: dict, group: str, rep: int, budget: float, skills: dict, timeo
     r = metrics.get("result") or {}
     print(f'{run_id}: exit={meta["exit_code"]} turns={r.get("num_turns")} cost={r.get("total_cost_usd")} '
           f'tools={metrics["tool_calls"]} skill={metrics["skill_invoked"]} reads={len(metrics["skill_reads"])} wall={meta["wall_s"]}s', flush=True)
+    if "hit your" in (metrics.get("final_text") or "") or r.get("api_error_status") == 429:
+        print("LIMITE DE USO atingido: execução inválida, parando para não gravar falhas em série.", flush=True)
+        shutil.move(str(out), str(BENCH / "runs_invalid" / run_id))
+        sys.exit(3)
     return meta["exit_code"] == 0, (r.get("total_cost_usd") or 0)
 
 
