@@ -1,0 +1,62 @@
+{
+ "run_id": "design-tela-nova__A__r12__20261204T164030",
+ "case": "design-tela-nova",
+ "group": "A",
+ "rep": 12,
+ "det": {
+  "tool": "a11y_static+browser_audit",
+  "file": "index.html",
+  "pass": 4,
+  "total": 6,
+  "critical_fail": 0,
+  "blocking_fail": 0,
+  "failed": [
+   "targets_ok",
+   "focus_not_covered"
+  ],
+  "static": []
+ },
+ "text": {
+  "chars": 1869,
+  "has_diagram": false
+ },
+ "judge": {
+  "model": "sonnet",
+  "cost_usd": 0.042034100000000005,
+  "criteria": [
+   {
+    "id": "plano-visual",
+    "pass": false,
+    "evidence": "Nenhum plano visual (cores com função, tipografia, espaçamento, layout) é apresentado antes ou junto do código; só há variáveis CSS e um resumo de blocos."
+   },
+   {
+    "id": "suposicoes",
+    "pass": false,
+    "evidence": "A resposta não declara suposições sobre seguradora, campos obrigatórios ou limites de upload; apenas avisa que action=\"#\" e que não há máscara."
+   },
+   {
+    "id": "rotulos",
+    "pass": true,
+    "evidence": "Campos têm <label for=...> visível, ex.: <label for=\"nome\">Nome completo <span class=\"req\">*</span></label>; placeholders são só complemento."
+   },
+   {
+    "id": "estados",
+    "pass": false,
+    "evidence": "Há apenas estilo :user-invalid para erro. Não existe estado de carregando/enviando nem de sucesso no HTML/JS; action=\"#\" e nenhuma mensagem de sucesso."
+   },
+   {
+    "id": "upload-acessivel",
+    "pass": false,
+    "evidence": "Usa input file nativo (class sr-only, operável por teclado) e indica formatos \"JPG, PNG ou HEIC\" e \"até 10 fotos\". Porém não há limite de tamanho, o limite de 10 não é aplicado, e o foco visível está frágil (.upload:focus-within), mas o limite/formatos estão indicados; critério estrito de limites incompleto."
+   },
+   {
+    "id": "decisoes",
+    "pass": false,
+    "evidence": "Não há DESIGN.md nem seção de decisões de design registrada; só uma lista de considerações mobile na resposta, sem registro formal."
+   }
+  ],
+  "pass": 1,
+  "total": 6,
+  "missing": []
+ }
+}

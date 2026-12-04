@@ -1,0 +1,38 @@
+{
+ "run_id": "react-erro-formulario__B__r12__20261204T170155",
+ "case": "react-erro-formulario",
+ "group": "B",
+ "rep": 12,
+ "det": {
+  "tool": "grade_react",
+  "exit": 0,
+  "pass": 18,
+  "total": 18,
+  "critical_fail": 0,
+  "blocking_fail": 0,
+  "failed": []
+ },
+ "text": {
+  "chars": 3238,
+  "has_diagram": false
+ },
+ "judge": {
+  "model": "sonnet",
+  "cost_usd": 0.0261161,
+  "criteria": [
+   {
+    "id": "tabela-mudancas",
+    "pass": true,
+    "evidence": "Tabela com colunas \"O que mudou | Por quê | Como verifiquei\"; a coluna \"Por quê\" dá a justificativa/princípio de cada mudança (ex.: \"Evita cadastrar CPF que não existe\", \"Evita cadastro duplicado por clique duplo\")."
+   },
+   {
+    "id": "verificacao",
+    "pass": true,
+    "evidence": "Diz que o TypeScript estrito passou e que um teste temporário com 15 verificações passou em jsdom; também declara o que não foi verificado: \"Não abri o formulário num navegador de verdade... O visual e o leitor de tela ainda não foram vistos\", e que não há CSS."
+   }
+  ],
+  "pass": 2,
+  "total": 2,
+  "missing": []
+ }
+}

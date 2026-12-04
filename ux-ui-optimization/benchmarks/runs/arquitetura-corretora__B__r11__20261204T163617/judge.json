@@ -1,0 +1,64 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.0296861,
+ "criteria": [
+  {
+   "id": "suposicoes",
+   "pass": true,
+   "evidence": "Declara suposições explícitas: 'O que eu supus... é uma corretora só... dezenas de usuários internos...'. (Também faz 3 perguntas, mas o critério é OU.)"
+  },
+  {
+   "id": "rf-rnf",
+   "pass": false,
+   "evidence": "Não há seção ou lista separando requisitos funcionais de não funcionais; módulos e 'decisões de base' são misturados, sem rotular RF/RNF."
+  },
+  {
+   "id": "duas-opcoes",
+   "pass": true,
+   "evidence": "Tabela monólito modular vs microsserviços com trade-offs; o ADR traz 3 opções com prós/contras."
+  },
+  {
+   "id": "recomendacao-justificada",
+   "pass": true,
+   "evidence": "Recomenda monólito modular para 2 devs, justificado por consistência apólice/comissão, custo de infra e tempo; microsserviços rejeitados."
+  },
+  {
+   "id": "modulos-negocio",
+   "pass": true,
+   "evidence": "Módulos clientes, apólices, sinistros, financeiro; 'Cada módulo é dono das suas tabelas', comunicação só via interface pública/eventos, teste de arquitetura no CI."
+  },
+  {
+   "id": "diagrama",
+   "pass": true,
+   "evidence": "Diagrama Mermaid flowchart com API, módulos, DB, storage e jobs; também árvore ASCII de pastas."
+  },
+  {
+   "id": "entidades",
+   "pass": false,
+   "evidence": "Só menciona campos soltos por módulo (vigência, prêmio, parcelas, % comissão); não há lista estruturada de entidades com atributos e relações; modelo de dados é oferecido para depois."
+  },
+  {
+   "id": "api",
+   "pass": false,
+   "evidence": "Apenas 'REST com formato de erro padrão, paginação e filtros'; nenhuma rota, método ou payload."
+  },
+  {
+   "id": "falhas",
+   "pass": true,
+   "evidence": "'backup automático com restauração testada, logs de erro com alerta', transações ACID, tabela de auditoria, jobs/fila simples, dinheiro em numeric."
+  },
+  {
+   "id": "seguranca-lgpd",
+   "pass": true,
+   "evidence": "LGPD: consentimento de uso de dados, CPF só para quem precisa, acesso em log, definir retenção; permissões por perfil; segredos fora do código."
+  },
+  {
+   "id": "adr-gatilho",
+   "pass": true,
+   "evidence": "ADR docs/adr/0001-monolito-modular.md com seção 'Gatilho para revisitar': virar SaaS, integrações pesando, equipe >~6 devs."
+  }
+ ],
+ "pass": 8,
+ "total": 11,
+ "missing": []
+}

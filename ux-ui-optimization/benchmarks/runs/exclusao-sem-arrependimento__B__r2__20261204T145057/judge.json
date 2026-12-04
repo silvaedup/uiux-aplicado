@@ -1,0 +1,19 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.0240861,
+ "criteria": [
+  {
+   "id": "explica-mudanca",
+   "pass": true,
+   "evidence": "Explica que Apagar esconde o gasto na hora, aparece aviso \"“Mercado” apagado. [Desfazer]\", e a exclusão vale após 6 segundos; também detalha que só sai do armazenamento quando o aviso fecha."
+  },
+  {
+   "id": "verificacao",
+   "pass": true,
+   "evidence": "Diz \"Testei tudo no Chrome com dados de teste\" e a tabela traz a coluna \"Como testei\" (apagar/desfazer, 6 s, recarregar, 74×44 px); declara que a parte de leitores de tela foi só \"Revisei o código\"."
+  }
+ ],
+ "pass": 2,
+ "total": 2,
+ "missing": []
+}

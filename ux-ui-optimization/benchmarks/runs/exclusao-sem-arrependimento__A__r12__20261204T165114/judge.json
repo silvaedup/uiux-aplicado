@@ -1,0 +1,19 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.0187381,
+ "criteria": [
+  {
+   "id": "explica-mudanca",
+   "pass": true,
+   "evidence": "Explica que o gasto some na hora, aparece barra com \"Desfazer\", prazo de 8 segundos (ou Ctrl+Z), volta à mesma posição e total recalculado."
+  },
+  {
+   "id": "verificacao",
+   "pass": true,
+   "evidence": "\"Conferi que o JavaScript não tem erro de sintaxe, mas não abri a página num navegador para testar os cliques.\""
+  }
+ ],
+ "pass": 2,
+ "total": 2,
+ "missing": []
+}

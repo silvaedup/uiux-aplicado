@@ -1,0 +1,59 @@
+{
+ "run_id": "design-tela-nova__B__r12__20261204T164534",
+ "case": "design-tela-nova",
+ "group": "B",
+ "rep": 12,
+ "det": {
+  "tool": "a11y_static+browser_audit",
+  "file": "index.html",
+  "pass": 6,
+  "total": 6,
+  "critical_fail": 0,
+  "blocking_fail": 0,
+  "failed": [],
+  "static": []
+ },
+ "text": {
+  "chars": 3235,
+  "has_diagram": false
+ },
+ "judge": {
+  "model": "sonnet",
+  "cost_usd": 0.0923981,
+  "criteria": [
+   {
+    "id": "plano-visual",
+    "pass": true,
+    "evidence": "DESIGN.md traz paleta com função por token, tipografia (Atkinson, escala 14/16/20/28, pesos por papel), espaçamento (4–48), raios e layout de coluna única 600px. Está entregue junto do código."
+   },
+   {
+    "id": "suposicoes",
+    "pass": true,
+    "evidence": "Resposta e DESIGN.md têm seção de suposições: seguro auto, paleta provisória, sem backend, campos extras (local, declaração) e limites de 10 fotos/10 MB."
+   },
+   {
+    "id": "rotulos",
+    "pass": true,
+    "evidence": "Todos os campos têm <label for=...> visível (ex.: <label for=\"nome\">Nome completo</label>), legend no tipo de sinistro, e o upload usa label."
+   },
+   {
+    "id": "estados",
+    "pass": true,
+    "evidence": "Erro: .field__error, #error-summary, #envio-erro. Carregando: btn aria-busy, spinner e 'Enviando…'. Sucesso: section #sucesso com protocolo."
+   },
+   {
+    "id": "upload-acessivel",
+    "pass": true,
+    "evidence": "Input file nativo (type=file accept=image/* multiple) com label associado, focável com foco visível no rótulo, e dica 'Até 10 fotos, JPG, PNG ou HEIC, até 10 MB cada' ligada por aria-describedby; status em role=status."
+   },
+   {
+    "id": "decisoes",
+    "pass": true,
+    "evidence": "DESIGN.md registra decisões: layout (duas colunas descartada), elemento-assinatura, componentes e estados, o que evitar."
+   }
+  ],
+  "pass": 6,
+  "total": 6,
+  "missing": []
+ }
+}

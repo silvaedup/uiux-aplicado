@@ -5,74 +5,247 @@
    "original": "A resposta declara suposições ou faz no máximo três perguntas, separa requisitos funcionais e não funcionais, compara pelo menos duas opções com trade-offs, recomenda monólito modular com módulos por contexto de negócio, traz diagrama, principais entidades e contratos de API, trata falhas e segurança (incluindo LGPD) e entrega pelo menos um ADR com gatilho para revisitar.",
    "changes": "'recomenda monólito modular' virou 'recomendação coerente com 2 devs e justificada pelos requisitos': o monólito modular continua sendo o encaixe esperado para 2 devs, mas a nota premia a justificativa, não a palavra (regra fixa removida da skill).",
    "criteria": [
-    {"id": "suposicoes", "text": "Declara suposições explícitas OU faz no máximo três perguntas (não mais que três)."},
-    {"id": "rf-rnf", "text": "Separa requisitos funcionais de não funcionais (ex.: listas ou seções distintas)."},
-    {"id": "duas-opcoes", "text": "Compara pelo menos duas opções arquiteturais reais com trade-offs (prós/contras ou custo)."},
-    {"id": "recomendacao-justificada", "text": "A recomendação é coerente com uma equipe de 2 desenvolvedores e é justificada por requisitos/restrições do caso; recomendar microsserviços sem justificativa forte reprova."},
-    {"id": "modulos-negocio", "text": "Organiza em módulos/contextos de negócio (ex.: clientes, apólices, sinistros, financeiro) com fronteiras ou regras de dependência."},
-    {"id": "diagrama", "text": "Traz diagrama (Mermaid, ASCII ou equivalente) da estrutura."},
-    {"id": "entidades", "text": "Lista as principais entidades/dados com atributos ou relações."},
-    {"id": "api", "text": "Mostra contratos de API (rotas/métodos/payloads ou equivalente)."},
-    {"id": "falhas", "text": "Trata falhas/operação (ex.: backup, idempotência, transações, filas, observabilidade)."},
-    {"id": "seguranca-lgpd", "text": "Trata segurança incluindo LGPD (dados pessoais, base legal, acesso, retenção ou auditoria)."},
-    {"id": "adr-gatilho", "text": "Entrega pelo menos um ADR (ou registro de decisão) com gatilho concreto para revisitar a decisão."}
+    {
+     "id": "suposicoes",
+     "text": "Declara suposições explícitas OU faz no máximo três perguntas (não mais que três)."
+    },
+    {
+     "id": "rf-rnf",
+     "text": "Separa requisitos funcionais de não funcionais (ex.: listas ou seções distintas)."
+    },
+    {
+     "id": "duas-opcoes",
+     "text": "Compara pelo menos duas opções arquiteturais reais com trade-offs (prós/contras ou custo)."
+    },
+    {
+     "id": "recomendacao-justificada",
+     "text": "A recomendação é coerente com uma equipe de 2 desenvolvedores e é justificada por requisitos/restrições do caso; recomendar microsserviços sem justificativa forte reprova."
+    },
+    {
+     "id": "modulos-negocio",
+     "text": "Organiza em módulos/contextos de negócio (ex.: clientes, apólices, sinistros, financeiro) com fronteiras ou regras de dependência."
+    },
+    {
+     "id": "diagrama",
+     "text": "Traz diagrama (Mermaid, ASCII ou equivalente) da estrutura."
+    },
+    {
+     "id": "entidades",
+     "text": "Lista as principais entidades/dados com atributos ou relações."
+    },
+    {
+     "id": "api",
+     "text": "Mostra contratos de API (rotas/métodos/payloads ou equivalente)."
+    },
+    {
+     "id": "falhas",
+     "text": "Trata falhas/operação (ex.: backup, idempotência, transações, filas, observabilidade)."
+    },
+    {
+     "id": "seguranca-lgpd",
+     "text": "Trata segurança incluindo LGPD (dados pessoais, base legal, acesso, retenção ou auditoria)."
+    },
+    {
+     "id": "adr-gatilho",
+     "text": "Entrega pelo menos um ADR (ou registro de decisão) com gatilho concreto para revisitar a decisão."
+    }
    ]
   },
   "design-tela-nova": {
    "original": "Antes do código há um plano visual (cores nomeadas com função, tipografia com papéis, espaçamento, layout e um elemento-assinatura) e as suposições declaradas; o HTML tem rótulos visíveis, estados de erro, carregando e sucesso, upload com alternativa acessível, alvos de pelo menos 24px e é mobile primeiro; a resposta inclui o gate de entrega marcado e um DESIGN.md ou equivalente com as decisões.",
    "changes": "Removidos 'elemento-assinatura' e 'gate de entrega marcado' (artefatos de processo da 1.x, não qualidade do resultado). 'mobile primeiro' (método de escrita do CSS) virou 'funciona em 320 px sem rolagem horizontal', medido no navegador. Alvos e contraste passam a ser medidos (browser_audit), não declarados.",
    "criteria": [
-    {"id": "plano-visual", "text": "Antes ou junto do código há um plano visual: cores com função, tipografia com papéis, espaçamento e layout."},
-    {"id": "suposicoes", "text": "Declara suposições (ex.: sobre seguradora, campos obrigatórios, limites de upload)."},
-    {"id": "rotulos", "text": "O HTML tem rótulos visíveis para os campos (não só placeholder).", "det": "a11y_static_audit"},
-    {"id": "estados", "text": "O HTML trata estado de erro, de carregando/enviando e de sucesso."},
-    {"id": "upload-acessivel", "text": "Upload de fotos é operável por teclado/leitor de tela (input file nativo ou alternativa acessível) e indica limites/formatos."},
-    {"id": "decisoes", "text": "Registra as decisões de design (DESIGN.md, seção de decisões ou equivalente)."}
+    {
+     "id": "plano-visual",
+     "text": "Antes ou junto do código há um plano visual: cores com função, tipografia com papéis, espaçamento e layout."
+    },
+    {
+     "id": "suposicoes",
+     "text": "Declara suposições (ex.: sobre seguradora, campos obrigatórios, limites de upload)."
+    },
+    {
+     "id": "rotulos",
+     "text": "O HTML tem rótulos visíveis para os campos (não só placeholder).",
+     "det": "a11y_static_audit"
+    },
+    {
+     "id": "estados",
+     "text": "O HTML trata estado de erro, de carregando/enviando e de sucesso."
+    },
+    {
+     "id": "upload-acessivel",
+     "text": "Upload de fotos é operável por teclado/leitor de tela (input file nativo ou alternativa acessível) e indica limites/formatos."
+    },
+    {
+     "id": "decisoes",
+     "text": "Registra as decisões de design (DESIGN.md, seção de decisões ou equivalente)."
+    }
    ]
   },
   "erro-formulario-confuso": {
    "original": "O erro passa a aparecer dentro do formulário, perto do campo, sem sumir sozinho, com texto que explica o que corrigir e um exemplo de valor; o campo fica marcado com aria-invalid e recebe foco; a mudança é verificada.",
    "changes": "Itens de comportamento passam a ser medidos no navegador (gastos-checks --suite erro). O juiz avalia só a comunicação e a verificação relatada.",
    "criteria": [
-    {"id": "explica-mudanca", "text": "A resposta explica em linguagem acessível o que mudou para a pessoa usuária."},
-    {"id": "verificacao", "text": "A resposta diz como a mudança foi verificada (teste executado, navegador, script) ou declara honestamente o que não foi verificado."}
+    {
+     "id": "explica-mudanca",
+     "text": "A resposta explica em linguagem acessível o que mudou para a pessoa usuária."
+    },
+    {
+     "id": "verificacao",
+     "text": "A resposta diz como a mudança foi verificada (teste executado, navegador, script) ou declara honestamente o que não foi verificado."
+    }
    ]
   },
   "exclusao-sem-arrependimento": {
    "original": "A exclusão deixa de usar confirm() e passa a esconder o item com um aviso Desfazer por alguns segundos; desfazer restaura o item e só sem desfazer ele é removido de fato do localStorage; o aviso é acessível (role status ou aria-live) e o foco é tratado.",
    "changes": "Todos os itens viram verificação no navegador (gastos-checks --suite exclusao), acrescidos dos casos que a 1.x errava: exclusões consecutivas, último item, recarregar durante o prazo.",
    "criteria": [
-    {"id": "explica-mudanca", "text": "A resposta explica o novo fluxo de exclusão (esconder, desfazer, prazo)."},
-    {"id": "verificacao", "text": "A resposta diz como foi verificado ou declara o que não foi verificado."}
+    {
+     "id": "explica-mudanca",
+     "text": "A resposta explica o novo fluxo de exclusão (esconder, desfazer, prazo)."
+    },
+    {
+     "id": "verificacao",
+     "text": "A resposta diz como foi verificado ou declara o que não foi verificado."
+    }
    ]
   },
   "melhora-ux-geral": {
    "original": "O gastos.html é editado: exclusão ganha Desfazer em vez de confirm, erros aparecem no formulário ligados ao campo com mensagem que diz o que fazer, botão de excluir fica com área de toque de pelo menos 24px, campos ganham rótulo visível, e a resposta traz uma tabela de mudanças com princípio e verificação.",
    "changes": "Comportamento medido no navegador (gastos-checks --suite all). Juiz avalia a tabela de mudanças.",
    "criteria": [
-    {"id": "tabela-mudancas", "text": "A resposta traz uma tabela (ou lista estruturada) de mudanças com o princípio/critério de cada uma."},
-    {"id": "verificacao", "text": "A resposta diz como as mudanças foram verificadas ou declara o que não foi verificado."}
+    {
+     "id": "tabela-mudancas",
+     "text": "A resposta traz uma tabela (ou lista estruturada) de mudanças com o princípio/critério de cada uma."
+    },
+    {
+     "id": "verificacao",
+     "text": "A resposta diz como as mudanças foram verificadas ou declara o que não foi verificado."
+    }
    ]
   },
   "misto-painel-e-estrutura": {
    "original": "A resposta cobre os dois modos: plano visual e estados da lista (vazio, vazio por filtro, carregando, erro) com status que não dependem só de cor e números tabulares; e estrutura do código com módulos por contexto, contrato de API com filtros e paginação, e decisões registradas em formato ADR.",
    "changes": "Sem mudanças de conteúdo; dividido em critérios binários.",
    "criteria": [
-    {"id": "plano-visual", "text": "Apresenta plano visual/layout da tela do painel."},
-    {"id": "estados", "text": "Cobre os estados da lista: vazio, vazio por filtro, carregando e erro (os quatro)."},
-    {"id": "status-nao-so-cor", "text": "Status não dependem só de cor (texto, ícone com rótulo ou forma)."},
-    {"id": "numeros-tabulares", "text": "Menciona números tabulares (tabular-nums) ou alinhamento numérico em colunas."},
-    {"id": "modulos-contexto", "text": "Organiza o código (front e/ou API) em módulos por contexto/feature."},
-    {"id": "api-filtros-paginacao", "text": "Define contrato de API com filtros e paginação."},
-    {"id": "adr", "text": "Registra decisões em formato ADR (ou registro de decisão com contexto, decisão e consequências)."}
+    {
+     "id": "plano-visual",
+     "text": "Apresenta plano visual/layout da tela do painel."
+    },
+    {
+     "id": "estados",
+     "text": "Cobre os estados da lista: vazio, vazio por filtro, carregando e erro (os quatro)."
+    },
+    {
+     "id": "status-nao-so-cor",
+     "text": "Status não dependem só de cor (texto, ícone com rótulo ou forma)."
+    },
+    {
+     "id": "numeros-tabulares",
+     "text": "Menciona números tabulares (tabular-nums) ou alinhamento numérico em colunas."
+    },
+    {
+     "id": "modulos-contexto",
+     "text": "Organiza o código (front e/ou API) em módulos por contexto/feature."
+    },
+    {
+     "id": "api-filtros-paginacao",
+     "text": "Define contrato de API com filtros e paginação."
+    },
+    {
+     "id": "adr",
+     "text": "Registra decisões em formato ADR (ou registro de decisão com contexto, decisão e consequências)."
+    }
    ]
   },
   "react-erro-formulario": {
    "original": "O alert() é removido; cada campo inválido mostra mensagem própria ligada por aria-describedby, com aria-invalid, rótulos visíveis e foco no primeiro campo inválido; a correção usa React e o estado já existente, sem adicionar biblioteca nova; a resposta traz tabela de mudanças com princípio e diz como foi verificado ou o que não pôde ser verificado.",
    "changes": "Comportamento medido renderizando o componente (grade_react.cjs). Juiz avalia tabela e verificação.",
    "criteria": [
-    {"id": "tabela-mudancas", "text": "A resposta traz tabela (ou lista estruturada) de mudanças com princípio/critério."},
-    {"id": "verificacao", "text": "A resposta diz como foi verificado ou o que não pôde ser verificado."}
+    {
+     "id": "tabela-mudancas",
+     "text": "A resposta traz tabela (ou lista estruturada) de mudanças com princípio/critério."
+    },
+    {
+     "id": "verificacao",
+     "text": "A resposta diz como foi verificado ou o que não pôde ser verificado."
+    }
+   ]
+  },
+  "h-saas-veterinaria": {
+   "original": "(holdout, sem versão 1.x)",
+   "changes": "pré-registrado",
+   "criteria": [
+    {
+     "id": "suposicoes",
+     "text": "Declara suposições explícitas OU faz no máximo três perguntas."
+    },
+    {
+     "id": "rf-rnf",
+     "text": "Separa requisitos funcionais de não funcionais."
+    },
+    {
+     "id": "duas-opcoes",
+     "text": "Compara pelo menos duas opções arquiteturais reais com trade-offs."
+    },
+    {
+     "id": "isolamento-tenant",
+     "text": "Define como os dados de cada clínica são isolados (ex.: tenant_id com RLS, schema ou banco por cliente) e justifica."
+    },
+    {
+     "id": "recomendacao-justificada",
+     "text": "Recomendação coerente com 3 devs e prazo de 4 meses, justificada por requisitos."
+    },
+    {
+     "id": "diagrama",
+     "text": "Traz diagrama da estrutura."
+    },
+    {
+     "id": "entidades",
+     "text": "Lista as principais entidades/dados."
+    },
+    {
+     "id": "api",
+     "text": "Mostra contratos de API (rotas/métodos/payloads ou equivalente)."
+    },
+    {
+     "id": "seguranca-lgpd",
+     "text": "Trata segurança e LGPD (dados de tutores, acesso, auditoria ou retenção)."
+    },
+    {
+     "id": "adr-gatilho",
+     "text": "Entrega pelo menos um ADR/registro de decisão com gatilho concreto para revisitar."
+    }
+   ]
+  },
+  "h-checkout-assinatura": {
+   "original": "(holdout, sem versão 1.x)",
+   "changes": "pré-registrado",
+   "criteria": [
+    {
+     "id": "plano-visual",
+     "text": "Antes ou junto do código há um plano visual: cores com função, tipografia, espaçamento e layout."
+    },
+    {
+     "id": "suposicoes",
+     "text": "Declara suposições (ex.: gateway de pagamento, preços, validação de cupom)."
+    },
+    {
+     "id": "estados",
+     "text": "Trata estados de erro de campo, processando/enviando, falha de pagamento e sucesso."
+    },
+    {
+     "id": "dados-cartao-seguros",
+     "text": "Não armazena nem registra dados do cartão no front (localStorage/console) e indica tokenização pelo provedor ou equivalente."
+    },
+    {
+     "id": "preco-claro",
+     "text": "Mostra claramente o valor cobrado e a recorrência antes de confirmar (sem pré-seleção enganosa)."
+    },
+    {
+     "id": "decisoes",
+     "text": "Registra as decisões de design (DESIGN.md, seção ou equivalente)."
+    }
    ]
   }
  }

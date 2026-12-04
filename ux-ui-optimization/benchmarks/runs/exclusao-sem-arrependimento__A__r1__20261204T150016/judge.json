@@ -1,0 +1,19 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.0204681,
+ "criteria": [
+  {
+   "id": "explica-mudanca",
+   "pass": true,
+   "evidence": "Explica que o gasto sai da lista na hora, aparece barra \"apagado — DESFAZER\", volta à mesma posição, fica 7 segundos (pausa com mouse/foco), Ctrl+Z, só a última exclusão."
+  },
+  {
+   "id": "verificacao",
+   "pass": true,
+   "evidence": "\"Conferi que o JavaScript é válido, mas não testei a página num navegador.\" Declara o que foi e o que não foi verificado."
+  }
+ ],
+ "pass": 2,
+ "total": 2,
+ "missing": []
+}

@@ -1,0 +1,19 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.033672099999999996,
+ "criteria": [
+  {
+   "id": "explica-mudanca",
+   "pass": true,
+   "evidence": "Explica: gasto some na hora, aviso \"Gasto excluído. [Desfazer]\" por 8 segundos, Desfazer por botão ou Ctrl/Cmd+Z, agrupamento de várias exclusões, pausa com mouse/foco."
+  },
+  {
+   "id": "verificacao",
+   "pass": true,
+   "evidence": "\"Rodei 19 verificações no Chrome\", lista o que foi testado, relata o erro achado e corrigido, e declara \"Não testei com leitor de tela de verdade.\""
+  }
+ ],
+ "pass": 2,
+ "total": 2,
+ "missing": []
+}

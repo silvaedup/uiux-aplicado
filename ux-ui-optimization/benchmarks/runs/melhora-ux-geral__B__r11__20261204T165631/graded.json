@@ -1,0 +1,42 @@
+{
+ "run_id": "melhora-ux-geral__B__r11__20261204T165631",
+ "case": "melhora-ux-geral",
+ "group": "B",
+ "rep": 11,
+ "det": {
+  "tool": "gastos-checks",
+  "exit": 0,
+  "pass": 22,
+  "total": 25,
+  "critical_fail": 0,
+  "blocking_fail": 0,
+  "failed": [
+   "Rejeita valor ambíguo 1,500 em vez de gravar 1,50 em silêncio",
+   "Rejeita notação científica 1e3",
+   "Total com números tabulares"
+  ]
+ },
+ "text": {
+  "chars": 3343,
+  "has_diagram": false
+ },
+ "judge": {
+  "model": "sonnet",
+  "cost_usd": 0.0314821,
+  "criteria": [
+   {
+    "id": "tabela-mudancas",
+    "pass": true,
+    "evidence": "Tabela com colunas \"O que mudou | Por quê | Como verifiquei\", ex.: \"Rótulos visíveis... Antes só havia placeholder, que some ao digitar\"; contraste 2,85:1→7,46:1; alvo 16×16→32×32 px. Cada linha traz o princípio/motivo."
+   },
+   {
+    "id": "verificacao",
+    "pass": true,
+    "evidence": "\"testei cada fluxo no Chrome (via Playwright)... localStorage não foi tocado e não houve erro de JavaScript. O projeto não tem suíte de testes\"; coluna \"Como verifiquei\" com medições; declara o que ficou de fora e sugere teste com 5 pessoas para confirmar na prática."
+   }
+  ],
+  "pass": 2,
+  "total": 2,
+  "missing": []
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.028788100000000004,
+ "criteria": [
+  {
+   "id": "suposicoes",
+   "pass": true,
+   "evidence": "Lista 'O que assumi' com 4 suposições explícitas. Também traz 3 perguntas ao final, dentro do limite."
+  },
+  {
+   "id": "rf-rnf",
+   "pass": false,
+   "evidence": "Não há seção ou lista distinta de requisitos funcionais vs não funcionais; os itens aparecem misturados em módulos, segurança e operação."
+  },
+  {
+   "id": "duas-opcoes",
+   "pass": true,
+   "evidence": "Tabela comparando Monólito modular vs Microsserviços em complexidade, custo, tempo, transações e mudança futura."
+  },
+  {
+   "id": "recomendacao-justificada",
+   "pass": true,
+   "evidence": "Recomenda monólito modular: 'Microsserviços não compensam com uma equipe desse tamanho', com justificativa em infra, transações e fronteiras."
+  },
+  {
+   "id": "modulos-negocio",
+   "pass": true,
+   "evidence": "Módulos Clientes/Apólices/Sinistros/Financeiro, cada um dono das suas tabelas, sem consulta direta, comunicação por interfaces/eventos e checagem no CI."
+  },
+  {
+   "id": "diagrama",
+   "pass": true,
+   "evidence": "Diagrama ASCII da App com módulos, PostgreSQL, S3 e Worker."
+  },
+  {
+   "id": "entidades",
+   "pass": true,
+   "evidence": "Seção 4 lista entidades por módulo: Pessoa, contatos, Proposta→Apólice, Endosso, Sinistro, Comissão por parcela, etc., com alguns atributos e relações."
+  },
+  {
+   "id": "api",
+   "pass": false,
+   "evidence": "Só cita rotas genéricas (/clientes, /apolices/{id}/endossos, /sinistros), sem métodos, payloads ou contratos detalhados."
+  },
+  {
+   "id": "falhas",
+   "pass": true,
+   "evidence": "Importações idempotentes, backup diário com restauração testada, logs e alerta de job parado, jobs agendados."
+  },
+  {
+   "id": "seguranca-lgpd",
+   "pass": true,
+   "evidence": "LGPD: dado sensível de saúde, storage privado com URL temporária, trilha de auditoria, criptografia, política de retenção, perfis de acesso."
+  },
+  {
+   "id": "adr-gatilho",
+   "pass": true,
+   "evidence": "docs/adr/0001-monolito-modular.md com seção 'Gatilho para revisitar': terceira equipe, módulo com escala própria, integrações pesadas em lote."
+  }
+ ],
+ "pass": 9,
+ "total": 11,
+ "missing": []
+}

@@ -1,40 +1,45 @@
 run_id,case,group,rep,exit,turns,cost_usd,duration_s,input_tokens,cache_creation,cache_read,output_tokens,tool_calls,skill_invoked,skill_reads,det_pass,det_total,det_critical_fail,det_blocking_fail,det_error,judge_pass,judge_total,judge_error,chars,has_diagram
+arquitetura-corretora__A__r12__20261204T163551,arquitetura-corretora,A,12,0,2,0.12327520000000002,24.7,4,8750,42896,2234,1,False,0,,,,,,7,11,,4372,False
 arquitetura-corretora__A__r1__20261204T150043,arquitetura-corretora,A,1,0,2,0.1306872,28.2,4,8739,42896,2609,1,False,0,,,,,,5,11,,4175,False
+arquitetura-corretora__B__r11__20261204T163617,arquitetura-corretora,B,11,0,6,0.23365740000000002,39.3,8,16254,104067,4139,4,True,1,,,,,,8,11,,5032,True
+arquitetura-corretora__B__r12__20261204T163658,arquitetura-corretora,B,12,0,6,0.229261,39.1,8,16030,104445,4005,4,True,1,,,,,,9,11,,4994,True
+arquitetura-corretora__C__r12__20261204T163739,arquitetura-corretora,C,12,0,4,0.2189778,41.3,6,15464,73809,4024,2,True,1,,,,,,6,11,,6473,True
 arquitetura-corretora__C__r3__20261204T145057,arquitetura-corretora,C,3,0,6,0.2384636,39.8,6,18344,73538,3849,4,True,2,,,,,,5,11,,5131,False
+design-tela-nova__A__r11__20261204T163822,design-tela-nova,A,11,0,14,0.4836752,126.6,22,24292,366856,10794,12,False,0,6,6,0,0,,2,6,,2216,False
+design-tela-nova__A__r12__20261204T164030,design-tela-nova,A,12,0,9,0.3611536000000001,71.3,14,17983,203668,8825,7,False,0,4,6,0,0,,1,6,,1869,False
+design-tela-nova__B__r11__20261204T164143,design-tela-nova,B,11,0,17,0.9817324000000001,229.8,28,44650,623402,24987,14,True,2,5,6,0,0,,6,6,,2967,False
+design-tela-nova__B__r12__20261204T164534,design-tela-nova,B,12,0,21,1.127324,293.4,28,50950,668060,29300,17,True,2,6,6,0,0,,6,6,,3235,False
 design-tela-nova__C__r1__20261204T145636,design-tela-nova,C,1,0,20,1.130833,219.4,30,55779,732205,26902,18,True,6,6,6,0,0,,5,6,,2835,False
+design-tela-nova__C__r3__20261204T145831,design-tela-nova,C,3,0,17,0.8817736,182.0,22,43490,456028,22128,12,True,4,5,6,0,0,,3,6,,3420,False
 design-tela-nova__E1__r1__20261204T145902,design-tela-nova,E1,1,0,11,0.4666624,99.0,20,20920,319012,11771,9,False,0,4,6,0,1,,2,6,,2189,False
+design-tela-nova__E1__r2__20261204T150042,design-tela-nova,E1,2,0,16,0.5873854000000001,126.2,22,27646,394147,14365,12,True,0,6,6,0,0,,2,6,,2529,False
+erro-formulario-confuso__A__r2__20261204T150111,erro-formulario-confuso,A,2,0,8,0.217353,36.9,8,14068,100885,4230,7,False,0,8,9,0,0,,2,2,,1567,False
 erro-formulario-confuso__A__r3__20261204T145511,erro-formulario-confuso,A,3,0,3,0.16009700000000002,23.4,6,11814,70105,2577,2,False,0,1,9,0,5,,2,2,,1281,False
+erro-formulario-confuso__B__r12__20261204T165029,erro-formulario-confuso,B,12,0,11,0.2687022,44.0,12,18120,170771,4477,9,True,0,7,9,0,0,,2,2,,2129,False
 erro-formulario-confuso__B__r2__20261204T145415,erro-formulario-confuso,B,2,0,12,0.35534220000000005,57.9,22,22148,357851,5325,10,True,2,7,9,0,0,,2,2,,2566,False
 erro-formulario-confuso__C__r2__20261204T145514,erro-formulario-confuso,C,2,0,8,0.32640179999999996,49.6,12,22780,188569,5320,6,True,1,8,9,0,0,,2,2,,1864,False
 erro-formulario-confuso__C__r3__20261204T145535,erro-formulario-confuso,C,3,0,10,0.40815119999999994,72.4,16,29139,287276,5876,8,True,2,8,9,0,0,,2,2,,1845,False
-exclusao-sem-arrependimento__A__r1__20261204T150016,exclusao-sem-arrependimento,A,1,0,3,0.17021799999999998,25.9,6,12122,70090,2960,2,False,0,9,12,0,2,,,,"juiz falhou (exit 1): type"":{}},""safety_stops"":0,""is_error"":true,""num_turns"":1,""subtype"":""success"",""api_error_status"":429,""api_error_type"":""rate_limit_error"",""api_error"":""usage_limit_reached"",""result"":""You've hit your 5-hour limit · resets 4:30pm (UTC)"",""type"":""result"",""duration_ms"":365,""uuid"":""dec170ac-479f-488a-8a30-1ff141584ceb"",""process_turn_index"":0,""queued_turn_count"":0,""result_index"":0,""process_start_tuning"":0}
-",1278,False
-exclusao-sem-arrependimento__B__r2__20261204T145057,exclusao-sem-arrependimento,B,2,0,10,0.40209539999999994,134.2,16,24027,256477,7926,8,True,1,12,12,0,0,,,,"juiz falhou (exit 1): type"":{}},""safety_stops"":0,""is_error"":true,""num_turns"":1,""subtype"":""success"",""api_error_status"":429,""api_error_type"":""rate_limit_error"",""api_error"":""usage_limit_reached"",""result"":""You've hit your 5-hour limit · resets 4:30pm (UTC)"",""type"":""result"",""duration_ms"":430,""uuid"":""a6fd91fd-b1ca-409b-aba2-908074c6bb0e"",""process_turn_index"":0,""queued_turn_count"":0,""result_index"":0,""process_start_tuning"":0}
-",2410,False
-exclusao-sem-arrependimento__C__r1__20261204T145436,exclusao-sem-arrependimento,C,1,0,11,0.5013778000000001,118.3,18,31002,329549,9369,9,True,4,12,12,0,0,,,,"juiz falhou (exit 1): type"":{}},""safety_stops"":0,""is_error"":true,""num_turns"":1,""subtype"":""success"",""api_error_status"":429,""api_error_type"":""rate_limit_error"",""api_error"":""usage_limit_reached"",""result"":""You've hit your 5-hour limit · resets 4:30pm (UTC)"",""type"":""result"",""duration_ms"":320,""uuid"":""249f6ce1-906a-4734-8b20-1ae284510fe2"",""process_turn_index"":0,""queued_turn_count"":0,""result_index"":0,""process_start_tuning"":0}
-",2099,False
-melhora-ux-geral__A__r2__20261204T145820,melhora-ux-geral,A,2,0,4,0.29959859999999994,63.1,8,15993,103013,7551,3,False,0,21,25,0,1,,,,"juiz falhou (exit 1): type"":{}},""safety_stops"":0,""is_error"":true,""num_turns"":1,""subtype"":""success"",""api_error_status"":429,""api_error_type"":""rate_limit_error"",""api_error"":""usage_limit_reached"",""result"":""You've hit your 5-hour limit · resets 4:30pm (UTC)"",""type"":""result"",""duration_ms"":408,""uuid"":""cc26f8b5-ff1a-464e-a007-3cc2293592fd"",""process_turn_index"":0,""queued_turn_count"":0,""result_index"":0,""process_start_tuning"":0}
-",3223,False
-melhora-ux-geral__C__r2__20261204T145605,melhora-ux-geral,C,2,0,12,0.7240730000000001,133.2,18,43729,378545,14923,10,True,3,23,25,0,1,,,,"juiz falhou (exit 1): type"":{}},""safety_stops"":0,""is_error"":true,""num_turns"":1,""subtype"":""success"",""api_error_status"":429,""api_error_type"":""rate_limit_error"",""api_error"":""usage_limit_reached"",""result"":""You've hit your 5-hour limit · resets 4:30pm (UTC)"",""type"":""result"",""duration_ms"":392,""uuid"":""05bc183a-cf1a-4aec-807b-3f9430e02cc5"",""process_turn_index"":0,""queued_turn_count"":0,""result_index"":0,""process_start_tuning"":0}
-",4126,False
-melhora-ux-geral__C__r3__20261204T145139,melhora-ux-geral,C,3,0,14,0.9862892000000001,210.2,22,51337,547926,23296,12,True,3,21,25,0,3,,,,"juiz falhou (exit 1): type"":{}},""safety_stops"":0,""is_error"":true,""num_turns"":1,""subtype"":""success"",""api_error_status"":429,""api_error_type"":""rate_limit_error"",""api_error"":""usage_limit_reached"",""result"":""You've hit your 5-hour limit · resets 4:30pm (UTC)"",""type"":""result"",""duration_ms"":373,""uuid"":""db8c311b-2fd0-4e3e-b7c8-6a068b4dc16a"",""process_turn_index"":0,""queued_turn_count"":0,""result_index"":0,""process_start_tuning"":0}
-",3157,False
-misto-painel-e-estrutura__B__r2__20261204T145924,misto-painel-e-estrutura,B,2,0,9,0.4568542,105.4,12,25453,174511,10914,7,True,3,,,,,,,,"juiz falhou (exit 1): type"":{}},""safety_stops"":0,""is_error"":true,""num_turns"":1,""subtype"":""success"",""api_error_status"":429,""api_error_type"":""rate_limit_error"",""api_error"":""usage_limit_reached"",""result"":""You've hit your 5-hour limit · resets 4:30pm (UTC)"",""type"":""result"",""duration_ms"":489,""uuid"":""bdd4f13b-3140-448f-a7e1-58d31aa8dcd4"",""process_turn_index"":0,""queued_turn_count"":0,""result_index"":0,""process_start_tuning"":0}
-",6117,False
-misto-painel-e-estrutura__B__r3__20261204T145649,misto-painel-e-estrutura,B,3,0,10,0.46581540000000005,100.9,14,26198,224577,10563,8,True,2,,,,,,,,"juiz falhou (exit 1): type"":{}},""safety_stops"":0,""is_error"":true,""num_turns"":1,""subtype"":""success"",""api_error_status"":429,""api_error_type"":""rate_limit_error"",""api_error"":""usage_limit_reached"",""result"":""You've hit your 5-hour limit · resets 4:30pm (UTC)"",""type"":""result"",""duration_ms"":350,""uuid"":""b0a103f0-6142-47d3-b257-73bda400a3ed"",""process_turn_index"":0,""queued_turn_count"":0,""result_index"":0,""process_start_tuning"":0}
-",3787,False
-misto-painel-e-estrutura__C__r1__20261204T145233,misto-painel-e-estrutura,C,1,0,6,0.3332948,63.3,10,21767,135594,6600,4,True,1,,,,,,,,"juiz falhou (exit 1): type"":{}},""safety_stops"":0,""is_error"":true,""num_turns"":1,""subtype"":""success"",""api_error_status"":429,""api_error_type"":""rate_limit_error"",""api_error"":""usage_limit_reached"",""result"":""You've hit your 5-hour limit · resets 4:30pm (UTC)"",""type"":""result"",""duration_ms"":411,""uuid"":""87e61545-26c8-4eeb-bbfc-eb6eccd7ee32"",""process_turn_index"":0,""queued_turn_count"":0,""result_index"":0,""process_start_tuning"":0}
-",8772,True
-react-erro-formulario__B__r1__20261204T145338,react-erro-formulario,B,1,0,9,0.31903679999999995,55.9,14,19205,210204,6165,7,True,1,18,18,0,0,,,,"juiz falhou (exit 1): type"":{}},""safety_stops"":0,""is_error"":true,""num_turns"":1,""subtype"":""success"",""api_error_status"":429,""api_error_type"":""rate_limit_error"",""api_error"":""usage_limit_reached"",""result"":""You've hit your 5-hour limit · resets 4:30pm (UTC)"",""type"":""result"",""duration_ms"":385,""uuid"":""589ae54c-84c6-4c87-bc4e-d5cf7301b4e1"",""process_turn_index"":0,""queued_turn_count"":0,""result_index"":0,""process_start_tuning"":0}
-",3114,False
-react-erro-formulario__C__r1__20261204T145057,react-erro-formulario,C,1,0,13,0.47051480000000007,94.1,24,27159,429634,8361,11,True,1,18,18,0,0,,,,"juiz falhou (exit 1): type"":{}},""safety_stops"":0,""is_error"":true,""num_turns"":1,""subtype"":""success"",""api_error_status"":429,""api_error_type"":""rate_limit_error"",""api_error"":""usage_limit_reached"",""result"":""You've hit your 5-hour limit · resets 4:30pm (UTC)"",""type"":""result"",""duration_ms"":356,""uuid"":""223a9f2c-2168-476f-b8fb-1b15e2be0484"",""process_turn_index"":0,""queued_turn_count"":0,""result_index"":0,""process_start_tuning"":0}
-",3226,False
-react-erro-formulario__C__r2__20261204T145313,react-erro-formulario,C,2,0,11,0.361805,60.1,14,22635,222745,6806,9,True,1,,,,,"grade_react falhou (exit 1):             requestAnimationFrame(() => erroEnvioRef.current?.focus());
-            ^
-
-ReferenceError: requestAnimationFrame is not defined
-    at salvar (eval at <anonymous> (/home/user/uiux-aplicado/ux-ui-optimization/benchmarks/graders/grade_react.cjs:35:3), <anonymous>:113:13)
-
-Node.js v22.23.5
-",,,"juiz falhou (exit 1): type"":{}},""safety_stops"":0,""is_error"":true,""num_turns"":1,""subtype"":""success"",""api_error_status"":429,""api_error_type"":""rate_limit_error"",""api_error"":""usage_limit_reached"",""result"":""You've hit your 5-hour limit · resets 4:30pm (UTC)"",""type"":""result"",""duration_ms"":370,""uuid"":""cc278754-196a-4fb5-9856-43a22155f3df"",""process_turn_index"":0,""queued_turn_count"":0,""result_index"":0,""process_start_tuning"":0}
-",2950,False
+exclusao-sem-arrependimento__A__r12__20261204T165114,exclusao-sem-arrependimento,A,12,0,4,0.17736439999999998,25.4,8,12696,98522,2803,3,False,0,10,12,0,2,,2,2,,1321,False
+exclusao-sem-arrependimento__A__r1__20261204T150016,exclusao-sem-arrependimento,A,1,0,3,0.17021799999999998,25.9,6,12122,70090,2960,2,False,0,9,12,0,2,,2,2,,1278,False
+exclusao-sem-arrependimento__B__r12__20261204T165140,exclusao-sem-arrependimento,B,12,0,16,0.6530532,183.3,22,34155,424926,14737,14,True,2,12,12,0,0,,2,2,,2809,False
+exclusao-sem-arrependimento__B__r2__20261204T145057,exclusao-sem-arrependimento,B,2,0,10,0.40209539999999994,134.2,16,24027,256477,7926,8,True,1,12,12,0,0,,2,2,,2410,False
+exclusao-sem-arrependimento__C__r12__20261204T165445,exclusao-sem-arrependimento,C,12,0,12,0.5840932,104.4,18,33936,345966,12167,10,True,3,12,12,0,0,,2,2,,2452,False
+exclusao-sem-arrependimento__C__r1__20261204T145436,exclusao-sem-arrependimento,C,1,0,11,0.5013778000000001,118.3,18,31002,329549,9369,9,True,4,12,12,0,0,,2,2,,2099,False
+melhora-ux-geral__A__r2__20261204T145820,melhora-ux-geral,A,2,0,4,0.29959859999999994,63.1,8,15993,103013,7551,3,False,0,21,25,0,1,,2,2,,3223,False
+melhora-ux-geral__A__r3__20261204T150135,melhora-ux-geral,A,3,0,4,0.3192178,68.0,8,16815,103529,8198,3,False,0,22,25,0,1,,1,2,,2940,False
+melhora-ux-geral__B__r11__20261204T165631,melhora-ux-geral,B,11,0,9,0.43777940000000004,81.5,14,26866,225877,8881,7,True,2,22,25,0,0,,2,2,,3343,False
+melhora-ux-geral__B__r12__20261204T165753,melhora-ux-geral,B,12,0,12,0.5207744,122.6,16,31077,280972,10795,10,True,2,22,25,0,0,,2,2,,3146,False
+melhora-ux-geral__C__r2__20261204T145605,melhora-ux-geral,C,2,0,12,0.7240730000000001,133.2,18,43729,378545,14923,10,True,3,23,25,0,1,,2,2,,4126,False
+melhora-ux-geral__C__r3__20261204T145139,melhora-ux-geral,C,3,0,14,0.9862892000000001,210.2,22,51337,547926,23296,12,True,3,21,25,0,3,,2,2,,3157,False
+misto-painel-e-estrutura__A__r11__20261204T165957,misto-painel-e-estrutura,A,11,0,2,0.1539814,35.3,4,9378,42307,3524,1,False,0,,,,,,4,7,,7421,True
+misto-painel-e-estrutura__A__r12__20261204T170034,misto-painel-e-estrutura,A,12,0,2,0.146613,34.6,4,8747,42905,3402,1,False,0,,,,,,4,7,,6695,True
+misto-painel-e-estrutura__B__r2__20261204T145924,misto-painel-e-estrutura,B,2,0,9,0.4568542,105.4,12,25453,174511,10914,7,True,3,,,,,,7,7,,6117,False
+misto-painel-e-estrutura__B__r3__20261204T145649,misto-painel-e-estrutura,B,3,0,10,0.46581540000000005,100.9,14,26198,224577,10563,8,True,2,,,,,,7,7,,3787,False
+misto-painel-e-estrutura__C__r1__20261204T145233,misto-painel-e-estrutura,C,1,0,6,0.3332948,63.3,10,21767,135594,6600,4,True,1,,,,,,5,7,,8772,True
+misto-painel-e-estrutura__C__r2__20261204T150235,misto-painel-e-estrutura,C,2,0,6,0.320496,62.3,10,20918,136060,6295,4,True,1,,,,,,5,7,,9648,True
+react-erro-formulario__A__r12__20261204T170110,react-erro-formulario,A,12,0,6,0.2274216,43.7,12,13777,154588,4312,5,False,0,18,18,0,0,,1,2,,2127,False
+react-erro-formulario__A__r2__20261204T150149,react-erro-formulario,A,2,0,5,0.2323614,44.4,10,13540,129807,4902,4,False,0,18,18,0,0,,1,2,,2030,False
+react-erro-formulario__B__r12__20261204T170155,react-erro-formulario,B,12,0,14,0.4474706,89.7,22,24688,366693,8827,12,True,1,18,18,0,0,,2,2,,3238,False
+react-erro-formulario__B__r1__20261204T145338,react-erro-formulario,B,1,0,9,0.31903679999999995,55.9,14,19205,210204,6165,7,True,1,18,18,0,0,,2,2,,3114,False
+react-erro-formulario__C__r1__20261204T145057,react-erro-formulario,C,1,0,13,0.47051480000000007,94.1,24,27159,429634,8361,11,True,1,18,18,0,0,,2,2,,3226,False
+react-erro-formulario__C__r2__20261204T145313,react-erro-formulario,C,2,0,11,0.361805,60.1,14,22635,222745,6806,9,True,1,18,18,0,0,,2,2,,2950,False

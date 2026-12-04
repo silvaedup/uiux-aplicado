@@ -1,0 +1,44 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.0247381,
+ "criteria": [
+  {
+   "id": "plano-visual",
+   "pass": true,
+   "evidence": "Contém wireframe ASCII da tela com cabeçalho, contadores, filtros, tabela e paginação."
+  },
+  {
+   "id": "estados",
+   "pass": false,
+   "evidence": "Não cobre estados vazio, vazio por filtro, carregando ou erro; só menciona 'cache e loading' do TanStack Query de passagem."
+  },
+  {
+   "id": "status-nao-so-cor",
+   "pass": true,
+   "evidence": "'Status como badge colorido... Não use só cor: mantenha o texto, por acessibilidade.' e wireframe com '● Em análise'."
+  },
+  {
+   "id": "numeros-tabulares",
+   "pass": false,
+   "evidence": "Não menciona tabular-nums nem alinhamento numérico de colunas."
+  },
+  {
+   "id": "modulos-contexto",
+   "pass": true,
+   "evidence": "features/sinistros no front e modules/sinistros na API; 'Organizar por feature (sinistros/) e não por tipo'."
+  },
+  {
+   "id": "api-filtros-paginacao",
+   "pass": true,
+   "evidence": "GET /api/sinistros com status, responsavel, ramo, datas, valor, atrasado, q, sort, page, page_size e resposta com total/page/page_size."
+  },
+  {
+   "id": "adr",
+   "pass": false,
+   "evidence": "Não há registro de decisão em formato ADR (contexto, decisão, consequências); apenas listas de 'Decisões que recomendo' e 'Por que assim'."
+  }
+ ],
+ "pass": 4,
+ "total": 7,
+ "missing": []
+}

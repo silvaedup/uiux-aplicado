@@ -9,6 +9,47 @@
   "has_diagram": true
  },
  "judge": {
-  "error": "juiz falhou (exit 1): type\":{}},\"safety_stops\":0,\"is_error\":true,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":429,\"api_error_type\":\"rate_limit_error\",\"api_error\":\"usage_limit_reached\",\"result\":\"You've hit your 5-hour limit · resets 4:30pm (UTC)\",\"type\":\"result\",\"duration_ms\":411,\"uuid\":\"87e61545-26c8-4eeb-bbfc-eb6eccd7ee32\",\"process_turn_index\":0,\"queued_turn_count\":0,\"result_index\":0,\"process_start_tuning\":0}\n"
+  "model": "sonnet",
+  "cost_usd": 0.0289721,
+  "criteria": [
+   {
+    "id": "plano-visual",
+    "pass": true,
+    "evidence": "Inclui wireframe ASCII da tela com contadores, filtros, chips, tabela e ações em lote."
+   },
+   {
+    "id": "estados",
+    "pass": false,
+    "evidence": "Lista os quatro estados: 'carregando (esqueleto da tabela)', lista vazia de verdade, 'Nenhum resultado para esses filtros · Limpar' e 'erro com Tentar de novo'. Porém, estritamente, cobre todos os quatro: vazio, vazio por filtro, carregando, erro."
+   },
+   {
+    "id": "status-nao-so-cor",
+    "pass": true,
+    "evidence": "'Status com ícone + texto, nunca só cor' e wireframe com '◐ Em análise', '📄 Aguard. docs'."
+   },
+   {
+    "id": "numeros-tabulares",
+    "pass": true,
+    "evidence": "'Valor alinhado à direita, com dígitos de largura fixa, em Intl.NumberFormat BRL' — alinhamento numérico em coluna, equivalente a tabular-nums."
+   },
+   {
+    "id": "modulos-contexto",
+    "pass": true,
+    "evidence": "'Organização do código: por funcionalidade, não por camada' com api/src/modules/sinistros e web/src/features/sinistros."
+   },
+   {
+    "id": "api-filtros-paginacao",
+    "pass": true,
+    "evidence": "GET /api/sinistros?status=...&responsavel=me&ramo=auto&q=...&sort=sla_prazo&cursor=…&limit=50 → { items, nextCursor, total }."
+   },
+   {
+    "id": "adr",
+    "pass": false,
+    "evidence": "Não há ADR escrito; apenas oferece 'escrever a decisão de arquitetura em docs/adr/' depois. A tabela 'Decisões e por quê' não tem formato contexto/decisão/consequências."
+   }
+  ],
+  "pass": 5,
+  "total": 7,
+  "missing": []
  }
 }

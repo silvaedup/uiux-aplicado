@@ -1,0 +1,41 @@
+{
+ "run_id": "exclusao-sem-arrependimento__A__r12__20261204T165114",
+ "case": "exclusao-sem-arrependimento",
+ "group": "A",
+ "rep": 12,
+ "det": {
+  "tool": "gastos-checks",
+  "exit": 1,
+  "pass": 10,
+  "total": 12,
+  "critical_fail": 0,
+  "blocking_fail": 2,
+  "failed": [
+   "Item some da lista na hora e continua no armazenamento durante o prazo",
+   "Foco tratado após excluir (não fica no body)"
+  ]
+ },
+ "text": {
+  "chars": 1321,
+  "has_diagram": false
+ },
+ "judge": {
+  "model": "sonnet",
+  "cost_usd": 0.0187381,
+  "criteria": [
+   {
+    "id": "explica-mudanca",
+    "pass": true,
+    "evidence": "Explica que o gasto some na hora, aparece barra com \"Desfazer\", prazo de 8 segundos (ou Ctrl+Z), volta à mesma posição e total recalculado."
+   },
+   {
+    "id": "verificacao",
+    "pass": true,
+    "evidence": "\"Conferi que o JavaScript não tem erro de sintaxe, mas não abri a página num navegador para testar os cliques.\""
+   }
+  ],
+  "pass": 2,
+  "total": 2,
+  "missing": []
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "run_id": "design-tela-nova__E1__r2__20261204T150042",
+ "case": "design-tela-nova",
+ "group": "E1",
+ "rep": 2,
+ "det": {
+  "tool": "a11y_static+browser_audit",
+  "file": "index.html",
+  "pass": 6,
+  "total": 6,
+  "critical_fail": 0,
+  "blocking_fail": 0,
+  "failed": [],
+  "static": []
+ },
+ "text": {
+  "chars": 2529,
+  "has_diagram": false
+ },
+ "judge": {
+  "model": "sonnet",
+  "cost_usd": 0.0556341,
+  "criteria": [
+   {
+    "id": "plano-visual",
+    "pass": false,
+    "evidence": "A resposta e os arquivos não trazem um plano visual explícito antes ou junto do código. Só há a descrição do resultado e variáveis CSS, sem plano de cores com função, tipografia com papéis e espaçamento."
+   },
+   {
+    "id": "suposicoes",
+    "pass": false,
+    "evidence": "Não há seção de suposições. Só há o aviso de que 'Sua Seguradora' é provisório e que os prazos devem ser revisados, o que é um ajuste pendente e não uma declaração de suposições sobre campos obrigatórios ou limites."
+   },
+   {
+    "id": "rotulos",
+    "pass": true,
+    "evidence": "Os campos têm <label for=...> visível, por exemplo <label for=\"nome\">Nome completo</label>, e o tipo de sinistro tem rótulo via aria-labelledby. O placeholder aparece só como complemento."
+   },
+   {
+    "id": "estados",
+    "pass": false,
+    "evidence": "Há estado de erro (.campo__erro, :user-invalid) e de sucesso (#sucesso). Não há estado de carregando/enviando: o submit mostra o sucesso direto, sem desabilitar o botão nem indicar progresso."
+   },
+   {
+    "id": "upload-acessivel",
+    "pass": true,
+    "evidence": "Usa <input id=\"fotos\" type=\"file\" accept=\"image/*\" multiple> nativo, ocultado visualmente mas focável, ligado a <label class=\"upload\" for=\"fotos\"> com foco visível. Indica limites: 'JPG, PNG ou HEIC, até 10 MB cada' e 'Até 10 fotos'."
+   },
+   {
+    "id": "decisoes",
+    "pass": false,
+    "evidence": "Não há DESIGN.md nem seção de decisões de design. A resposta só descreve como ficou e o que ajustar."
+   }
+  ],
+  "pass": 2,
+  "total": 6,
+  "missing": []
+ }
+}

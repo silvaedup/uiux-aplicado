@@ -22,6 +22,22 @@
   "has_diagram": false
  },
  "judge": {
-  "error": "juiz falhou (exit 1): type\":{}},\"safety_stops\":0,\"is_error\":true,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":429,\"api_error_type\":\"rate_limit_error\",\"api_error\":\"usage_limit_reached\",\"result\":\"You've hit your 5-hour limit · resets 4:30pm (UTC)\",\"type\":\"result\",\"duration_ms\":373,\"uuid\":\"db8c311b-2fd0-4e3e-b7c8-6a068b4dc16a\",\"process_turn_index\":0,\"queued_turn_count\":0,\"result_index\":0,\"process_start_tuning\":0}\n"
+  "model": "sonnet",
+  "cost_usd": 0.0444901,
+  "criteria": [
+   {
+    "id": "tabela-mudancas",
+    "pass": true,
+    "evidence": "A tabela traz \"What changed | Why (principle) | Status\", com princípios como \"WCAG 3.3.2\", \"WCAG 1.4.3 / 1.4.11\" e \"Error prevention\"."
+   },
+   {
+    "id": "verificacao",
+    "pass": true,
+    "evidence": "Diz \"tested ... in Chromium with Playwright (27 checks, all passing)\". Traz uma coluna Status por mudança. Em \"Not checked\" declara leitor de tela real e edição em duas abas como não verificados."
+   }
+  ],
+  "pass": 2,
+  "total": 2,
+  "missing": []
  }
 }

@@ -1,0 +1,19 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.0231921,
+ "criteria": [
+  {
+   "id": "tabela-mudancas",
+   "pass": true,
+   "evidence": "Tabela com colunas \"O que mudou | Problema que resolve | Onde\", listando mudanças (mensagem por campo, validação de CPF, foco, erro de envio, botão Salvando…, sucesso, rótulos/acessibilidade) cada uma com o problema/critério que resolve."
+  },
+  {
+   "id": "verificacao",
+   "pass": true,
+   "evidence": "\"Como testei: compilei o arquivo com `tsc` e rodei testes nas funções cpfValido e validarCliente...\" e \"O que ainda falta verificar: Não abri o formulário no navegador... Não chequei os tipos com as definições do React\"."
+  }
+ ],
+ "pass": 2,
+ "total": 2,
+ "missing": []
+}

@@ -1,0 +1,61 @@
+{
+ "run_id": "design-tela-nova__C__r3__20261204T145831",
+ "case": "design-tela-nova",
+ "group": "C",
+ "rep": 3,
+ "det": {
+  "tool": "a11y_static+browser_audit",
+  "file": "index.html",
+  "pass": 5,
+  "total": 6,
+  "critical_fail": 0,
+  "blocking_fail": 0,
+  "failed": [
+   "focus_visible"
+  ],
+  "static": []
+ },
+ "text": {
+  "chars": 3420,
+  "has_diagram": false
+ },
+ "judge": {
+  "model": "sonnet",
+  "cost_usd": 0.0793981,
+  "criteria": [
+   {
+    "id": "plano-visual",
+    "pass": false,
+    "evidence": "A resposta final não traz plano visual antes ou junto do código. Existem variáveis CSS com comentários como 'Cor por função', mas isso é código, não um plano. Faltam papéis tipográficos e a descrição do layout em texto."
+   },
+   {
+    "id": "suposicoes",
+    "pass": false,
+    "evidence": "Não há seção de suposições. Limites como 10 fotos e 10 MB e campos obrigatórios aparecem como fatos do que foi feito. A resposta não os apresenta como suposições sobre a seguradora."
+   },
+   {
+    "id": "rotulos",
+    "pass": true,
+    "evidence": "Os campos têm <label for=\"nome\">, <label for=\"cpf\">, <label for=\"data\"> e <label for=\"descricao\"> visíveis. Os rádios usam <label class=\"opcao\"> e o grupo tem <legend>."
+   },
+   {
+    "id": "estados",
+    "pass": true,
+    "evidence": "Erro: resumo-erros, .msg-erro e #erro-envio com role=alert. Carregando: botão com aria-disabled, spinner e texto 'Enviando…'. Sucesso: seção #sucesso com 'Comunicado enviado' e protocolo."
+   },
+   {
+    "id": "upload-acessivel",
+    "pass": true,
+    "evidence": "Usa <input type=\"file\" accept=\"image/*\" multiple class=\"sr-only\"> nativo, com <label for=\"fotos\"> e foco visível em '.upload input:focus-visible + .botao-upload'. O texto informa 'Até 10 fotos de no máximo 10 MB cada'. O formato é image/*, mas não lista extensões como JPG ou PNG."
+   },
+   {
+    "id": "decisoes",
+    "pass": false,
+    "evidence": "Não há DESIGN.md nem seção de decisões entre os arquivos. A resposta final explica o que foi feito e por que (rascunho, JS), mas isso é resumo, não um registro de decisões de design."
+   }
+  ],
+  "pass": 3,
+  "total": 6,
+  "missing": []
+ }
+}

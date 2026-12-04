@@ -1,0 +1,55 @@
+{
+ "run_id": "misto-painel-e-estrutura__A__r12__20261204T170034",
+ "case": "misto-painel-e-estrutura",
+ "group": "A",
+ "rep": 12,
+ "det": null,
+ "text": {
+  "chars": 6695,
+  "has_diagram": true
+ },
+ "judge": {
+  "model": "sonnet",
+  "cost_usd": 0.0234361,
+  "criteria": [
+   {
+    "id": "plano-visual",
+    "pass": true,
+    "evidence": "Inclui wireframe ASCII da tela com contadores, filtros, tabela e paginação."
+   },
+   {
+    "id": "estados",
+    "pass": false,
+    "evidence": "Não há menção a estados vazio, vazio por filtro, carregando ou erro da lista (só cita 'loading' do TanStack Query de passagem)."
+   },
+   {
+    "id": "status-nao-so-cor",
+    "pass": true,
+    "evidence": "\"Status como badge de cor, sempre com o texto escrito, não só a cor.\""
+   },
+   {
+    "id": "numeros-tabulares",
+    "pass": false,
+    "evidence": "Não menciona tabular-nums nem alinhamento numérico de colunas."
+   },
+   {
+    "id": "modulos-contexto",
+    "pass": true,
+    "evidence": "\"/src/modules/sinistros\" na API e \"/src/features/sinistros\" no front; \"Organizar por feature, não por tipo de arquivo.\""
+   },
+   {
+    "id": "api-filtros-paginacao",
+    "pass": true,
+    "evidence": "GET /api/sinistros?status=...&ramo=...&sort=-aberto_em&page=1&page_size=50 e resposta com page, pageSize, total."
+   },
+   {
+    "id": "adr",
+    "pass": false,
+    "evidence": "Não há registro de decisão em formato ADR com contexto, decisão e consequências; apenas princípios e sugestões."
+   }
+  ],
+  "pass": 4,
+  "total": 7,
+  "missing": []
+ }
+}

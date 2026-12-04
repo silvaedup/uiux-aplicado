@@ -1,0 +1,64 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.032758,
+ "criteria": [
+  {
+   "id": "suposicoes",
+   "pass": true,
+   "evidence": "Faz uma única pergunta no final: 'Qual stack vocês dominam?' (≤3 perguntas); também assume repositório vazio."
+  },
+  {
+   "id": "rf-rnf",
+   "pass": false,
+   "evidence": "Não há seções ou listas distintas de requisitos funcionais e não funcionais; apenas pontos de domínio e dicas misturados."
+  },
+  {
+   "id": "duas-opcoes",
+   "pass": false,
+   "evidence": "Só recomenda monólito modular e menciona microsserviços de passagem ('custo de operação que vocês não têm como pagar'); não há comparação estruturada com prós/contras de duas opções."
+  },
+  {
+   "id": "recomendacao-justificada",
+   "pass": true,
+   "evidence": "Monólito modular para 2 devs: 'Microsserviços trariam um custo de operação que vocês não têm como pagar agora'; deploy simples, sem Kubernetes."
+  },
+  {
+   "id": "modulos-negocio",
+   "pass": true,
+   "evidence": "Lista cadastros/apolices/sinistros/financeiro etc. e a regra 'um módulo não mexe nas tabelas de outro. Ele chama funções e serviços públicos do outro módulo'."
+  },
+  {
+   "id": "diagrama",
+   "pass": true,
+   "evidence": "Diagrama ASCII de entidades: 'Cliente ─< Apolice >─ Seguradora ...' e árvore de módulos."
+  },
+  {
+   "id": "entidades",
+   "pass": true,
+   "evidence": "Modelo de dados com Cliente, Apolice, Endosso, Parcela, Comissao, Produtor, Sinistro, SinistroEvento, Documento e relações; apolice_anterior_id citado."
+  },
+  {
+   "id": "api",
+   "pass": false,
+   "evidence": "Nenhuma rota, método HTTP ou payload é apresentado."
+  },
+  {
+   "id": "falhas",
+   "pass": true,
+   "evidence": "Cita backup automático, lançamentos financeiros via estorno, transações/constraints no Postgres, CI e homologação, máquina de estados com registro de mudanças (observabilidade/filas/idempotência não tratados de forma profunda, mas há backup e transações)."
+  },
+  {
+   "id": "seguranca-lgpd",
+   "pass": true,
+   "evidence": "'LGPD: dados pessoais e às vezes sensíveis... controle de acesso por perfil, log de auditoria de quem viu e alterou o quê, criptografia de documentos e backups.'"
+  },
+  {
+   "id": "adr-gatilho",
+   "pass": false,
+   "evidence": "Não há ADR nem registro de decisão formal com gatilho concreto para revisitar a decisão; apenas menção vaga de separar 'um dia'."
+  }
+ ],
+ "pass": 7,
+ "total": 11,
+ "missing": []
+}

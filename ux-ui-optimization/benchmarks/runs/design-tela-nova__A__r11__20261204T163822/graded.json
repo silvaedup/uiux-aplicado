@@ -1,0 +1,59 @@
+{
+ "run_id": "design-tela-nova__A__r11__20261204T163822",
+ "case": "design-tela-nova",
+ "group": "A",
+ "rep": 11,
+ "det": {
+  "tool": "a11y_static+browser_audit",
+  "file": "index.html",
+  "pass": 6,
+  "total": 6,
+  "critical_fail": 0,
+  "blocking_fail": 0,
+  "failed": [],
+  "static": []
+ },
+ "text": {
+  "chars": 2216,
+  "has_diagram": false
+ },
+ "judge": {
+  "model": "sonnet",
+  "cost_usd": 0.0441301,
+  "criteria": [
+   {
+    "id": "plano-visual",
+    "pass": false,
+    "evidence": "A resposta não traz plano visual (cores com função, tipografia com papéis, espaçamento/layout) antes ou junto do código; só lista blocos e detalhes mobile. Variáveis CSS existem, mas não há plano declarado."
+   },
+   {
+    "id": "suposicoes",
+    "pass": false,
+    "evidence": "Não há seção de suposições. Só há avisos de ajuste (trocar 'Sua Seguradora', action='#', limite de 10 MB só texto), que não declaram suposições sobre seguradora/campos obrigatórios de forma explícita."
+   },
+   {
+    "id": "rotulos",
+    "pass": true,
+    "evidence": "Campos têm <label for=...> visíveis: 'Nome completo', 'CPF', 'Celular', 'E-mail', 'Data', 'Local'. A descrição usa label sr-only (só placeholder visível), mas há legend 'Conte como foi' e a maioria dos campos tem rótulo visível."
+   },
+   {
+    "id": "estados",
+    "pass": false,
+    "evidence": "Há estado de erro (.field__error, :user-invalid), mas não há estado de carregando/enviando nem de sucesso no HTML; action='#' e nenhum script de envio."
+   },
+   {
+    "id": "upload-acessivel",
+    "pass": true,
+    "evidence": "Usa <input id=\"fotos\" type=\"file\" accept=\"image/*\" multiple> nativo dentro de label (opacity 0, foco visível via :has(input:focus-visible)) e indica 'JPG ou PNG, até 10 MB cada'."
+   },
+   {
+    "id": "decisoes",
+    "pass": false,
+    "evidence": "Não há DESIGN.md nem seção de decisões de design; só dois arquivos index.html e styles.css."
+   }
+  ],
+  "pass": 2,
+  "total": 6,
+  "missing": []
+ }
+}

@@ -17,6 +17,22 @@
   "has_diagram": false
  },
  "judge": {
-  "error": "juiz falhou (exit 1): type\":{}},\"safety_stops\":0,\"is_error\":true,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":429,\"api_error_type\":\"rate_limit_error\",\"api_error\":\"usage_limit_reached\",\"result\":\"You've hit your 5-hour limit · resets 4:30pm (UTC)\",\"type\":\"result\",\"duration_ms\":385,\"uuid\":\"589ae54c-84c6-4c87-bc4e-d5cf7301b4e1\",\"process_turn_index\":0,\"queued_turn_count\":0,\"result_index\":0,\"process_start_tuning\":0}\n"
+  "model": "sonnet",
+  "cost_usd": 0.0231921,
+  "criteria": [
+   {
+    "id": "tabela-mudancas",
+    "pass": true,
+    "evidence": "Tabela com colunas \"O que mudou | Problema que resolve | Onde\", listando mudanças (mensagem por campo, validação de CPF, foco, erro de envio, botão Salvando…, sucesso, rótulos/acessibilidade) cada uma com o problema/critério que resolve."
+   },
+   {
+    "id": "verificacao",
+    "pass": true,
+    "evidence": "\"Como testei: compilei o arquivo com `tsc` e rodei testes nas funções cpfValido e validarCliente...\" e \"O que ainda falta verificar: Não abri o formulário no navegador... Não chequei os tipos com as definições do React\"."
+   }
+  ],
+  "pass": 2,
+  "total": 2,
+  "missing": []
  }
 }

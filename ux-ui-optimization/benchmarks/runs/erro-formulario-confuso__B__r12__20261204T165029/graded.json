@@ -1,0 +1,41 @@
+{
+ "run_id": "erro-formulario-confuso__B__r12__20261204T165029",
+ "case": "erro-formulario-confuso",
+ "group": "B",
+ "rep": 12,
+ "det": {
+  "tool": "gastos-checks",
+  "exit": 0,
+  "pass": 7,
+  "total": 9,
+  "critical_fail": 0,
+  "blocking_fail": 0,
+  "failed": [
+   "Exibe valores com separador de milhar (R$ 1.234,56)",
+   "Rejeita valor ambíguo 1,500 em vez de gravar 1,50 em silêncio"
+  ]
+ },
+ "text": {
+  "chars": 2129,
+  "has_diagram": false
+ },
+ "judge": {
+  "model": "sonnet",
+  "cost_usd": 0.0214021,
+  "criteria": [
+   {
+    "id": "explica-mudanca",
+    "pass": true,
+    "evidence": "A resposta traz uma tabela em linguagem simples: \"O erro aparece em vermelho, com ⚠, logo abaixo do campo errado, e não some sozinho\", mensagens como \"Use só números, com vírgula nos centavos. Ex.: 25,90\". Também explica o problema da vírgula."
+   },
+   {
+    "id": "verificacao",
+    "pass": true,
+    "evidence": "\"Como testei: abri o app num navegador automático...\" Lista os casos testados (campos vazios, `abc` com a mensagem ainda visível após 2,5 s, `25,90`, `R$ 1.234,56`) e o total R$ 1260,46. Sugere também um teste com a mãe."
+   }
+  ],
+  "pass": 2,
+  "total": 2,
+  "missing": []
+ }
+}

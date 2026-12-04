@@ -1,0 +1,19 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.023820099999999997,
+ "criteria": [
+  {
+   "id": "tabela-mudancas",
+   "pass": true,
+   "evidence": "A resposta traz tabela com colunas \"O que mudou | Por quê | Onde\"; a coluna \"Por quê\" dá o princípio/critério de cada mudança (ex.: \"A pessoa precisa saber qual campo está errado e como resolver\")."
+  },
+  {
+   "id": "verificacao",
+   "pass": true,
+   "evidence": "Seção \"Verificação\": conferiu tipos com `tsc --strict` sem erros, teste de interação com 12 verificações passando, e declara \"Não testei em navegador de verdade\" e leitor de tela por conferir."
+  }
+ ],
+ "pass": 2,
+ "total": 2,
+ "missing": []
+}

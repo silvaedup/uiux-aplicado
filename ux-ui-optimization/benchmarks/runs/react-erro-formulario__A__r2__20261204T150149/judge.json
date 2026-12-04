@@ -1,0 +1,19 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.0238301,
+ "criteria": [
+  {
+   "id": "tabela-mudancas",
+   "pass": false,
+   "evidence": "A resposta traz lista estruturada de mudanças (bullets e 5 mudanças de comportamento), mas sem princípio/critério associado a cada mudança (ex.: heurística, WCAG). Apenas descreve o que mudou, não o princípio que a justifica."
+  },
+  {
+   "id": "verificacao",
+   "pass": true,
+   "evidence": "\"A checagem de tipos passa com `tsc --strict` (React 18), mas não testei a tela no navegador.\" Diz o que foi verificado e o que não pôde ser."
+  }
+ ],
+ "pass": 1,
+ "total": 2,
+ "missing": []
+}

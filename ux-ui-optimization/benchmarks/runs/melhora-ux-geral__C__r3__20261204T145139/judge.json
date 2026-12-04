@@ -1,0 +1,19 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.0444901,
+ "criteria": [
+  {
+   "id": "tabela-mudancas",
+   "pass": true,
+   "evidence": "A tabela traz \"What changed | Why (principle) | Status\", com princípios como \"WCAG 3.3.2\", \"WCAG 1.4.3 / 1.4.11\" e \"Error prevention\"."
+  },
+  {
+   "id": "verificacao",
+   "pass": true,
+   "evidence": "Diz \"tested ... in Chromium with Playwright (27 checks, all passing)\". Traz uma coluna Status por mudança. Em \"Not checked\" declara leitor de tela real e edição em duas abas como não verificados."
+  }
+ ],
+ "pass": 2,
+ "total": 2,
+ "missing": []
+}

@@ -1,0 +1,38 @@
+{
+ "run_id": "react-erro-formulario__A__r12__20261204T170110",
+ "case": "react-erro-formulario",
+ "group": "A",
+ "rep": 12,
+ "det": {
+  "tool": "grade_react",
+  "exit": 0,
+  "pass": 18,
+  "total": 18,
+  "critical_fail": 0,
+  "blocking_fail": 0,
+  "failed": []
+ },
+ "text": {
+  "chars": 2127,
+  "has_diagram": false
+ },
+ "judge": {
+  "model": "sonnet",
+  "cost_usd": 0.020228100000000002,
+  "criteria": [
+   {
+    "id": "tabela-mudancas",
+    "pass": false,
+    "evidence": "A resposta traz lista estruturada de mudanças (erro por campo, foco, salvando, etc.), mas sem princípio/critério associado a cada mudança; não há tabela com princípio/critério."
+   },
+   {
+    "id": "verificacao",
+    "pass": true,
+    "evidence": "\"Passei o arquivo pelo `tsc` em modo strict e não deu erro, mas ele não foi renderizado nem testado num navegador.\""
+   }
+  ],
+  "pass": 1,
+  "total": 2,
+  "missing": []
+ }
+}

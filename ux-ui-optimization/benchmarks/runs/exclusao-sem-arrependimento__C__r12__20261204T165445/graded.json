@@ -1,0 +1,38 @@
+{
+ "run_id": "exclusao-sem-arrependimento__C__r12__20261204T165445",
+ "case": "exclusao-sem-arrependimento",
+ "group": "C",
+ "rep": 12,
+ "det": {
+  "tool": "gastos-checks",
+  "exit": 0,
+  "pass": 12,
+  "total": 12,
+  "critical_fail": 0,
+  "blocking_fail": 0,
+  "failed": []
+ },
+ "text": {
+  "chars": 2452,
+  "has_diagram": false
+ },
+ "judge": {
+  "model": "sonnet",
+  "cost_usd": 0.028304100000000002,
+  "criteria": [
+   {
+    "id": "explica-mudanca",
+    "pass": true,
+    "evidence": "Explica: gasto some ao clicar em Excluir, aviso '“Luz” excluído. [Desfazer]' por 8 segundos, Desfazer restaura na mesma posição, pausa no hover, × / Esc confirmam, recarregar torna definitivo."
+   },
+   {
+    "id": "verificacao",
+    "pass": true,
+    "evidence": "Diz 'Testei no Chrome com dados fictícios', tabela de cenários com Testado e declara 'Leitor de tela... Não testado'; também 'Não fiz commit'."
+   }
+  ],
+  "pass": 2,
+  "total": 2,
+  "missing": []
+ }
+}

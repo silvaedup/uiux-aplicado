@@ -1,0 +1,19 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.0249561,
+ "criteria": [
+  {
+   "id": "tabela-mudancas",
+   "pass": true,
+   "evidence": "Tabela com colunas 'O que mudou' e 'Por quê', ex.: 'O \"Erro 500: …\" virou uma mensagem em português... | O atendente não tem o que fazer com um \"Erro 500\"'."
+  },
+  {
+   "id": "verificacao",
+   "pass": true,
+   "evidence": "'Como verifiquei: testei cpfValido e validarCampo com Node em 6 CPFs... Falta testar o fluxo na tela'; também diz que não foi aberto no navegador nem passou pelo verificador de tipos."
+  }
+ ],
+ "pass": 2,
+ "total": 2,
+ "missing": []
+}

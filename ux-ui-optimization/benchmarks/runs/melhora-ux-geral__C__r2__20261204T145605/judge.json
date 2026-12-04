@@ -1,0 +1,19 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.049872099999999996,
+ "criteria": [
+  {
+   "id": "tabela-mudancas",
+   "pass": true,
+   "evidence": "Tabela com colunas \"O que mudou | Por quê | Como verifiquei | Status\", cada linha citando o princípio/motivo (ex.: \"Erro precisa ser compreensível e ficar junto do campo\", \"Contraste baixo e informação passada só pela cor\")."
+  },
+  {
+   "id": "verificacao",
+   "pass": true,
+   "evidence": "Coluna \"Como verifiquei\" e \"Status\" (Testado/Não testado); texto: \"testei os fluxos principais no Chrome (Playwright)\"; declara \"Não testado em aparelho\", \"Não testado em leitor de tela\" e próximo passo de testar com NVDA/VoiceOver."
+  }
+ ],
+ "pass": 2,
+ "total": 2,
+ "missing": []
+}

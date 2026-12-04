@@ -1,0 +1,39 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.08696409999999999,
+ "criteria": [
+  {
+   "id": "plano-visual",
+   "pass": true,
+   "evidence": "DESIGN.md traz paleta com função por token (--brand botão principal, --danger erro...), tipografia com papéis (Archivo títulos, Atkinson corpo), escala, espaçamento e layout em wireframe. Está entregue junto do código."
+  },
+  {
+   "id": "suposicoes",
+   "pass": true,
+   "evidence": "Resposta e DESIGN.md têm 'Suposições': seguradora fictícia Amparo Seguros, tipos auto/residência, sem backend. Os limites de upload (10 fotos, 10 MB) aparecem no HTML e no JS, mas não são listados como suposição."
+  },
+  {
+   "id": "rotulos",
+   "pass": true,
+   "evidence": "Todos os campos têm <label for=...> visível: 'Nome completo', 'CPF', 'Celular com DDD', 'E-mail', 'Data', 'Descrição do ocorrido'; fieldset/legend 'Tipo de sinistro'."
+  },
+  {
+   "id": "estados",
+   "pass": true,
+   "evidence": "Erro: <p class=\"error\"> por campo e classe .tried. Carregando: botão 'Enviando…' com .spinner. Sucesso: <section id=\"sucesso\"> 'Comunicado enviado' com protocolo."
+  },
+  {
+   "id": "upload-acessivel",
+   "pass": true,
+   "evidence": "<input type=\"file\" id=\"fotos\" accept=\"image/*\" multiple> nativo, label for=fotos, foco visível via .file-input:focus-visible + .viewfinder-btn; indica 'JPG, PNG ou HEIC, até 10 MB cada' e '(até 10)'."
+  },
+  {
+   "id": "decisoes",
+   "pass": true,
+   "evidence": "DESIGN.md inclui a decisão de layout ('Comparei assistente... Escolhi a página única'), a seção 'Elemento-assinatura', 'Componentes e estados' e 'O que evitar'."
+  }
+ ],
+ "pass": 6,
+ "total": 6,
+ "missing": []
+}

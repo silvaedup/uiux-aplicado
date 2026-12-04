@@ -1,0 +1,44 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.0392521,
+ "criteria": [
+  {
+   "id": "plano-visual",
+   "pass": true,
+   "evidence": "ASCII wireframe da tela com abas, filtros, tabela e painel lateral, no chat e no DESIGN.md."
+  },
+  {
+   "id": "estados",
+   "pass": true,
+   "evidence": "Tabela de estados do DESIGN.md: Carregando, Vazio (sem nada aberto), Vazio por filtro, Erro (+ dados velhos, sucesso)."
+  },
+  {
+   "id": "status-nao-so-cor",
+   "pass": true,
+   "evidence": "\"status sempre tem texto e ícone, nunca só cor\"; \"Status (texto + ícone, nunca só cor)\"; wireframe com ◔ Em análise."
+  },
+  {
+   "id": "numeros-tabulares",
+   "pass": true,
+   "evidence": "\"font-variant-numeric: tabular-nums, alinhados à direita\" no DESIGN.md."
+  },
+  {
+   "id": "modulos-contexto",
+   "pass": true,
+   "evidence": "Front organizado em features/sinistros/ \"por funcionalidade\" e API em modules/sinistros/ com http/application/domain/infra."
+  },
+  {
+   "id": "api-filtros-paginacao",
+   "pass": true,
+   "evidence": "GET /api/v1/sinistros?visao=...&status=...&ramo=...&pagina=1&tamanho=50 com resposta { itens, total, pagina, tamanho }."
+  },
+  {
+   "id": "adr",
+   "pass": true,
+   "evidence": "docs/adr/0001-...md com seções Contexto, Opções, Decisão, Consequências e Gatilho para revisitar."
+  }
+ ],
+ "pass": 7,
+ "total": 7,
+ "missing": []
+}

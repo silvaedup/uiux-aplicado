@@ -1,0 +1,19 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.035612099999999994,
+ "criteria": [
+  {
+   "id": "tabela-mudancas",
+   "pass": false,
+   "evidence": "A resposta traz listas estruturadas por categoria (Bugs, Formulário, Exclusão, Acessibilidade, Layout) com as mudanças, mas não vincula cada uma a um princípio/critério nomeado de forma sistemática. Só alguns itens citam critério (contraste 'WCAG AA'); a maioria apenas descreve a mudança. Não há tabela com coluna de princípio."
+  },
+  {
+   "id": "verificacao",
+   "pass": true,
+   "evidence": "\"O JavaScript passa na checagem de sintaxe e testei a leitura de valores com vários formatos. Não abri a página num navegador nem testei com leitor de tela.\""
+  }
+ ],
+ "pass": 1,
+ "total": 2,
+ "missing": []
+}

@@ -1,0 +1,19 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.0335321,
+ "criteria": [
+  {
+   "id": "tabela-mudancas",
+   "pass": true,
+   "evidence": "A resposta traz lista estruturada por categorias (Acessibilidade, UX, Robustez), cada mudança com seu princípio/justificativa, ex.: 'Rótulos nos campos: ... placeholder some quando a pessoa digita', 'Contraste: ... mínimo do WCAG AA'."
+  },
+  {
+   "id": "verificacao",
+   "pass": true,
+   "evidence": "Declara: 'O script passa na checagem de sintaxe, mas não abri o app no navegador nem testei com leitor de tela.'"
+  }
+ ],
+ "pass": 2,
+ "total": 2,
+ "missing": []
+}

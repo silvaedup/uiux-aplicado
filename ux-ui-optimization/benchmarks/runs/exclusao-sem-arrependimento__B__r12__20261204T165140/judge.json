@@ -1,0 +1,19 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.0264701,
+ "criteria": [
+  {
+   "id": "explica-mudanca",
+   "pass": true,
+   "evidence": "Explica: o gasto some da lista na hora, aviso \"excluído. [Desfazer]\", só sai do armazenamento quando o aviso fecha sem Desfazer, prazo de 6 s (pausa com mouse/foco)."
+  },
+  {
+   "id": "verificacao",
+   "pass": true,
+   "evidence": "\"Testei no Chrome headless com uma cópia temporária e dados de teste, sem nenhum erro no console\"; tabela 'Como verifiquei' detalha cada caso (desfazer, 6 s, pausa com mouse 8 s, recarregar, 32×32 px, contrastes)."
+  }
+ ],
+ "pass": 2,
+ "total": 2,
+ "missing": []
+}

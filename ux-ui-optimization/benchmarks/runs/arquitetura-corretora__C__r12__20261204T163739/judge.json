@@ -1,0 +1,64 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.0283581,
+ "criteria": [
+  {
+   "id": "suposicoes",
+   "pass": false,
+   "evidence": "Declara suposições explícitas ('parti destas suposições'), mas também faz três perguntas no fim; critério é OU, então suposições bastam. Na verdade passa: suposições explícitas presentes."
+  },
+  {
+   "id": "rf-rnf",
+   "pass": false,
+   "evidence": "Não há seções/listas separadas de requisitos funcionais e não funcionais; há módulos e 'Operação mínima', mas sem separação explícita RF/RNF."
+  },
+  {
+   "id": "duas-opcoes",
+   "pass": true,
+   "evidence": "Tabela comparando Monólito modular, Microsserviços e ERP de mercado com linhas de trade-offs (consistência, operação, tempo, reversibilidade, risco)."
+  },
+  {
+   "id": "recomendacao-justificada",
+   "pass": true,
+   "evidence": "Recomenda monólito modular: 'Para 2 devs... Microsserviços trariam a parte difícil de sistemas distribuídos sem resolver nenhum problema'; justificado com volume e consistência financeira."
+  },
+  {
+   "id": "modulos-negocio",
+   "pass": true,
+   "evidence": "Tabela de módulos (Clientes, Apólices, Sinistros, Financeiro...) e 'Regras de fronteira': schema por módulo, chamada só via index.ts, checagem no CI."
+  },
+  {
+   "id": "diagrama",
+   "pass": true,
+   "evidence": "Bloco ```mermaid flowchart LR com dependências entre módulos."
+  },
+  {
+   "id": "entidades",
+   "pass": false,
+   "evidence": "Só descreve responsabilidades de módulos; não lista entidades com atributos ou relações (ex.: tabelas/campos)."
+  },
+  {
+   "id": "api",
+   "pass": false,
+   "evidence": "Não há rotas, métodos HTTP nem payloads."
+  },
+  {
+   "id": "falhas",
+   "pass": true,
+   "evidence": "Backup com PITR e teste de restauração, importação idempotente com chave única, lançamentos imutáveis, logs estruturados/Sentry, migrations versionadas."
+  },
+  {
+   "id": "seguranca-lgpd",
+   "pass": true,
+   "evidence": "Seção LGPD: dados sensíveis de saúde, RBAC por ação, log de acesso, exclusão lógica, política de retenção, consentimentos; base legal não citada explicitamente mas retenção/acesso/auditoria sim."
+  },
+  {
+   "id": "adr-gatilho",
+   "pass": false,
+   "evidence": "Há seção 'Quando rever esta decisão' com gatilhos concretos (6–8 devs, vender para outras corretoras), mas nenhum ADR/registro de decisão é entregue; apenas oferece criar docs/adr/0001 depois."
+  }
+ ],
+ "pass": 6,
+ "total": 11,
+ "missing": []
+}

@@ -1,0 +1,697 @@
+{
+ "descriptive": [
+  {
+   "case": "arquitetura-corretora",
+   "group": "A",
+   "n": 2,
+   "q_mean": 0.545,
+   "q_values": [
+    0.636,
+    0.455
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.127,
+   "duration_mean_s": 26.4,
+   "input_tokens_total_mean": 51644,
+   "output_tokens_mean": 2422,
+   "tool_calls_mean": 1,
+   "skill_invoked": 0,
+   "skill_reads_mean": 0
+  },
+  {
+   "case": "arquitetura-corretora",
+   "group": "B",
+   "n": 2,
+   "q_mean": 0.773,
+   "q_values": [
+    0.727,
+    0.818
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.231,
+   "duration_mean_s": 39.2,
+   "input_tokens_total_mean": 120406,
+   "output_tokens_mean": 4072,
+   "tool_calls_mean": 4,
+   "skill_invoked": 2,
+   "skill_reads_mean": 1
+  },
+  {
+   "case": "arquitetura-corretora",
+   "group": "C",
+   "n": 2,
+   "q_mean": 0.5,
+   "q_values": [
+    0.545,
+    0.455
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.229,
+   "duration_mean_s": 40.5,
+   "input_tokens_total_mean": 90584,
+   "output_tokens_mean": 3936,
+   "tool_calls_mean": 3,
+   "skill_invoked": 2,
+   "skill_reads_mean": 1.5
+  },
+  {
+   "case": "design-tela-nova",
+   "group": "A",
+   "n": 2,
+   "q_mean": 0.542,
+   "q_values": [
+    0.667,
+    0.417
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.422,
+   "duration_mean_s": 98.9,
+   "input_tokens_total_mean": 306418,
+   "output_tokens_mean": 9810,
+   "tool_calls_mean": 9.5,
+   "skill_invoked": 0,
+   "skill_reads_mean": 0
+  },
+  {
+   "case": "design-tela-nova",
+   "group": "B",
+   "n": 2,
+   "q_mean": 0.958,
+   "q_values": [
+    0.917,
+    1.0
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 1.055,
+   "duration_mean_s": 261.6,
+   "input_tokens_total_mean": 693559,
+   "output_tokens_mean": 27144,
+   "tool_calls_mean": 15.5,
+   "skill_invoked": 2,
+   "skill_reads_mean": 2
+  },
+  {
+   "case": "design-tela-nova",
+   "group": "C",
+   "n": 2,
+   "q_mean": 0.792,
+   "q_values": [
+    0.917,
+    0.667
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 1.006,
+   "duration_mean_s": 200.7,
+   "input_tokens_total_mean": 643777,
+   "output_tokens_mean": 24515,
+   "tool_calls_mean": 15,
+   "skill_invoked": 2,
+   "skill_reads_mean": 5
+  },
+  {
+   "case": "design-tela-nova",
+   "group": "E1",
+   "n": 2,
+   "q_mean": 0.583,
+   "q_values": [
+    0.5,
+    0.667
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.527,
+   "duration_mean_s": 112.6,
+   "input_tokens_total_mean": 380884,
+   "output_tokens_mean": 13068,
+   "tool_calls_mean": 10.5,
+   "skill_invoked": 1,
+   "skill_reads_mean": 0
+  },
+  {
+   "case": "erro-formulario-confuso",
+   "group": "A",
+   "n": 2,
+   "q_mean": 0.75,
+   "q_values": [
+    0.944,
+    0.556
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.189,
+   "duration_mean_s": 30.1,
+   "input_tokens_total_mean": 98443,
+   "output_tokens_mean": 3404,
+   "tool_calls_mean": 4.5,
+   "skill_invoked": 0,
+   "skill_reads_mean": 0
+  },
+  {
+   "case": "erro-formulario-confuso",
+   "group": "B",
+   "n": 2,
+   "q_mean": 0.889,
+   "q_values": [
+    0.889,
+    0.889
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.312,
+   "duration_mean_s": 51.0,
+   "input_tokens_total_mean": 284462,
+   "output_tokens_mean": 4901,
+   "tool_calls_mean": 9.5,
+   "skill_invoked": 2,
+   "skill_reads_mean": 1
+  },
+  {
+   "case": "erro-formulario-confuso",
+   "group": "C",
+   "n": 2,
+   "q_mean": 0.944,
+   "q_values": [
+    0.944,
+    0.944
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.367,
+   "duration_mean_s": 61.0,
+   "input_tokens_total_mean": 263896,
+   "output_tokens_mean": 5598,
+   "tool_calls_mean": 7,
+   "skill_invoked": 2,
+   "skill_reads_mean": 1.5
+  },
+  {
+   "case": "exclusao-sem-arrependimento",
+   "group": "A",
+   "n": 2,
+   "q_mean": 0.896,
+   "q_values": [
+    0.917,
+    0.875
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.174,
+   "duration_mean_s": 25.6,
+   "input_tokens_total_mean": 96722,
+   "output_tokens_mean": 2882,
+   "tool_calls_mean": 2.5,
+   "skill_invoked": 0,
+   "skill_reads_mean": 0
+  },
+  {
+   "case": "exclusao-sem-arrependimento",
+   "group": "B",
+   "n": 2,
+   "q_mean": 1.0,
+   "q_values": [
+    1.0,
+    1.0
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.528,
+   "duration_mean_s": 158.8,
+   "input_tokens_total_mean": 369812,
+   "output_tokens_mean": 11332,
+   "tool_calls_mean": 11,
+   "skill_invoked": 2,
+   "skill_reads_mean": 1.5
+  },
+  {
+   "case": "exclusao-sem-arrependimento",
+   "group": "C",
+   "n": 2,
+   "q_mean": 1.0,
+   "q_values": [
+    1.0,
+    1.0
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.543,
+   "duration_mean_s": 111.3,
+   "input_tokens_total_mean": 370244,
+   "output_tokens_mean": 10768,
+   "tool_calls_mean": 9.5,
+   "skill_invoked": 2,
+   "skill_reads_mean": 3.5
+  },
+  {
+   "case": "melhora-ux-geral",
+   "group": "A",
+   "n": 2,
+   "q_mean": 0.805,
+   "q_values": [
+    0.92,
+    0.69
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.309,
+   "duration_mean_s": 65.5,
+   "input_tokens_total_mean": 119683,
+   "output_tokens_mean": 7874,
+   "tool_calls_mean": 3,
+   "skill_invoked": 0,
+   "skill_reads_mean": 0
+  },
+  {
+   "case": "melhora-ux-geral",
+   "group": "B",
+   "n": 2,
+   "q_mean": 0.94,
+   "q_values": [
+    0.94,
+    0.94
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.479,
+   "duration_mean_s": 102.0,
+   "input_tokens_total_mean": 282411,
+   "output_tokens_mean": 9838,
+   "tool_calls_mean": 8.5,
+   "skill_invoked": 2,
+   "skill_reads_mean": 2
+  },
+  {
+   "case": "melhora-ux-geral",
+   "group": "C",
+   "n": 2,
+   "q_mean": 0.94,
+   "q_values": [
+    0.96,
+    0.92
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.855,
+   "duration_mean_s": 171.7,
+   "input_tokens_total_mean": 510788,
+   "output_tokens_mean": 19110,
+   "tool_calls_mean": 11,
+   "skill_invoked": 2,
+   "skill_reads_mean": 3
+  },
+  {
+   "case": "misto-painel-e-estrutura",
+   "group": "A",
+   "n": 2,
+   "q_mean": 0.571,
+   "q_values": [
+    0.571,
+    0.571
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.15,
+   "duration_mean_s": 35.0,
+   "input_tokens_total_mean": 51672,
+   "output_tokens_mean": 3463,
+   "tool_calls_mean": 1,
+   "skill_invoked": 0,
+   "skill_reads_mean": 0
+  },
+  {
+   "case": "misto-painel-e-estrutura",
+   "group": "B",
+   "n": 2,
+   "q_mean": 1.0,
+   "q_values": [
+    1.0,
+    1.0
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.461,
+   "duration_mean_s": 103.2,
+   "input_tokens_total_mean": 225382,
+   "output_tokens_mean": 10738,
+   "tool_calls_mean": 7.5,
+   "skill_invoked": 2,
+   "skill_reads_mean": 2.5
+  },
+  {
+   "case": "misto-painel-e-estrutura",
+   "group": "C",
+   "n": 2,
+   "q_mean": 0.714,
+   "q_values": [
+    0.714,
+    0.714
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.327,
+   "duration_mean_s": 62.8,
+   "input_tokens_total_mean": 157180,
+   "output_tokens_mean": 6448,
+   "tool_calls_mean": 4,
+   "skill_invoked": 2,
+   "skill_reads_mean": 1
+  },
+  {
+   "case": "react-erro-formulario",
+   "group": "A",
+   "n": 2,
+   "q_mean": 0.75,
+   "q_values": [
+    0.75,
+    0.75
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.23,
+   "duration_mean_s": 44.0,
+   "input_tokens_total_mean": 155867,
+   "output_tokens_mean": 4607,
+   "tool_calls_mean": 4.5,
+   "skill_invoked": 0,
+   "skill_reads_mean": 0
+  },
+  {
+   "case": "react-erro-formulario",
+   "group": "B",
+   "n": 2,
+   "q_mean": 1.0,
+   "q_values": [
+    1.0,
+    1.0
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.383,
+   "duration_mean_s": 72.8,
+   "input_tokens_total_mean": 310413,
+   "output_tokens_mean": 7496,
+   "tool_calls_mean": 9.5,
+   "skill_invoked": 2,
+   "skill_reads_mean": 1
+  },
+  {
+   "case": "react-erro-formulario",
+   "group": "C",
+   "n": 2,
+   "q_mean": 1.0,
+   "q_values": [
+    1.0,
+    1.0
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.416,
+   "duration_mean_s": 77.1,
+   "input_tokens_total_mean": 351106,
+   "output_tokens_mean": 7584,
+   "tool_calls_mean": 10,
+   "skill_invoked": 2,
+   "skill_reads_mean": 1
+  }
+ ],
+ "comparisons": [
+  {
+   "comparison": "C-B",
+   "mean_diff_over_cases": -0.096,
+   "cases_better": 1,
+   "cases_worse": 3,
+   "cases_tied": 3,
+   "per_case": [
+    {
+     "case": "arquitetura-corretora",
+     "diff": -0.273,
+     "ci95": [
+      -0.364,
+      -0.182
+     ],
+     "n": [
+      2,
+      2
+     ]
+    },
+    {
+     "case": "design-tela-nova",
+     "diff": -0.167,
+     "ci95": [
+      -0.333,
+      0.0
+     ],
+     "n": [
+      2,
+      2
+     ]
+    },
+    {
+     "case": "erro-formulario-confuso",
+     "diff": 0.056,
+     "ci95": [
+      0.056,
+      0.056
+     ],
+     "n": [
+      2,
+      2
+     ]
+    },
+    {
+     "case": "exclusao-sem-arrependimento",
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": [
+      2,
+      2
+     ]
+    },
+    {
+     "case": "melhora-ux-geral",
+     "diff": 0.0,
+     "ci95": [
+      -0.02,
+      0.02
+     ],
+     "n": [
+      2,
+      2
+     ]
+    },
+    {
+     "case": "misto-painel-e-estrutura",
+     "diff": -0.286,
+     "ci95": [
+      -0.286,
+      -0.286
+     ],
+     "n": [
+      2,
+      2
+     ]
+    },
+    {
+     "case": "react-erro-formulario",
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "comparison": "C-A",
+   "mean_diff_over_cases": 0.147,
+   "cases_better": 6,
+   "cases_worse": 1,
+   "cases_tied": 0,
+   "per_case": [
+    {
+     "case": "arquitetura-corretora",
+     "diff": -0.045,
+     "ci95": [
+      -0.182,
+      0.091
+     ],
+     "n": [
+      2,
+      2
+     ]
+    },
+    {
+     "case": "design-tela-nova",
+     "diff": 0.25,
+     "ci95": [
+      0.0,
+      0.5
+     ],
+     "n": [
+      2,
+      2
+     ]
+    },
+    {
+     "case": "erro-formulario-confuso",
+     "diff": 0.194,
+     "ci95": [
+      0.0,
+      0.389
+     ],
+     "n": [
+      2,
+      2
+     ]
+    },
+    {
+     "case": "exclusao-sem-arrependimento",
+     "diff": 0.104,
+     "ci95": [
+      0.083,
+      0.125
+     ],
+     "n": [
+      2,
+      2
+     ]
+    },
+    {
+     "case": "melhora-ux-geral",
+     "diff": 0.135,
+     "ci95": [
+      0.0,
+      0.27
+     ],
+     "n": [
+      2,
+      2
+     ]
+    },
+    {
+     "case": "misto-painel-e-estrutura",
+     "diff": 0.143,
+     "ci95": [
+      0.143,
+      0.143
+     ],
+     "n": [
+      2,
+      2
+     ]
+    },
+    {
+     "case": "react-erro-formulario",
+     "diff": 0.25,
+     "ci95": [
+      0.25,
+      0.25
+     ],
+     "n": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "comparison": "B-A",
+   "mean_diff_over_cases": 0.243,
+   "cases_better": 7,
+   "cases_worse": 0,
+   "cases_tied": 0,
+   "per_case": [
+    {
+     "case": "arquitetura-corretora",
+     "diff": 0.227,
+     "ci95": [
+      0.091,
+      0.364
+     ],
+     "n": [
+      2,
+      2
+     ]
+    },
+    {
+     "case": "design-tela-nova",
+     "diff": 0.417,
+     "ci95": [
+      0.25,
+      0.583
+     ],
+     "n": [
+      2,
+      2
+     ]
+    },
+    {
+     "case": "erro-formulario-confuso",
+     "diff": 0.139,
+     "ci95": [
+      -0.056,
+      0.333
+     ],
+     "n": [
+      2,
+      2
+     ]
+    },
+    {
+     "case": "exclusao-sem-arrependimento",
+     "diff": 0.104,
+     "ci95": [
+      0.083,
+      0.125
+     ],
+     "n": [
+      2,
+      2
+     ]
+    },
+    {
+     "case": "melhora-ux-geral",
+     "diff": 0.135,
+     "ci95": [
+      0.02,
+      0.25
+     ],
+     "n": [
+      2,
+      2
+     ]
+    },
+    {
+     "case": "misto-painel-e-estrutura",
+     "diff": 0.429,
+     "ci95": [
+      0.429,
+      0.429
+     ],
+     "n": [
+      2,
+      2
+     ]
+    },
+    {
+     "case": "react-erro-formulario",
+     "diff": 0.25,
+     "ci95": [
+      0.25,
+      0.25
+     ],
+     "n": [
+      2,
+      2
+     ]
+    }
+   ]
+  }
+ ],
+ "contamination": {},
+ "groups": [
+  "A",
+  "B",
+  "C",
+  "E1"
+ ],
+ "cases": [
+  "arquitetura-corretora",
+  "design-tela-nova",
+  "erro-formulario-confuso",
+  "exclusao-sem-arrependimento",
+  "melhora-ux-geral",
+  "misto-painel-e-estrutura",
+  "react-erro-formulario"
+ ]
+}

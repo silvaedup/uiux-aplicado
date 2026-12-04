@@ -35,7 +35,7 @@ RUBRICS = json.loads((HERE / "rubrics.json").read_text(encoding="utf-8"))["cases
 SCHEMA = {"type": "object", "properties": {"criteria": {"type": "array", "items": {"type": "object", "properties": {
     "id": {"type": "string"}, "pass": {"type": "boolean"}, "evidence": {"type": "string"}}, "required": ["id", "pass", "evidence"]}}},
     "required": ["criteria"]}
-PROMPTS = {c["id"]: c["prompt"] for c in json.loads((BENCH / "harness/cases.json").read_text(encoding="utf-8"))["cases"]}
+PROMPTS = {c["id"]: c["prompt"] for f in ("cases.json", "cases_holdout.json") for c in json.loads((BENCH / "harness" / f).read_text(encoding="utf-8"))["cases"]}
 TEXT_EXT = {".html", ".css", ".js", ".ts", ".tsx", ".md", ".json", ".mjs", ".cjs", ".vue", ".py", ".sql", ".yaml", ".yml", ".txt"}
 
 
@@ -162,7 +162,7 @@ def main(argv=None) -> int:
             g["det"] = det_gastos(run, SUITE[case])
         elif case == "react-erro-formulario":
             g["det"] = det_react(run)
-        elif case == "design-tela-nova":
+        elif case in ("design-tela-nova", "h-checkout-assinatura"):
             g["det"] = det_design(run)
         else:
             g["det"] = None

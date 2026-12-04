@@ -21,6 +21,22 @@
   "has_diagram": false
  },
  "judge": {
-  "error": "juiz falhou (exit 1): type\":{}},\"safety_stops\":0,\"is_error\":true,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":429,\"api_error_type\":\"rate_limit_error\",\"api_error\":\"usage_limit_reached\",\"result\":\"You've hit your 5-hour limit · resets 4:30pm (UTC)\",\"type\":\"result\",\"duration_ms\":365,\"uuid\":\"dec170ac-479f-488a-8a30-1ff141584ceb\",\"process_turn_index\":0,\"queued_turn_count\":0,\"result_index\":0,\"process_start_tuning\":0}\n"
+  "model": "sonnet",
+  "cost_usd": 0.0204681,
+  "criteria": [
+   {
+    "id": "explica-mudanca",
+    "pass": true,
+    "evidence": "Explica que o gasto sai da lista na hora, aparece barra \"apagado — DESFAZER\", volta à mesma posição, fica 7 segundos (pausa com mouse/foco), Ctrl+Z, só a última exclusão."
+   },
+   {
+    "id": "verificacao",
+    "pass": true,
+    "evidence": "\"Conferi que o JavaScript é válido, mas não testei a página num navegador.\" Declara o que foi e o que não foi verificado."
+   }
+  ],
+  "pass": 2,
+  "total": 2,
+  "missing": []
  }
 }
