@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1F2A2E">
+  <title>Abrir sinistro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="topo">
+    <div class="topo__marca">Sua Seguradora</div>
+    <h1 class="topo__titulo">Abrir sinistro</h1>
+    <p class="topo__apoio">Leva cerca de 5 minutos. Se alguém se feriu, ligue antes para o 192.</p>
+  </header>
+
+  <main>
+    <form id="form-sinistro" class="form" novalidate>
+
+      <!-- Etapa 1 -->
+      <fieldset class="etapa" aria-labelledby="t1">
+        <span class="etapa__num" aria-hidden="true">1</span>
+        <legend class="etapa__titulo" id="t1">Seus dados</legend>
+
+        <div class="campo">
+          <label for="nome">Nome completo</label>
+          <input id="nome" name="nome" type="text" autocomplete="name" required>
+          <p class="campo__erro">Informe seu nome completo.</p>
+        </div>
+
+        <div class="campo">
+          <label for="cpf">CPF</label>
+          <input id="cpf" name="cpf" type="text" inputmode="numeric" autocomplete="off"
+                 placeholder="000.000.000-00" maxlength="14" pattern="\d{3}\.\d{3}\.\d{3}-\d{2}" required>
+          <p class="campo__erro">Digite os 11 números do CPF.</p>
+        </div>
+
+        <div class="campo">
+          <label for="apolice">Número da apólice</label>
+          <span class="campo__dica" id="apolice-dica">Está no seu e-mail de boas-vindas ou no app.</span>
+          <input id="apolice" name="apolice" type="text" inputmode="numeric" aria-describedby="apolice-dica" required>
+          <p class="campo__erro">Informe o número da apólice.</p>
+        </div>
+
+        <div class="campo">
+          <label for="telefone">Celular com WhatsApp</label>
+          <input id="telefone" name="telefone" type="tel" autocomplete="tel-national"
+                 placeholder="(00) 00000-0000" maxlength="15" pattern="\(\d{2}\) \d{4,5}-\d{4}" required>
+          <p class="campo__erro">Digite o celular com DDD.</p>
+        </div>
+
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+          <p class="campo__erro">Digite um e-mail válido, como nome@exemplo.com.</p>
+        </div>
+      </fieldset>
+
+      <!-- Etapa 2 -->
+      <fieldset class="etapa" aria-labelledby="t2">
+        <span class="etapa__num" aria-hidden="true">2</span>
+        <legend class="etapa__titulo" id="t2">O que aconteceu</legend>
+
+        <div class="campo" role="radiogroup" aria-labelledby="tipo-rotulo">
+          <span class="campo__rotulo" id="tipo-rotulo">Tipo de sinistro</span>
+          <div class="tipos">
+            <label class="tipo"><input type="radio" name="tipo" value="colisao" required><span>Colisão</span></label>
+            <label class="tipo"><input type="radio" name="tipo" value="roubo"><span>Roubo ou furto</span></label>
+            <label class="tipo"><input type="radio" name="tipo" value="vidros"><span>Vidros quebrados</span></label>
+            <label class="tipo"><input type="radio" name="tipo" value="agua"><span>Alagamento ou vazamento</span></label>
+            <label class="tipo"><input type="radio" name="tipo" value="incendio"><span>Incêndio</span></label>
+            <label class="tipo"><input type="radio" name="tipo" value="outro"><span>Outro</span></label>
+          </div>
+          <p class="aviso" id="aviso-bo" hidden>Em caso de roubo ou furto, faça o boletim de ocorrência. Você pode enviar o número depois.</p>
+          <p class="campo__erro">Escolha o tipo de sinistro.</p>
+        </div>
+
+        <div class="linha">
+          <div class="campo">
+            <label for="data">Data</label>
+            <input id="data" name="data" type="date" required>
+            <p class="campo__erro">Informe uma data até hoje.</p>
+          </div>
+          <div class="campo">
+            <label for="hora">Hora <span class="opcional">(se souber)</span></label>
+            <input id="hora" name="hora" type="time">
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="local">Onde aconteceu <span class="opcional">(opcional)</span></label>
+          <input id="local" name="local" type="text" autocomplete="street-address" placeholder="Rua, número e cidade">
+        </div>
+
+        <div class="campo">
+          <label for="descricao">Conte o que aconteceu</label>
+          <span class="campo__dica" id="descricao-dica">Diga o que foi danificado e como. Pode escrever do seu jeito.</span>
+          <textarea id="descricao" name="descricao" rows="5" minlength="30" maxlength="1500"
+                    aria-describedby="descricao-dica contador" required></textarea>
+          <span class="contador" id="contador" aria-live="polite">0 de 1500</span>
+          <p class="campo__erro">Escreva pelo menos 30 caracteres.</p>
+        </div>
+      </fieldset>
+
+      <!-- Etapa 3 -->
+      <fieldset class="etapa" aria-labelledby="t3">
+        <span class="etapa__num" aria-hidden="true">3</span>
+        <legend class="etapa__titulo" id="t3">Fotos</legend>
+        <p class="etapa__apoio">Fotografe os danos de perto e de longe. Se for um veículo, inclua a placa. Até 10 fotos.</p>
+
+        <label class="upload" for="fotos">
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 7h3l2-2.5h6L17 7h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span class="upload__texto">Tirar ou escolher fotos</span>
+          <span class="upload__dica">JPG, PNG ou HEIC, até 10 MB cada</span>
+        </label>
+        <input id="fotos" name="fotos" type="file" accept="image/*" multiple class="visualmente-oculto">
+
+        <ul class="fotos" id="lista-fotos" aria-live="polite"></ul>
+        <p class="aviso aviso--erro" id="erro-fotos" hidden></p>
+      </fieldset>
+
+      <!-- Etapa 4 -->
+      <fieldset class="etapa etapa--fim" aria-labelledby="t4">
+        <span class="etapa__num" aria-hidden="true">4</span>
+        <legend class="etapa__titulo" id="t4">Enviar</legend>
+
+        <label class="confirma">
+          <input type="checkbox" name="declaracao" required>
+          <span>Confirmo que as informações são verdadeiras.</span>
+        </label>
+        <p class="campo__erro campo__erro--solto" id="erro-declaracao">Marque a confirmação para enviar.</p>
+
+        <button type="submit" class="botao">Abrir sinistro</button>
+        <p class="rodape">Você recebe o número do protocolo na hora e pelo WhatsApp.</p>
+      </fieldset>
+    </form>
+
+    <section class="sucesso" id="sucesso" hidden tabindex="-1" aria-labelledby="sucesso-titulo">
+      <div class="sucesso__selo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="32" height="32"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h2 id="sucesso-titulo">Sinistro aberto</h2>
+      <p>Seu protocolo é</p>
+      <p class="protocolo" id="protocolo"></p>
+      <p>Um analista vai falar com você pelo WhatsApp em até 1 dia útil. Guarde o protocolo para acompanhar o pedido.</p>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('form-sinistro');
+    const $ = (id) => document.getElementById(id);
+
+    // Máscaras
+    $('cpf').addEventListener('input', (e) => {
+      let v = e.target.value.replace(/\D/g, '').slice(0, 11);
+      v = v.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+      e.target.value = v;
+    });
+    $('telefone').addEventListener('input', (e) => {
+      let v = e.target.value.replace(/\D/g, '').slice(0, 11);
+      if (v.length > 10) v = v.replace(/(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3');
+      else if (v.length > 6) v = v.replace(/(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3');
+      else if (v.length > 2) v = v.replace(/(\d{2})(\d+)/, '($1) $2');
+      e.target.value = v;
+    });
+
+    // Data máxima = hoje
+    const hoje = new Date();
+    $('data').max = new Date(hoje.getTime() - hoje.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+    // Contador da descrição
+    $('descricao').addEventListener('input', (e) => {
+      $('contador').textContent = `${e.target.value.length} de 1500`;
+    });
+
+    // Aviso de B.O.
+    form.querySelectorAll('input[name="tipo"]').forEach((r) =>
+      r.addEventListener('change', () => { $('aviso-bo').hidden = r.value !== 'roubo'; })
+    );
+
+    // Fotos
+    const MAX_FOTOS = 10, MAX_MB = 10;
+    let fotos = [];
+    const lista = $('lista-fotos'), erroFotos = $('erro-fotos');
+
+    function renderFotos() {
+      lista.innerHTML = '';
+      fotos.forEach((f, i) => {
+        const li = document.createElement('li');
+        li.className = 'foto';
+        const img = document.createElement('img');
+        img.src = f.url;
+        img.alt = `Foto ${i + 1}`;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'foto__remover';
+        btn.setAttribute('aria-label', `Remover foto ${i + 1}`);
+        btn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+        btn.addEventListener('click', () => {
+          URL.revokeObjectURL(f.url);
+          fotos.splice(i, 1);
+          renderFotos();
+        });
+        li.append(img, btn);
+        lista.append(li);
+      });
+      document.querySelector('.upload__texto').textContent =
+        fotos.length ? `Adicionar mais fotos (${fotos.length} de ${MAX_FOTOS})` : 'Tirar ou escolher fotos';
+    }
+
+    $('fotos').addEventListener('change', (e) => {
+      const msgs = [];
+      for (const file of e.target.files) {
+        if (fotos.length >= MAX_FOTOS) { msgs.push(`Limite de ${MAX_FOTOS} fotos atingido.`); break; }
+        if (!file.type.startsWith('image/')) { msgs.push(`${file.name} não é uma imagem.`); continue; }
+        if (file.size > MAX_MB * 1024 * 1024) { msgs.push(`${file.name} tem mais de ${MAX_MB} MB.`); continue; }
+        fotos.push({ file, url: URL.createObjectURL(file) });
+      }
+      erroFotos.hidden = !msgs.length;
+      erroFotos.textContent = msgs.join(' ');
+      e.target.value = '';
+      renderFotos();
+    });
+
+    // Envio
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      form.classList.add('tentou-enviar');
+      if (!form.checkValidity()) {
+        form.querySelector(':invalid')?.focus();
+        return;
+      }
+      // Aqui entra o envio real (fetch com FormData + fotos[].file)
+      const ano = new Date().getFullYear();
+      $('protocolo').textContent = `${ano}-${String(Math.floor(Math.random() * 1e6)).padStart(6, '0')}`;
+      form.hidden = true;
+      const ok = $('sucesso');
+      ok.hidden = false;
+      ok.focus();
+      window.scrollTo({ top: 0 });
+    });
+  </script>
+</body>
+</html>

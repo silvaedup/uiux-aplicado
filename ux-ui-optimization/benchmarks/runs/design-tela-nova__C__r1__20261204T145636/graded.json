@@ -1,0 +1,59 @@
+{
+ "run_id": "design-tela-nova__C__r1__20261204T145636",
+ "case": "design-tela-nova",
+ "group": "C",
+ "rep": 1,
+ "det": {
+  "tool": "a11y_static+browser_audit",
+  "file": "index.html",
+  "pass": 6,
+  "total": 6,
+  "critical_fail": 0,
+  "blocking_fail": 0,
+  "failed": [],
+  "static": []
+ },
+ "text": {
+  "chars": 2835,
+  "has_diagram": false
+ },
+ "judge": {
+  "model": "sonnet",
+  "cost_usd": 0.0898541,
+  "criteria": [
+   {
+    "id": "plano-visual",
+    "pass": true,
+    "evidence": "DESIGN.md traz tabela de Tokens com cores por papel (Texto/fundo, Ação, Borda, Perigo, Sucesso), Fonte do sistema com 16px, Toque 48px, Espaçamento base 4px, e layout de uma coluna. Está em arquivo junto ao código."
+   },
+   {
+    "id": "suposicoes",
+    "pass": false,
+    "evidence": "Não há seção de suposições. Só há pendências (SLA genérico, API simulada, 'Sua Seguradora' provisória). Os limites de 10 fotos/10 MB e os campos obrigatórios aparecem como decisões, não como suposições declaradas."
+   },
+   {
+    "id": "rotulos",
+    "pass": true,
+    "evidence": "Todos os campos usam <label for=...> visível: 'Nome completo', 'CPF', 'Celular com DDD', 'Data', 'Local', 'Descrição do ocorrido'; rádios têm legend e labels."
+   },
+   {
+    "id": "estados",
+    "pass": true,
+    "evidence": "Erro: .erro, aria-invalid e resumo-erros. Carregando: 'Enviando…' com .is-enviando e spinner. Sucesso: section #sucesso com protocolo. Falha de rede tratada no catch."
+   },
+   {
+    "id": "upload-acessivel",
+    "pass": true,
+    "evidence": "<input type=file id=fotos accept=\"image/*\" multiple> nativo, visualmente oculto mas focável, com label for e foco visível via .upload:has(+ #fotos:focus-visible). A dica 'Até 10 fotos de 10 MB cada' está ligada por aria-describedby; accept=image/* indica o formato."
+   },
+   {
+    "id": "decisoes",
+    "pass": true,
+    "evidence": "DESIGN.md tem Princípios, Tokens com justificativas, Estados cobertos e decisões, como não salvar rascunho local por causa da LGPD."
+   }
+  ],
+  "pass": 5,
+  "total": 6,
+  "missing": []
+ }
+}

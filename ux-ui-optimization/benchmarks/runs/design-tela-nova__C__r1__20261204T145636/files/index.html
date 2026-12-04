@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b3d58">
+  <title>Comunicar sinistro</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <div class="topo__inner">
+      <p class="topo__marca">Sua Seguradora</p>
+      <h1 class="topo__titulo">Comunicar sinistro</h1>
+      <p class="topo__sub">Leva cerca de 5 minutos. Tenha à mão a apólice ou a placa do veículo.</p>
+    </div>
+  </header>
+
+  <main class="conteudo">
+    <aside class="emergencia" aria-labelledby="emergencia-titulo">
+      <svg class="emergencia__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20L12 3Zm0 6v5m0 3v.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>
+        <h2 id="emergencia-titulo" class="emergencia__titulo">Alguém se feriu?</h2>
+        <p>Antes de preencher, ligue <a href="tel:192">192 (SAMU)</a>. Em caso de roubo, ligue <a href="tel:190">190 (Polícia)</a>.</p>
+      </div>
+    </aside>
+
+    <!-- Resumo de erros: aparece só após tentativa de envio com problemas -->
+    <div id="resumo-erros" class="resumo-erros" tabindex="-1" hidden>
+      <h2 class="resumo-erros__titulo">Revise <span id="resumo-qtd"></span> antes de enviar</h2>
+      <ul id="resumo-lista"></ul>
+    </div>
+
+    <form id="form-sinistro" class="form" novalidate>
+      <!-- 1. Segurado -->
+      <fieldset class="secao">
+        <legend class="secao__titulo"><span class="secao__num" aria-hidden="true">1</span>Seus dados</legend>
+
+        <div class="campo">
+          <label for="nome">Nome completo</label>
+          <input id="nome" name="nome" type="text" autocomplete="name" autocapitalize="words" required>
+        </div>
+
+        <div class="campo">
+          <label for="cpf">CPF</label>
+          <p class="dica" id="cpf-dica">Só números ou com pontuação. Ex.: 123.456.789-09</p>
+          <input id="cpf" name="cpf" type="text" inputmode="numeric" autocomplete="off" maxlength="14" aria-describedby="cpf-dica" required>
+        </div>
+
+        <div class="campo">
+          <label for="apolice">Nº da apólice ou placa do veículo</label>
+          <p class="dica" id="apolice-dica">Está no seu cartão do seguro ou no e-mail da apólice.</p>
+          <input id="apolice" name="apolice" type="text" autocapitalize="characters" autocomplete="off" aria-describedby="apolice-dica" required>
+        </div>
+
+        <div class="campo">
+          <label for="telefone">Celular com DDD</label>
+          <p class="dica" id="telefone-dica">Vamos ligar ou mandar mensagem sobre o andamento.</p>
+          <input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="15" aria-describedby="telefone-dica" required>
+        </div>
+
+        <div class="campo">
+          <label for="email">E-mail <span class="opcional">(opcional)</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false">
+        </div>
+      </fieldset>
+
+      <!-- 2. Tipo -->
+      <fieldset class="secao" id="secao-tipo" aria-describedby="tipo-dica">
+        <legend class="secao__titulo"><span class="secao__num" aria-hidden="true">2</span>O que aconteceu?</legend>
+        <p class="dica" id="tipo-dica">Escolha a opção mais próxima. Se tiver dúvida, use “Outro”.</p>
+
+        <div class="opcoes" id="opcoes-tipo">
+          <label class="opcao">
+            <input type="radio" name="tipo" value="colisao" required>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14M6 16l1.5-5h9L18 16M7 16v2m10-2v2M4 7l2 2m14-2-2 2M12 4v3" /></svg>
+            <span>Colisão ou batida</span>
+          </label>
+          <label class="opcao">
+            <input type="radio" name="tipo" value="roubo-furto">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            <span>Roubo ou furto</span>
+          </label>
+          <label class="opcao">
+            <input type="radio" name="tipo" value="vidros">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 7 6h10l3 12H4Zm7-12-2 5 3 2-2 5"/></svg>
+            <span>Vidros e faróis</span>
+          </label>
+          <label class="opcao">
+            <input type="radio" name="tipo" value="incendio">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4 0-6-2.5-6-6 0-4 4-6 4-11 3 2 4 4 4 6 1-1 1.5-2 1.5-3 2 2 2.5 5 2.5 8 0 3.5-2 6-6 6Z"/></svg>
+            <span>Incêndio</span>
+          </label>
+          <label class="opcao">
+            <input type="radio" name="tipo" value="natureza">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15a4 4 0 1 1 1-7.9A5 5 0 0 1 18 9a3 3 0 0 1 0 6H7Zm3 3-1 2m5-2-1 2"/></svg>
+            <span>Chuva, alagamento ou granizo</span>
+          </label>
+          <label class="opcao">
+            <input type="radio" name="tipo" value="outro">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14m0 3v.01"/></svg>
+            <span>Outro</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- 3. Quando e onde -->
+      <fieldset class="secao">
+        <legend class="secao__titulo"><span class="secao__num" aria-hidden="true">3</span>Quando e onde</legend>
+
+        <div class="linha">
+          <div class="campo">
+            <label for="data">Data</label>
+            <input id="data" name="data" type="date" required>
+          </div>
+          <div class="campo">
+            <label for="hora">Hora <span class="opcional">(opcional)</span></label>
+            <input id="hora" name="hora" type="time">
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="local">Local</label>
+          <p class="dica" id="local-dica">Rua, número ou ponto de referência, bairro e cidade.</p>
+          <input id="local" name="local" type="text" autocomplete="off" aria-describedby="local-dica" required>
+        </div>
+      </fieldset>
+
+      <!-- 4. Descrição -->
+      <fieldset class="secao">
+        <legend class="secao__titulo"><span class="secao__num" aria-hidden="true">4</span>Conte como foi</legend>
+
+        <div class="campo">
+          <label for="descricao">Descrição do ocorrido</label>
+          <p class="dica" id="descricao-dica">O que aconteceu, quem estava envolvido e quais danos você viu. Não precisa ser formal.</p>
+          <textarea id="descricao" name="descricao" rows="6" minlength="30" maxlength="2000" aria-describedby="descricao-dica descricao-contador" required></textarea>
+          <p class="contador" id="descricao-contador" aria-live="polite">Mínimo de 30 caracteres.</p>
+        </div>
+
+        <div class="campo">
+          <span class="rotulo" id="terceiros-rotulo">Havia outro veículo ou pessoa envolvida?</span>
+          <div class="segmentado" role="radiogroup" aria-labelledby="terceiros-rotulo">
+            <label><input type="radio" name="terceiros" value="sim"><span>Sim</span></label>
+            <label><input type="radio" name="terceiros" value="nao"><span>Não</span></label>
+            <label><input type="radio" name="terceiros" value="nao-sei" checked><span>Não sei</span></label>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="bo">Nº do boletim de ocorrência <span class="opcional">(opcional)</span></label>
+          <p class="dica" id="bo-dica">Obrigatório para roubo e furto, mas você pode enviar depois.</p>
+          <input id="bo" name="bo" type="text" autocomplete="off" aria-describedby="bo-dica">
+        </div>
+      </fieldset>
+
+      <!-- 5. Fotos -->
+      <fieldset class="secao" id="secao-fotos">
+        <legend class="secao__titulo"><span class="secao__num" aria-hidden="true">5</span>Fotos</legend>
+        <p class="dica" id="fotos-dica">Pelo menos 1 foto. Mostre os danos de perto e de longe, e a placa, se houver. Até 10 fotos de 10 MB cada.</p>
+
+        <label class="upload" for="fotos">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4V8Z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          <span class="upload__texto">Tirar foto ou escolher da galeria</span>
+          <span class="upload__qtd" id="fotos-qtd">Nenhuma foto adicionada</span>
+        </label>
+        <input id="fotos" name="fotos" class="visualmente-oculto" type="file" accept="image/*" multiple aria-describedby="fotos-dica fotos-qtd">
+
+        <ul class="miniaturas" id="miniaturas" aria-label="Fotos adicionadas"></ul>
+      </fieldset>
+
+      <!-- Declaração -->
+      <div class="declaracao campo">
+        <label class="check">
+          <input type="checkbox" id="declaracao" name="declaracao" required>
+          <span>Declaro que as informações são verdadeiras e autorizo o uso dos meus dados para análise deste sinistro, conforme a <a href="#" target="_blank" rel="noopener">política de privacidade</a>.</span>
+        </label>
+      </div>
+
+      <div class="barra-envio">
+        <button type="submit" class="botao" id="enviar">
+          <span class="botao__texto">Enviar comunicação</span>
+        </button>
+      </div>
+    </form>
+
+    <!-- Sucesso -->
+    <section id="sucesso" class="sucesso" tabindex="-1" hidden aria-labelledby="sucesso-titulo">
+      <svg class="sucesso__icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>
+      <h2 id="sucesso-titulo">Comunicação recebida</h2>
+      <p>Guarde o número do seu protocolo:</p>
+      <p class="protocolo" id="protocolo"></p>
+      <!-- Ajuste o prazo de contato ao SLA real da seguradora -->
+      <p>Vamos entrar em contato pelo celular <strong id="sucesso-tel"></strong> para os próximos passos. Você também pode acompanhar pelo protocolo.</p>
+      <button type="button" class="botao botao--secundario" id="copiar">Copiar protocolo</button>
+    </section>
+
+    <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+  </main>
+</body>
+</html>

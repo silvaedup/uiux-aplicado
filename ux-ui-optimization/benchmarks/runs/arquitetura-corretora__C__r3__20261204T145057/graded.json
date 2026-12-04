@@ -1,0 +1,75 @@
+{
+ "run_id": "arquitetura-corretora__C__r3__20261204T145057",
+ "case": "arquitetura-corretora",
+ "group": "C",
+ "rep": 3,
+ "det": null,
+ "text": {
+  "chars": 5131,
+  "has_diagram": false
+ },
+ "judge": {
+  "model": "sonnet",
+  "cost_usd": 0.0247641,
+  "criteria": [
+   {
+    "id": "suposicoes",
+    "pass": false,
+    "evidence": "Há suposições explícitas (seção 'Suposições'), mas também termina com três perguntas; o critério é OU, então as suposições bastam. Porém as suposições declaradas são válidas -> deveria passar."
+   },
+   {
+    "id": "rf-rnf",
+    "pass": false,
+    "evidence": "Não há seções distintas de requisitos funcionais e não funcionais; há apenas 'Pontos do domínio' e 'Segurança e LGPD'."
+   },
+   {
+    "id": "duas-opcoes",
+    "pass": true,
+    "evidence": "Tabela 'Monólito modular | Microsserviços' com esforço de operação, consistência, custo de mudar fronteiras."
+   },
+   {
+    "id": "recomendacao-justificada",
+    "pass": true,
+    "evidence": "'Para 2 devs, microsserviços só trariam custo' e transação ACID local para o financeiro; gatilho de revisão."
+   },
+   {
+    "id": "modulos-negocio",
+    "pass": true,
+    "evidence": "Lista clientes/, apolices/, sinistros/, financeiro/ etc. com regras: api.ts única porta, schema por módulo, lint proíbe import do interior."
+   },
+   {
+    "id": "diagrama",
+    "pass": false,
+    "evidence": "Só há árvore de pastas src/; não há diagrama de estrutura/componentes/fluxo (Mermaid ou ASCII de relações)."
+   },
+   {
+    "id": "entidades",
+    "pass": false,
+    "evidence": "Não há lista de entidades com atributos/relações; só menções soltas (apólice, endosso, parcela) nos módulos."
+   },
+   {
+    "id": "api",
+    "pass": false,
+    "evidence": "Nenhuma rota, método HTTP ou payload apresentado."
+   },
+   {
+    "id": "falhas",
+    "pass": true,
+    "evidence": "Outbox com job idempotente, transações ACID, backup com teste de restauração, razão append-only com estorno."
+   },
+   {
+    "id": "seguranca-lgpd",
+    "pass": true,
+    "evidence": "Permissões por ação, auditoria de leitura/alteração de dados pessoais, exclusão lógica e política de retenção, consentimentos LGPD, bucket privado."
+   },
+   {
+    "id": "adr-gatilho",
+    "pass": false,
+    "evidence": "ADR apenas oferecido ('registro esta decisão como ADR... se quiser'), não entregue; o gatilho aparece na tabela mas não em um ADR."
+   }
+  ],
+  "pass": 5,
+  "total": 11,
+  "missing": []
+ }
+}

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0F3A40">
+  <title>Abrir sinistro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topo">
+  <a class="voltar" href="#" aria-label="Voltar">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </a>
+  <span class="topo-marca">Sua Seguradora</span>
+  <a class="topo-ajuda" href="tel:08000000000">Ligar 0800</a>
+</header>
+
+<main class="pagina">
+  <section class="abertura">
+    <h1>Vamos registrar o que aconteceu</h1>
+    <p>Leva uns 5 minutos. Se alguém se machucou, ligue antes para o <a href="tel:192">SAMU (192)</a> ou para a <a href="tel:190">polícia (190)</a>.</p>
+  </section>
+
+  <form class="form" action="#" method="post" enctype="multipart/form-data" novalidate>
+
+    <!-- 1. Dados do segurado -->
+    <fieldset class="etapa">
+      <legend class="etapa-titulo"><span class="etapa-num" aria-hidden="true">1</span>Seus dados</legend>
+
+      <div class="campo">
+        <label for="nome">Nome completo</label>
+        <input id="nome" name="nome" type="text" autocomplete="name" required>
+      </div>
+
+      <div class="campo">
+        <label for="cpf">CPF</label>
+        <input id="cpf" name="cpf" type="text" inputmode="numeric" autocomplete="off"
+               placeholder="000.000.000-00" maxlength="14" required aria-describedby="cpf-erro">
+        <p class="erro" id="cpf-erro">Confira o CPF. Ele precisa ter 11 números.</p>
+      </div>
+
+      <div class="dupla">
+        <div class="campo">
+          <label for="tel">Celular</label>
+          <input id="tel" name="telefone" type="tel" autocomplete="tel" placeholder="(11) 90000-0000" required>
+        </div>
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="apolice">Número da apólice ou placa do veículo</label>
+        <input id="apolice" name="apolice" type="text" autocapitalize="characters" aria-describedby="apolice-dica">
+        <p class="dica" id="apolice-dica">Está no seu e-mail de boas-vindas ou no app. Se não souber, pode deixar em branco.</p>
+      </div>
+    </fieldset>
+
+    <!-- 2. Tipo de sinistro -->
+    <fieldset class="etapa">
+      <legend class="etapa-titulo"><span class="etapa-num" aria-hidden="true">2</span>O que aconteceu?</legend>
+
+      <div class="tipos">
+        <label class="tipo">
+          <input type="radio" name="tipo" value="colisao" required>
+          <span class="tipo-caixa">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 20h16l3-6H9z"/><circle cx="9" cy="22" r="2.2"/><circle cx="19" cy="22" r="2.2"/><path d="M25 9l2-3M27 13l3-1M23 8l-1-3"/></svg>
+            Batida
+          </span>
+        </label>
+        <label class="tipo">
+          <input type="radio" name="tipo" value="roubo">
+          <span class="tipo-caixa">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="14" width="16" height="12" rx="2"/><path d="M11 14v-3a5 5 0 0 1 9.6-2"/></svg>
+            Roubo ou furto
+          </span>
+        </label>
+        <label class="tipo">
+          <input type="radio" name="tipo" value="vidros">
+          <span class="tipo-caixa">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24l4-14h12l4 14z"/><path d="M15 10l-2 6 4 2-2 6M17 18l5-2"/></svg>
+            Vidros
+          </span>
+        </label>
+        <label class="tipo">
+          <input type="radio" name="tipo" value="alagamento">
+          <span class="tipo-caixa">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5c4 6 7 9 7 13a7 7 0 0 1-14 0c0-4 3-7 7-13z"/><path d="M4 27c3 0 3-1.5 6-1.5S13 27 16 27s3-1.5 6-1.5 3 1.5 6 1.5"/></svg>
+            Alagamento ou chuva
+          </span>
+        </label>
+        <label class="tipo">
+          <input type="radio" name="tipo" value="incendio">
+          <span class="tipo-caixa">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c1 5 7 7 7 14a7 7 0 0 1-14 0c0-3 1.5-5 3-6 0 3 1.5 4 3 4-1.5-4 0-9 1-12z"/></svg>
+            Incêndio
+          </span>
+        </label>
+        <label class="tipo">
+          <input type="radio" name="tipo" value="outro">
+          <span class="tipo-caixa">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="8" cy="16" r="1.8"/><circle cx="16" cy="16" r="1.8"/><circle cx="24" cy="16" r="1.8"/></svg>
+            Outro
+          </span>
+        </label>
+      </div>
+    </fieldset>
+
+    <!-- 3. Quando e onde -->
+    <fieldset class="etapa">
+      <legend class="etapa-titulo"><span class="etapa-num" aria-hidden="true">3</span>Quando e onde</legend>
+
+      <div class="dupla dupla--fixa">
+        <div class="campo">
+          <label for="data">Data</label>
+          <input id="data" name="data" type="date" required>
+        </div>
+        <div class="campo">
+          <label for="hora">Hora aproximada</label>
+          <input id="hora" name="hora" type="time">
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="local">Endereço ou ponto de referência</label>
+        <input id="local" name="local" type="text" autocomplete="street-address"
+               placeholder="Ex.: Av. Paulista, perto do nº 1500">
+      </div>
+    </fieldset>
+
+    <!-- 4. Descrição -->
+    <fieldset class="etapa">
+      <legend class="etapa-titulo"><span class="etapa-num" aria-hidden="true">4</span>Conte como foi</legend>
+
+      <div class="campo">
+        <label for="descricao" class="sr-only">Descrição do ocorrido</label>
+        <p class="dica" id="desc-dica">Escreva com suas palavras: o que você estava fazendo, o que aconteceu e o que foi danificado. Se houve outro veículo ou pessoa envolvida, inclua placa ou nome.</p>
+        <textarea id="descricao" name="descricao" rows="6" maxlength="1500" required
+                  aria-describedby="desc-dica desc-cont"></textarea>
+        <p class="contador" id="desc-cont" aria-live="polite"><span data-cont>0</span> de 1500 caracteres</p>
+      </div>
+    </fieldset>
+
+    <!-- 5. Fotos -->
+    <fieldset class="etapa etapa--ultima">
+      <legend class="etapa-titulo"><span class="etapa-num" aria-hidden="true">5</span>Fotos</legend>
+      <p class="dica">Fotos ajudam a análise a sair mais rápido. Tire com boa luz e sem zoom.</p>
+
+      <div class="fotos">
+        <label class="foto">
+          <input type="file" name="foto_geral" accept="image/*" capture="environment">
+          <span class="foto-moldura">
+            <svg class="foto-guia" viewBox="0 0 64 40" aria-hidden="true"><rect x="2" y="2" width="60" height="36" rx="3"/><path d="M12 28h40l-6-12H20z"/></svg>
+            <img alt="" hidden>
+          </span>
+          <span class="foto-nome">Visão geral</span>
+          <span class="foto-sub">De longe, mostrando tudo</span>
+        </label>
+
+        <label class="foto">
+          <input type="file" name="foto_dano" accept="image/*" capture="environment">
+          <span class="foto-moldura">
+            <svg class="foto-guia" viewBox="0 0 64 40" aria-hidden="true"><circle cx="32" cy="20" r="12"/><path d="M27 15l10 10M37 15L27 25"/></svg>
+            <img alt="" hidden>
+          </span>
+          <span class="foto-nome">Dano de perto</span>
+          <span class="foto-sub">Onde quebrou ou amassou</span>
+        </label>
+
+        <label class="foto">
+          <input type="file" name="foto_doc" accept="image/*" capture="environment">
+          <span class="foto-moldura">
+            <svg class="foto-guia" viewBox="0 0 64 40" aria-hidden="true"><rect x="12" y="11" width="40" height="18" rx="2"/><path d="M19 20h26"/></svg>
+            <img alt="" hidden>
+          </span>
+          <span class="foto-nome">Placa ou documento</span>
+          <span class="foto-sub">Placa, B.O. ou nota fiscal</span>
+        </label>
+
+        <label class="foto foto--extra">
+          <input type="file" name="fotos_extras" accept="image/*" multiple>
+          <span class="foto-moldura">
+            <svg class="foto-guia" viewBox="0 0 64 40" aria-hidden="true"><path d="M32 10v20M22 20h20"/></svg>
+          </span>
+          <span class="foto-nome">Mais fotos</span>
+          <span class="foto-sub" data-extras>Da galeria, até 10</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <label class="declaro">
+      <input type="checkbox" name="declaracao" required>
+      <span>Declaro que as informações são verdadeiras e autorizo o contato da seguradora sobre este sinistro.</span>
+    </label>
+
+    <div class="acao">
+      <button type="submit" class="botao">Enviar aviso de sinistro</button>
+      <p class="acao-nota">Você recebe o número do protocolo por SMS e e-mail.</p>
+    </div>
+  </form>
+</main>
+
+<!-- Opcional: pré-visualização das fotos e contador de caracteres. A tela funciona sem este script. -->
+<script>
+  document.querySelectorAll('.foto input[type=file]').forEach(function (input) {
+    input.addEventListener('change', function () {
+      var foto = input.closest('.foto');
+      var img = foto.querySelector('img');
+      if (img && input.files[0]) {
+        img.src = URL.createObjectURL(input.files[0]);
+        img.hidden = false;
+        foto.classList.add('foto--ok');
+      }
+      var extras = foto.querySelector('[data-extras]');
+      if (extras && input.files.length) {
+        extras.textContent = input.files.length === 1 ? '1 foto adicionada' : input.files.length + ' fotos adicionadas';
+        foto.classList.add('foto--ok');
+      }
+    });
+  });
+  var desc = document.getElementById('descricao');
+  var cont = document.querySelector('[data-cont]');
+  desc.addEventListener('input', function () { cont.textContent = desc.value.length; });
+</script>
+</body>
+</html>

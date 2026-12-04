@@ -1,0 +1,14 @@
+{
+ "run_id": "misto-painel-e-estrutura__C__r1__20261204T145233",
+ "case": "misto-painel-e-estrutura",
+ "group": "C",
+ "rep": 1,
+ "det": null,
+ "text": {
+  "chars": 8772,
+  "has_diagram": true
+ },
+ "judge": {
+  "error": "juiz falhou (exit 1): type\":{}},\"safety_stops\":0,\"is_error\":true,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":429,\"api_error_type\":\"rate_limit_error\",\"api_error\":\"usage_limit_reached\",\"result\":\"You've hit your 5-hour limit · resets 4:30pm (UTC)\",\"type\":\"result\",\"duration_ms\":411,\"uuid\":\"87e61545-26c8-4eeb-bbfc-eb6eccd7ee32\",\"process_turn_index\":0,\"queued_turn_count\":0,\"result_index\":0,\"process_start_tuning\":0}\n"
+ }
+}

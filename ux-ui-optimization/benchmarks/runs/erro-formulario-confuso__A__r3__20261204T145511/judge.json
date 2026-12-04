@@ -1,0 +1,19 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.0183461,
+ "criteria": [
+  {
+   "id": "explica-mudanca",
+   "pass": true,
+   "evidence": "Explica em linguagem simples: mensagem aparece embaixo do campo errado, em vermelho, diz o que está errado e como corrigir, não some sozinha; também explica que agora aceita vírgula (\"12,50\")."
+  },
+  {
+   "id": "verificacao",
+   "pass": true,
+   "evidence": "\"Testei essa leitura de valores com os exemplos acima e todos deram o resultado certo. Não abri o app no navegador, então vale ela testar uma vez.\" — declara o que foi testado e o que não foi."
+  }
+ ],
+ "pass": 2,
+ "total": 2,
+ "missing": []
+}

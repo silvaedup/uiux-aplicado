@@ -1,0 +1,25 @@
+{
+ "run_id": "melhora-ux-geral__C__r2__20261204T145605",
+ "case": "melhora-ux-geral",
+ "group": "C",
+ "rep": 2,
+ "det": {
+  "tool": "gastos-checks",
+  "exit": 1,
+  "pass": 23,
+  "total": 25,
+  "critical_fail": 0,
+  "blocking_fail": 1,
+  "failed": [
+   "Sem desfazer, o item sai do armazenamento (ou fica marcado como excluído)",
+   "Total com números tabulares"
+  ]
+ },
+ "text": {
+  "chars": 4126,
+  "has_diagram": false
+ },
+ "judge": {
+  "error": "juiz falhou (exit 1): type\":{}},\"safety_stops\":0,\"is_error\":true,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":429,\"api_error_type\":\"rate_limit_error\",\"api_error\":\"usage_limit_reached\",\"result\":\"You've hit your 5-hour limit · resets 4:30pm (UTC)\",\"type\":\"result\",\"duration_ms\":392,\"uuid\":\"05bc183a-cf1a-4aec-807b-3f9430e02cc5\",\"process_turn_index\":0,\"queued_turn_count\":0,\"result_index\":0,\"process_start_tuning\":0}\n"
+ }
+}

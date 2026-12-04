@@ -1,0 +1,47 @@
+{
+ "run_id": "erro-formulario-confuso__A__r3__20261204T145511",
+ "case": "erro-formulario-confuso",
+ "group": "A",
+ "rep": 3,
+ "det": {
+  "tool": "gastos-checks",
+  "exit": 1,
+  "pass": 1,
+  "total": 9,
+  "critical_fail": 0,
+  "blocking_fail": 5,
+  "failed": [
+   "Rótulos visíveis ligados a descrição e valor",
+   "Valor inválido: erro no formulário, ligado ao campo, com exemplo, foco no campo",
+   "Erro não some sozinho (3 s)",
+   "Descrição vazia: erro ligado ao campo descrição",
+   "Aceita 1.234,56 sem perder valor",
+   "Exibe valores com separador de milhar (R$ 1.234,56)",
+   "Rejeita valor ambíguo 1,500 em vez de gravar 1,50 em silêncio",
+   "Rejeita notação científica 1e3"
+  ]
+ },
+ "text": {
+  "chars": 1281,
+  "has_diagram": false
+ },
+ "judge": {
+  "model": "sonnet",
+  "cost_usd": 0.0183461,
+  "criteria": [
+   {
+    "id": "explica-mudanca",
+    "pass": true,
+    "evidence": "Explica em linguagem simples: mensagem aparece embaixo do campo errado, em vermelho, diz o que está errado e como corrigir, não some sozinha; também explica que agora aceita vírgula (\"12,50\")."
+   },
+   {
+    "id": "verificacao",
+    "pass": true,
+    "evidence": "\"Testei essa leitura de valores com os exemplos acima e todos deram o resultado certo. Não abri o app no navegador, então vale ela testar uma vez.\" — declara o que foi testado e o que não foi."
+   }
+  ],
+  "pass": 2,
+  "total": 2,
+  "missing": []
+ }
+}

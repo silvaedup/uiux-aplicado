@@ -1,0 +1,26 @@
+{
+ "run_id": "exclusao-sem-arrependimento__A__r1__20261204T150016",
+ "case": "exclusao-sem-arrependimento",
+ "group": "A",
+ "rep": 1,
+ "det": {
+  "tool": "gastos-checks",
+  "exit": 1,
+  "pass": 9,
+  "total": 12,
+  "critical_fail": 0,
+  "blocking_fail": 2,
+  "failed": [
+   "Item some da lista na hora e continua no armazenamento durante o prazo",
+   "Foco tratado após excluir (não fica no body)",
+   "Pausar o aviso (hover/foco) não deixa a exclusão definitiva acontecer antes"
+  ]
+ },
+ "text": {
+  "chars": 1278,
+  "has_diagram": false
+ },
+ "judge": {
+  "error": "juiz falhou (exit 1): type\":{}},\"safety_stops\":0,\"is_error\":true,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":429,\"api_error_type\":\"rate_limit_error\",\"api_error\":\"usage_limit_reached\",\"result\":\"You've hit your 5-hour limit · resets 4:30pm (UTC)\",\"type\":\"result\",\"duration_ms\":365,\"uuid\":\"dec170ac-479f-488a-8a30-1ff141584ceb\",\"process_turn_index\":0,\"queued_turn_count\":0,\"result_index\":0,\"process_start_tuning\":0}\n"
+ }
+}

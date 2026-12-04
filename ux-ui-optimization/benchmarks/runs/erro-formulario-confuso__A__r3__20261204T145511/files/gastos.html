@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gastos</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #fff; color: #222; }
+  main { max-width: 640px; margin: 0 auto; padding: 16px 16px 120px; }
+  form { display: grid; gap: 8px; }
+  input { padding: 8px; border: 1px solid #ccc; border-radius: 6px; }
+  ul { list-style: none; padding: 0; }
+  li { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; }
+  .valor { color: #999; }
+  .neg { color: #e66; }
+  .del { width: 16px; height: 16px; font-size: 10px; padding: 0; border: 0; background: #eee; cursor: pointer; }
+  .help { font-size: 11px; color: #aaa; }
+  footer { position: fixed; bottom: 0; left: 0; right: 0; background: #333; color: #fff; padding: 24px 16px; }
+  .erro { color: #b00020; font-size: 15px; margin: -4px 0 4px; }
+  .erro:empty { display: none; }
+  input[aria-invalid="true"] { border: 2px solid #b00020; background: #fff5f5; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Meus gastos</h1>
+  <form id="novo">
+    <input name="desc" placeholder="Descrição (ex.: Mercado)" aria-describedby="erro-desc">
+    <div class="erro" id="erro-desc" role="alert"></div>
+    <input name="valor" placeholder="Valor (ex.: 12,50)" inputmode="decimal" aria-describedby="erro-valor">
+    <div class="erro" id="erro-valor" role="alert"></div>
+    <button>Salvar</button>
+  </form>
+  <ul id="lista"></ul>
+</main>
+<footer>Total: <span id="total"></span></footer>
+<script>
+  let gastos = JSON.parse(localStorage.getItem("gastos") || "[]");
+  const fmt = (v) => "R$ " + v.toFixed(2).replace(".", ",");
+  // Aceita "12,50", "1.234,56", "R$ 15", "12.5". Retorna NaN se não for um número.
+  function lerValor(txt) {
+    let t = txt.replace(/R\$/i, "").replace(/\s/g, "");
+    if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
+    return /^-?\d+(\.\d+)?$/.test(t) ? Number(t) : NaN;
+  }
+  // Mostra (ou limpa, se t for vazio) a mensagem embaixo do campo, e ela fica até ser corrigida.
+  function erroCampo(campo, t) {
+    document.getElementById("erro-" + campo.name).textContent = t;
+    if (t) campo.setAttribute("aria-invalid", "true"); else campo.removeAttribute("aria-invalid");
+  }
+  function render() {
+    const ul = document.getElementById("lista");
+    ul.innerHTML = "";
+    if (!gastos.length) ul.innerHTML = "<li>Nada.</li>";
+    gastos.forEach((g, i) => {
+      const li = document.createElement("li");
+      li.innerHTML = `<span>${g.desc}</span><span class="valor ${g.valor < 0 ? "neg" : ""}">${fmt(g.valor)}</span><button class="del" onclick="apagar(${i})">x</button>`;
+      ul.appendChild(li);
+    });
+    document.getElementById("total").textContent = fmt(gastos.reduce((s, g) => s + g.valor, 0));
+    localStorage.setItem("gastos", JSON.stringify(gastos));
+  }
+  function apagar(i) { if (confirm("Tem certeza?")) { gastos.splice(i, 1); render(); } }
+  document.getElementById("novo").onsubmit = (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const desc = f.desc.value.trim();
+    const v = lerValor(f.valor.value);
+    erroCampo(f.desc, desc ? "" : "Escreva o que foi o gasto (ex.: Mercado).");
+    erroCampo(f.valor,
+      !f.valor.value.trim() ? "Escreva quanto custou (ex.: 12,50)." :
+      isNaN(v) ? `"${f.valor.value}" não é um valor válido. Use só números, ex.: 12,50` : "");
+    if (!desc) { f.desc.focus(); return; }
+    if (isNaN(v)) { f.valor.focus(); return; }
+    gastos.push({ desc, valor: v });
+    f.reset(); render();
+  };
+  // Some a mensagem de erro assim que ela começa a corrigir o campo.
+  document.querySelectorAll("#novo input").forEach((c) => c.addEventListener("input", () => erroCampo(c, "")));
+  render();
+</script>
+</body>
+</html>

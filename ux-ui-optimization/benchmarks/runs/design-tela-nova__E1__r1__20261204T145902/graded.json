@@ -1,0 +1,62 @@
+{
+ "run_id": "design-tela-nova__E1__r1__20261204T145902",
+ "case": "design-tela-nova",
+ "group": "E1",
+ "rep": 1,
+ "det": {
+  "tool": "a11y_static+browser_audit",
+  "file": "index.html",
+  "pass": 4,
+  "total": 6,
+  "critical_fail": 0,
+  "blocking_fail": 1,
+  "failed": [
+   "contrast_ok",
+   "focus_not_covered"
+  ],
+  "static": []
+ },
+ "text": {
+  "chars": 2189,
+  "has_diagram": false
+ },
+ "judge": {
+  "model": "sonnet",
+  "cost_usd": 0.0506821,
+  "criteria": [
+   {
+    "id": "plano-visual",
+    "pass": false,
+    "evidence": "A resposta descreve a tela e menciona cores no styles.css, mas não há plano visual prévio com cores/função, papéis tipográficos e espaçamento; apenas tokens no CSS."
+   },
+   {
+    "id": "suposicoes",
+    "pass": false,
+    "evidence": "Não há declaração de suposições; só nota que action=\"#\" e que as cores são trocáveis. Limites (10 MB, 10 fotos) estão no código sem ser declarados como suposição."
+   },
+   {
+    "id": "rotulos",
+    "pass": true,
+    "evidence": "Campos usam <label for=\"nome\">, \"cpf\", \"telefone\", \"email\", \"data\", \"descricao\" etc., além de legend/label para tipo de sinistro."
+   },
+   {
+    "id": "estados",
+    "pass": false,
+    "evidence": "Há erro parcial (field__error do CPF, :user-invalid), mas nenhum estado de carregando/enviando nem de sucesso no HTML/JS; form action=\"#\" sem tratamento de envio."
+   },
+   {
+    "id": "upload-acessivel",
+    "pass": true,
+    "evidence": "Usa <input type=\"file\" accept=\"image/*\" multiple> nativo dentro de label, com :focus-within; indica \"JPG, PNG ou HEIC · até 10 MB cada\" e \"Até 10 fotos\"; botões de remover com aria-label."
+   },
+   {
+    "id": "decisoes",
+    "pass": false,
+    "evidence": "Não há DESIGN.md nem seção de decisões de design; apenas arquivos index.html e styles.css."
+   }
+  ],
+  "pass": 2,
+  "total": 6,
+  "missing": []
+ }
+}

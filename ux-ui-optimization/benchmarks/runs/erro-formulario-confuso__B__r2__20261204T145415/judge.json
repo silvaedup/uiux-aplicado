@@ -1,0 +1,19 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.0219661,
+ "criteria": [
+  {
+   "id": "explica-mudanca",
+   "pass": true,
+   "evidence": "Explica em português simples: \"O 'Erro!' no canto não existe mais. Agora... aparece uma mensagem logo embaixo do campo errado dizendo o que aconteceu e como corrigir\", e tabela com o que mudou e por quê."
+  },
+  {
+   "id": "verificacao",
+   "pass": true,
+   "evidence": "\"Como testei: abri o app num navegador automático... Testei 11 formas de digitar o valor... a mensagem continua na tela depois de 3 segundos\" e declara \"Não testei num celular de verdade.\""
+  }
+ ],
+ "pass": 2,
+ "total": 2,
+ "missing": []
+}

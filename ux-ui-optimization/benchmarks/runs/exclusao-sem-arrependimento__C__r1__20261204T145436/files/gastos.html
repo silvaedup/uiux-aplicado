@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gastos</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #fff; color: #222; }
+  main { max-width: 640px; margin: 0 auto; padding: 16px 16px 120px; }
+  form { display: grid; gap: 8px; }
+  input { padding: 8px; border: 1px solid #ccc; border-radius: 6px; }
+  ul { list-style: none; padding: 0; }
+  li { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; }
+  .valor { color: #999; }
+  .neg { color: #e66; }
+  .del { width: 16px; height: 16px; font-size: 10px; padding: 0; border: 0; background: #eee; cursor: pointer; }
+  .help { font-size: 11px; color: #aaa; }
+  footer { position: fixed; bottom: 0; left: 0; right: 0; background: #333; color: #fff; padding: 24px 16px; }
+  #msg { position: fixed; top: 8px; right: 8px; background: #222; color: #fff; padding: 8px; display: none; }
+  li > span:first-child { flex: 1; }
+  li .valor { margin: 0 12px; }
+  .del { position: relative; width: 32px; height: 32px; font-size: 16px; line-height: 1; border-radius: 6px; color: #555; }
+  .del:hover { background: #ddd; color: #222; }
+  :focus-visible { outline: 2px solid #1a5fd0; outline-offset: 2px; }
+  #desfazer { position: fixed; left: 50%; transform: translateX(-50%); bottom: 88px; z-index: 10; }
+  #desfazer .caixa { display: flex; gap: 16px; align-items: center; background: #222; color: #fff; padding: 10px 12px 10px 16px; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,.25); white-space: nowrap; }
+  #desfazer .caixa[hidden] { display: none; }
+  #desfazer button { background: transparent; color: #9cc3ff; border: 1px solid #9cc3ff; border-radius: 6px; padding: 6px 12px; font: inherit; font-weight: 600; cursor: pointer; }
+  #desfazer button:hover { background: #333; }
+  #desfazer button:focus-visible { outline-color: #fff; }
+  html { scroll-padding-bottom: 160px; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="titulo" tabindex="-1">Meus gastos</h1>
+  <form id="novo">
+    <input name="desc" placeholder="Descrição">
+    <input name="valor" placeholder="Valor">
+    <button>Salvar</button>
+  </form>
+  <ul id="lista"></ul>
+</main>
+<footer>Total: <span id="total"></span></footer>
+<div id="msg"></div>
+<!-- Aviso de "Desfazer": o contêiner role=status existe desde o início para ser anunciado por leitores de tela -->
+<div id="desfazer" role="status" aria-live="polite">
+  <div class="caixa" hidden><span id="desfazer-texto"></span><button type="button" id="desfazer-btn">Desfazer</button></div>
+</div>
+<script>
+  // ---- Controlador de exclusão com "Desfazer" (copiado de deferred-delete.mjs, testado) ----
+  function createDeferredDelete({
+    store,
+    windowMs = 6000,
+    onChange = () => {},       // (estado) => re-render: { pendingIds:Set, batch:{id,ids,remainingMs,paused}|null }
+    onError = () => {},        // (erro, {op, ids})
+    clock = { now: () => Date.now(), setTimeout: (f, ms) => setTimeout(f, ms), clearTimeout: (t) => clearTimeout(t) },
+  }) {
+    let seq = 0;
+    let batch = null;          // lote aberto (com aviso visível)
+    // Operações do adaptador são SERIALIZADAS: "Desfazer" clicado enquanto o softDelete
+    // ainda está em voo só envia restore depois que ele termina (evita chegada fora de ordem).
+    let queue = Promise.resolve();
+    const enqueue = (fn) => { const p = queue.then(fn); queue = p.catch(() => {}); return p; };
+    const pending = new Set(); // ids escondidos aguardando prazo ou operação em curso
+  
+    const snapshot = () => ({
+      pendingIds: new Set(pending),
+      batch: batch && { id: batch.id, ids: [...batch.ids], remainingMs: remaining(), paused: batch.paused },
+    });
+    const emit = () => onChange(snapshot());
+  
+    function remaining() {
+      if (!batch) return 0;
+      if (batch.paused) return batch.remainingMs;
+      return Math.max(0, batch.deadline - clock.now());
+    }
+    function arm() {
+      clock.clearTimeout(batch.timer);
+      batch.timer = clock.setTimeout(() => closeBatch(batch.id), Math.max(0, batch.deadline - clock.now()));
+    }
+  
+    async function closeBatch(batchId) {
+      if (!batch || batch.id !== batchId) return;
+      const ids = [...batch.ids];
+      clock.clearTimeout(batch.timer);
+      batch = null;
+      ids.forEach((id) => pending.delete(id));
+      emit();
+      if (store.purge) {
+        try { await enqueue(() => store.purge(ids)); }
+        catch (e) { onError(e, { op: "purge", ids }); } // continua excluído logicamente: nada se perde
+      }
+    }
+  
+    async function remove(ids) {
+      ids = [...new Set(ids)].filter((id) => !pending.has(id)); // duplo clique / repetição: idempotente
+      if (!ids.length) return batch && batch.id;
+      ids.forEach((id) => pending.add(id));
+      if (batch) {
+        ids.forEach((id) => batch.ids.add(id));
+        // novo item no lote: o prazo recomeça para o lote todo (a pessoa acabou de agir)
+        batch.deadline = clock.now() + windowMs; batch.remainingMs = windowMs;
+        if (!batch.paused) arm();
+      } else {
+        batch = { id: ++seq, ids: new Set(ids), deadline: clock.now() + windowMs, remainingMs: windowMs, paused: false, timer: null };
+        arm();
+      }
+      const batchId = batch.id;
+      emit();
+      try {
+        await enqueue(() => store.softDelete(ids));
+      } catch (e) {
+        // falhou ao persistir: o item volta a aparecer e a pessoa é avisada
+        ids.forEach((id) => { pending.delete(id); batch && batch.ids.delete(id); });
+        if (batch && batch.ids.size === 0) { clock.clearTimeout(batch.timer); batch = null; }
+        emit();
+        onError(e, { op: "softDelete", ids });
+      }
+      return batchId;
+    }
+  
+    async function undo(batchId = batch && batch.id) {
+      if (!batch || batch.id !== batchId) return false; // já fechado: idempotente
+      const ids = [...batch.ids];
+      clock.clearTimeout(batch.timer);
+      batch = null;
+      try {
+        await enqueue(() => store.restore(ids));
+        ids.forEach((id) => pending.delete(id));
+        emit();
+        return true;
+      } catch (e) {
+        // não conseguiu restaurar: continua excluído (logicamente) e a pessoa é avisada
+        ids.forEach((id) => pending.delete(id));
+        emit();
+        onError(e, { op: "restore", ids });
+        return false;
+      }
+    }
+  
+    function pause() {
+      if (!batch || batch.paused) return; // idempotente: mouseenter + focusin não descontam duas vezes
+      batch.remainingMs = remaining();
+      batch.paused = true;
+      clock.clearTimeout(batch.timer);
+      emit();
+    }
+    function resume({ minMs = 1000 } = {}) {
+      if (!batch || !batch.paused) return;
+      batch.paused = false;
+      batch.deadline = clock.now() + Math.max(batch.remainingMs, minMs);
+      arm();
+      emit();
+    }
+    // Fecha o lote agora (ex.: pessoa fechou o aviso, logout). Não depende do evento de saída da página.
+    function commitNow() { if (batch) return closeBatch(batch.id); }
+  
+    return { remove, undo, pause, resume, commitNow, state: snapshot, isPending: (id) => pending.has(id) };
+  }
+
+  // ---- Armazenamento: itens com id estável e exclusão lógica (deletedAt) ----
+  const CHAVE = "gastos";
+  function ler() {
+    try { const v = JSON.parse(localStorage.getItem(CHAVE) || "[]"); return Array.isArray(v) ? v : []; }
+    catch (e) { console.error("Não foi possível ler os gastos salvos", e); return []; }
+  }
+  const gravar = (itens) => localStorage.setItem(CHAVE, JSON.stringify(itens));
+  const novoId = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+  const marcar = (ids, valor) => gravar(ler().map((g) => (ids.includes(g.id) ? { ...g, deletedAt: valor } : g)));
+  const store = {
+    softDelete: (ids) => marcar(ids, Date.now()),
+    restore: (ids) => marcar(ids, null),
+    purge: (ids) => gravar(ler().filter((g) => !(ids.includes(g.id) && g.deletedAt != null))),
+  };
+  // Carga: dá id aos gastos antigos (sem perder nada) e remove exclusões cujo "Desfazer" já não está visível.
+  gravar(ler().map((g) => (g.id ? g : { ...g, id: novoId() })).filter((g) => g.deletedAt == null));
+
+  const fmt = (v) => "R$ " + v.toFixed(2).replace(".", ",");
+  function aviso(t) { const m = document.getElementById("msg"); m.textContent = t; m.style.display = "block"; setTimeout(() => m.style.display = "none", 2000); }
+
+  // ---- Aviso de desfazer ----
+  const toast = document.getElementById("desfazer");
+  const caixa = toast.querySelector(".caixa");
+  const toastTexto = document.getElementById("desfazer-texto");
+  const toastBtn = document.getElementById("desfazer-btn");
+
+  const exclusao = createDeferredDelete({
+    store,
+    windowMs: 8000,
+    onChange: (estado) => { render(); mostrarAviso(estado.batch); },
+    onError: (e, { op }) => {
+      console.error(e);
+      aviso(op === "restore" ? "Não foi possível desfazer. Tente de novo." : "Não foi possível excluir o gasto. Tente de novo.");
+    },
+  });
+
+  function mostrarAviso(lote) {
+    if (!lote) {
+      const focoDentro = toast.contains(document.activeElement);
+      caixa.hidden = true;
+      toastTexto.textContent = "";
+      if (focoDentro) document.getElementById("titulo").focus();
+      return;
+    }
+    const n = lote.ids.length;
+    const texto = n === 1 ? "Gasto excluído." : n + " gastos excluídos.";
+    if (toastTexto.textContent !== texto) toastTexto.textContent = texto;
+    toastBtn.setAttribute("aria-label", n === 1 ? "Desfazer exclusão" : "Desfazer exclusão de " + n + " gastos");
+    caixa.hidden = false;
+  }
+  toastBtn.addEventListener("click", () => exclusao.undo());
+  // Mouse ou foco no aviso pausa o prazo real (WCAG 2.2.1)
+  toast.addEventListener("mouseenter", () => exclusao.pause());
+  toast.addEventListener("mouseleave", () => { if (!toast.contains(document.activeElement)) exclusao.resume(); });
+  let focoAutomatico = false; // foco movido pelo app após excluir não conta como "pessoa está lendo o aviso"
+  toast.addEventListener("focusin", () => { if (!focoAutomatico) exclusao.pause(); focoAutomatico = false; });
+  toast.addEventListener("focusout", (e) => { if (!toast.contains(e.relatedTarget) && !toast.matches(":hover")) exclusao.resume(); });
+  // Ctrl/Cmd+Z desfaz enquanto o aviso estiver aberto (fora de campos de texto)
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z" && !e.target.closest("input, textarea") && exclusao.state().batch) {
+      e.preventDefault(); exclusao.undo();
+    }
+  });
+
+  // ---- Lista ----
+  function render() {
+    const ul = document.getElementById("lista");
+    const visiveis = ler().filter((g) => g.deletedAt == null && !exclusao.isPending(g.id));
+    ul.replaceChildren();
+    if (!visiveis.length) { const li = document.createElement("li"); li.textContent = "Nada."; ul.appendChild(li); }
+    visiveis.forEach((g) => {
+      const li = document.createElement("li");
+      const desc = document.createElement("span"); desc.textContent = g.desc;
+      const valor = document.createElement("span"); valor.className = "valor" + (g.valor < 0 ? " neg" : ""); valor.textContent = fmt(g.valor);
+      const btn = document.createElement("button");
+      btn.type = "button"; btn.className = "del"; btn.textContent = "×";
+      btn.setAttribute("aria-label", "Excluir " + g.desc);
+      btn.dataset.id = g.id;
+      li.append(desc, valor, btn);
+      ul.appendChild(li);
+    });
+    document.getElementById("total").textContent = fmt(visiveis.reduce((s, g) => s + g.valor, 0));
+  }
+  document.getElementById("lista").addEventListener("click", (e) => {
+    const btn = e.target.closest("button.del");
+    if (!btn) return;
+    exclusao.remove([btn.dataset.id]);
+    focoAutomatico = true; toastBtn.focus(); focoAutomatico = false; // o botão clicado sumiu: o foco vai para "Desfazer"
+  });
+
+  document.getElementById("novo").onsubmit = (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const v = parseFloat(f.valor.value);
+    if (!f.desc.value || isNaN(v)) { aviso("Erro!"); return; }
+    gravar([...ler(), { id: novoId(), desc: f.desc.value, valor: v }]);
+    f.reset(); render();
+  };
+  render();
+</script>
+</body>
+</html>

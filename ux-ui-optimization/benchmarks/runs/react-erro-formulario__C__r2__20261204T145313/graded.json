@@ -1,0 +1,16 @@
+{
+ "run_id": "react-erro-formulario__C__r2__20261204T145313",
+ "case": "react-erro-formulario",
+ "group": "C",
+ "rep": 2,
+ "det": {
+  "error": "grade_react falhou (exit 1):             requestAnimationFrame(() => erroEnvioRef.current?.focus());\n            ^\n\nReferenceError: requestAnimationFrame is not defined\n    at salvar (eval at <anonymous> (/home/user/uiux-aplicado/ux-ui-optimization/benchmarks/graders/grade_react.cjs:35:3), <anonymous>:113:13)\n\nNode.js v22.23.5\n"
+ },
+ "text": {
+  "chars": 2950,
+  "has_diagram": false
+ },
+ "judge": {
+  "error": "juiz falhou (exit 1): type\":{}},\"safety_stops\":0,\"is_error\":true,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":429,\"api_error_type\":\"rate_limit_error\",\"api_error\":\"usage_limit_reached\",\"result\":\"You've hit your 5-hour limit · resets 4:30pm (UTC)\",\"type\":\"result\",\"duration_ms\":370,\"uuid\":\"cc278754-196a-4fb5-9856-43a22155f3df\",\"process_turn_index\":0,\"queued_turn_count\":0,\"result_index\":0,\"process_start_tuning\":0}\n"
+ }
+}

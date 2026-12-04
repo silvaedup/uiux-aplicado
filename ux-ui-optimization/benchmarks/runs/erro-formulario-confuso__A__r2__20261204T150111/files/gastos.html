@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gastos</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #fff; color: #222; }
+  main { max-width: 640px; margin: 0 auto; padding: 16px 16px 120px; }
+  form { display: grid; gap: 8px; }
+  input { padding: 8px; border: 1px solid #ccc; border-radius: 6px; }
+  ul { list-style: none; padding: 0; }
+  li { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; }
+  .valor { color: #999; }
+  .neg { color: #e66; }
+  .del { width: 16px; height: 16px; font-size: 10px; padding: 0; border: 0; background: #eee; cursor: pointer; }
+  .help { font-size: 11px; color: #aaa; }
+  footer { position: fixed; bottom: 0; left: 0; right: 0; background: #333; color: #fff; padding: 24px 16px; }
+  label { display: grid; gap: 4px; font-size: 15px; }
+  input { font-size: 16px; }
+  input[aria-invalid="true"] { border: 2px solid #c62828; background: #fff5f5; }
+  .erro { color: #c62828; font-size: 15px; font-weight: 600; }
+  .erro:empty { display: none; }
+  .dica { font-size: 13px; color: #666; }
+  button[type="submit"] { padding: 10px; font-size: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Meus gastos</h1>
+  <form id="novo" novalidate>
+    <label>Descrição
+      <input name="desc" placeholder="Ex.: Mercado" aria-describedby="erro-desc">
+      <span class="erro" id="erro-desc" role="alert"></span>
+    </label>
+    <label>Valor (R$)
+      <input name="valor" placeholder="Ex.: 12,50" inputmode="decimal" aria-describedby="dica-valor erro-valor">
+      <span class="dica" id="dica-valor">Use vírgula para os centavos. Ex.: 12,50 ou 1.200,00</span>
+      <span class="erro" id="erro-valor" role="alert"></span>
+    </label>
+    <button type="submit">Salvar</button>
+  </form>
+  <ul id="lista"></ul>
+</main>
+<footer>Total: <span id="total"></span></footer>
+<script>
+  let gastos = JSON.parse(localStorage.getItem("gastos") || "[]");
+  const fmt = (v) => "R$ " + v.toFixed(2).replace(".", ",");
+  // Mostra (ou limpa, se t vazio) o erro logo abaixo do campo. Fica visível até ser corrigido.
+  function erroCampo(input, t) {
+    document.getElementById("erro-" + input.name).textContent = t;
+    if (t) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid");
+  }
+  // Aceita formato brasileiro: "12,50", "1.200,00", "R$ 5", "-3,00"; e também "12.50".
+  // Retorna NaN se não for um número válido.
+  function lerValor(txt) {
+    let s = txt.replace(/R\$/i, "").replace(/\s/g, "");
+    if (!/^-?[\d.,]+$/.test(s)) return NaN;
+    if (s.includes(",")) {
+      if (!/^-?\d{1,3}(\.\d{3})*,\d{1,2}$|^-?\d+,\d{1,2}$/.test(s)) return NaN;
+      s = s.replace(/\./g, "").replace(",", ".");
+    } else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) {
+      s = s.replace(/\./g, ""); // "1.200" = mil e duzentos
+    } else if (!/^-?\d+(\.\d{1,2})?$/.test(s)) {
+      return NaN;
+    }
+    return Number(s);
+  }
+  function render() {
+    const ul = document.getElementById("lista");
+    ul.innerHTML = "";
+    if (!gastos.length) ul.innerHTML = "<li>Nada.</li>";
+    gastos.forEach((g, i) => {
+      const li = document.createElement("li");
+      li.innerHTML = `<span>${g.desc}</span><span class="valor ${g.valor < 0 ? "neg" : ""}">${fmt(g.valor)}</span><button class="del" onclick="apagar(${i})">x</button>`;
+      ul.appendChild(li);
+    });
+    document.getElementById("total").textContent = fmt(gastos.reduce((s, g) => s + g.valor, 0));
+    localStorage.setItem("gastos", JSON.stringify(gastos));
+  }
+  function apagar(i) { if (confirm("Tem certeza?")) { gastos.splice(i, 1); render(); } }
+  document.getElementById("novo").onsubmit = (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const desc = f.desc.value.trim();
+    const bruto = f.valor.value.trim();
+    const v = lerValor(bruto);
+
+    let erroDesc = "", erroValor = "";
+    if (!desc) erroDesc = "Escreva com o que foi o gasto (ex.: Mercado).";
+    if (!bruto) erroValor = "Digite quanto custou (ex.: 12,50).";
+    else if (isNaN(v)) erroValor = `"${bruto}" não é um valor válido. Digite só números, com vírgula nos centavos (ex.: 12,50).`;
+
+    erroCampo(f.desc, erroDesc);
+    erroCampo(f.valor, erroValor);
+    if (erroDesc) { f.desc.focus(); return; }
+    if (erroValor) { f.valor.focus(); return; }
+
+    gastos.push({ desc, valor: v });
+    f.reset(); render();
+    f.desc.focus();
+  };
+  // Some com o erro assim que ela começa a corrigir o campo.
+  ["desc", "valor"].forEach((n) => {
+    document.getElementById("novo")[n].addEventListener("input", (e) => erroCampo(e.target, ""));
+  });
+  render();
+</script>
+</body>
+</html>

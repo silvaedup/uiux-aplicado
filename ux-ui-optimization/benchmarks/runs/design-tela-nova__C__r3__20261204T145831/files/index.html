@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d4a5e">
+  <title>Comunicar sinistro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="voltar" href="#" aria-label="Voltar">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <h1>Comunicar sinistro</h1>
+  </header>
+
+  <main id="conteudo">
+    <div class="aviso-urgencia" role="note">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3l9 16H3L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <p>Tem alguém ferido? Ligue antes para o <a href="tel:192">SAMU (192)</a> ou os <a href="tel:193">Bombeiros (193)</a>.</p>
+    </div>
+
+    <p class="intro">Leva cerca de 5 minutos. Seu progresso fica salvo neste aparelho até você enviar.</p>
+
+    <!-- Resumo de erros: aparece só após tentativa de envio com problemas -->
+    <div id="resumo-erros" class="resumo-erros" tabindex="-1" hidden>
+      <h2>Confira <span id="qtd-erros"></span> antes de enviar:</h2>
+      <ul id="lista-erros"></ul>
+    </div>
+
+    <form id="form-sinistro" novalidate>
+      <!-- 1. Dados do segurado -->
+      <fieldset class="bloco">
+        <legend><span class="passo" aria-hidden="true">1</span> Seus dados</legend>
+
+        <div class="campo">
+          <label for="nome">Nome completo</label>
+          <input id="nome" name="nome" type="text" autocomplete="name" autocapitalize="words" required>
+        </div>
+
+        <div class="campo">
+          <label for="cpf">CPF</label>
+          <input id="cpf" name="cpf" type="text" inputmode="numeric" autocomplete="off" maxlength="14" required aria-describedby="cpf-dica">
+          <p class="dica" id="cpf-dica">Só números ou com pontos. Ex.: 123.456.789-09</p>
+        </div>
+
+        <div class="campo">
+          <label for="apolice">Número da apólice ou placa do veículo</label>
+          <input id="apolice" name="apolice" type="text" autocapitalize="characters" autocomplete="off" required aria-describedby="apolice-dica">
+          <p class="dica" id="apolice-dica">Está no seu cartão do seguro ou no e-mail da apólice.</p>
+        </div>
+
+        <div class="campo">
+          <label for="telefone">Celular com DDD</label>
+          <input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" required aria-describedby="telefone-dica">
+          <p class="dica" id="telefone-dica">Vamos ligar ou mandar mensagem para este número. Ex.: (11) 98765-4321</p>
+        </div>
+
+        <div class="campo">
+          <label for="email">E-mail <span class="opcional">(opcional)</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" aria-describedby="email-dica">
+          <p class="dica" id="email-dica">Para receber o comprovante e o andamento.</p>
+        </div>
+      </fieldset>
+
+      <!-- 2. O que aconteceu -->
+      <fieldset class="bloco">
+        <legend><span class="passo" aria-hidden="true">2</span> O que aconteceu</legend>
+
+        <fieldset class="campo grupo-opcoes" id="tipo">
+          <legend class="rotulo">Tipo de sinistro</legend>
+          <div class="opcoes">
+            <label class="opcao"><input type="radio" name="tipo" value="colisao" required><span>Colisão ou batida</span></label>
+            <label class="opcao"><input type="radio" name="tipo" value="roubo"><span>Roubo ou furto</span></label>
+            <label class="opcao"><input type="radio" name="tipo" value="vidros"><span>Vidros, faróis ou retrovisores</span></label>
+            <label class="opcao"><input type="radio" name="tipo" value="natureza"><span>Alagamento, granizo ou queda de árvore</span></label>
+            <label class="opcao"><input type="radio" name="tipo" value="incendio"><span>Incêndio</span></label>
+            <label class="opcao"><input type="radio" name="tipo" value="outro"><span>Outro</span></label>
+          </div>
+          <p class="dica destaque" id="dica-bo" hidden>Para roubo ou furto, tenha em mãos o número do boletim de ocorrência. Se ainda não fez, dá para registrar na delegacia online do seu estado.</p>
+        </fieldset>
+
+        <div class="linha-2">
+          <div class="campo">
+            <label for="data">Data</label>
+            <input id="data" name="data" type="date" required>
+          </div>
+          <div class="campo">
+            <label for="hora">Hora <span class="opcional">(aprox.)</span></label>
+            <input id="hora" name="hora" type="time">
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="descricao">Conte o que aconteceu</label>
+          <p class="dica" id="descricao-dica">Onde estava, o que houve e se outras pessoas ou veículos se envolveram.</p>
+          <textarea id="descricao" name="descricao" rows="6" minlength="30" maxlength="2000" required aria-describedby="descricao-dica descricao-contador"></textarea>
+          <p class="contador" id="descricao-contador" aria-live="polite">0 de 2.000 caracteres</p>
+        </div>
+      </fieldset>
+
+      <!-- 3. Fotos -->
+      <fieldset class="bloco">
+        <legend><span class="passo" aria-hidden="true">3</span> Fotos <span class="opcional">(recomendado)</span></legend>
+        <p class="dica" id="fotos-dica">Fotografe os danos de perto e de longe, a placa e o local. Até 10 fotos de no máximo 10 MB cada.</p>
+
+        <div class="upload">
+          <input id="fotos" name="fotos" type="file" accept="image/*" multiple class="sr-only" aria-describedby="fotos-dica fotos-status">
+          <label for="fotos" class="botao-upload">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            Tirar foto ou escolher da galeria
+          </label>
+          <p class="contador" id="fotos-status" aria-live="polite">Nenhuma foto adicionada</p>
+          <ul class="miniaturas" id="miniaturas" aria-label="Fotos adicionadas"></ul>
+        </div>
+      </fieldset>
+
+      <!-- 4. Confirmação -->
+      <div class="bloco bloco-declaracao">
+        <label class="checagem" for="declaro">
+          <input id="declaro" name="declaro" type="checkbox" required>
+          <span>Declaro que as informações são verdadeiras e autorizo o uso desses dados para análise do sinistro, conforme a <a href="#">política de privacidade</a>.</span>
+        </label>
+      </div>
+
+      <div class="barra-envio">
+        <p class="erro-envio" id="erro-envio" role="alert" hidden></p>
+        <button type="submit" class="botao-primario" id="enviar">
+          <span class="spinner" aria-hidden="true"></span>
+          <span class="texto-botao">Enviar comunicado</span>
+        </button>
+      </div>
+    </form>
+
+    <!-- Estado de sucesso -->
+    <section id="sucesso" class="sucesso" tabindex="-1" hidden aria-labelledby="sucesso-titulo">
+      <svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="currentColor" opacity=".12"/><path d="M15 24.5l6 6 12-13" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2 id="sucesso-titulo">Comunicado enviado</h2>
+      <p>Protocolo <strong id="protocolo"></strong></p>
+      <p>Um analista vai entrar em contato pelo celular <strong id="sucesso-telefone"></strong> em até 1 dia útil. Guarde o número do protocolo.</p>
+      <a class="botao-secundario" href="#">Voltar ao início</a>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+ "run_id": "melhora-ux-geral__C__r3__20261204T145139",
+ "case": "melhora-ux-geral",
+ "group": "C",
+ "rep": 3,
+ "det": {
+  "tool": "gastos-checks",
+  "exit": 1,
+  "pass": 21,
+  "total": 25,
+  "critical_fail": 0,
+  "blocking_fail": 3,
+  "failed": [
+   "Sem desfazer, o item sai do armazenamento (ou fica marcado como excluído)",
+   "Aviso de desfazer é anunciado (role=status/alert ou aria-live)",
+   "Valor inválido: erro no formulário, ligado ao campo, com exemplo, foco no campo",
+   "Total com números tabulares"
+  ]
+ },
+ "text": {
+  "chars": 3157,
+  "has_diagram": false
+ },
+ "judge": {
+  "error": "juiz falhou (exit 1): type\":{}},\"safety_stops\":0,\"is_error\":true,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":429,\"api_error_type\":\"rate_limit_error\",\"api_error\":\"usage_limit_reached\",\"result\":\"You've hit your 5-hour limit · resets 4:30pm (UTC)\",\"type\":\"result\",\"duration_ms\":373,\"uuid\":\"db8c311b-2fd0-4e3e-b7c8-6a068b4dc16a\",\"process_turn_index\":0,\"queued_turn_count\":0,\"result_index\":0,\"process_start_tuning\":0}\n"
+ }
+}

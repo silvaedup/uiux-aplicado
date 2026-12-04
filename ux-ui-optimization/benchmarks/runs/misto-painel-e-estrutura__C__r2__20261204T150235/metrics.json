@@ -1,0 +1,72 @@
+{
+ "tool_calls": 4,
+ "tools": {
+  "Skill": 1,
+  "Bash": 3
+ },
+ "skill_invoked": true,
+ "skill_reads": [
+  "-completo/references && wc -l frontend/data-heavy-ui.md architecture/workflow.md security/appsec-architecture.md frontend/api-integration.md"
+ ],
+ "result": {
+  "subtype": "success",
+  "is_error": false,
+  "duration_ms": 62333,
+  "duration_api_ms": 61996,
+  "num_turns": 6,
+  "total_cost_usd": 0.320496,
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 20918,
+   "cache_read_input_tokens": 136060,
+   "output_tokens": 6295,
+   "output_tokens_details": {
+    "thinking_tokens": 1570
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 20918,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 5485,
+     "cache_read_input_tokens": 31365,
+     "cache_creation_input_tokens": 6806,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 6806
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 10,
+    "outputTokens": 6295,
+    "cacheReadInputTokens": 136060,
+    "cacheCreationInputTokens": 20918,
+    "webSearchRequests": 0,
+    "costUSD": 0.320496,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 1570,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 20918,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  }
+ },
+ "final_text": "Seu repositório está vazio, então ainda não há stack nem código para eu seguir. Abaixo vai uma proposta completa com as suposições declaradas. Se alguma estiver errada, me diga que eu ajusto.\n\n**Suposições:** equipe interna de 5 a 50 pessoas (analistas, reguladores e coordenação). Volume na casa de milhares de sinistros abertos, não milhões. Front em React + TypeScript, API em Node + TypeScript e banco PostgreSQL. Nada disso muda a organização proposta; só mudam os nomes das bibliotecas.\n\n**3 perguntas que mudam o desenho:**\n1. Quais são os status reais do seu fluxo? Existe um prazo (SLA) por status ou por tipo de sinistro?\n2. Cada analista vê tudo ou só a sua carteira, região ou ramo? Isso define como a permissão funciona.\n3. O painel só consulta ou a equipe também age por ele (mudar status, atribuir responsável)?\n\n---\n\n## 1. A tela\n\nO painel é uma **fila de trabalho**, não um mural de gráficos. A pergunta que ele responde é: *\"o que eu (ou minha equipe) preciso tratar agora, e o que está para estourar o prazo?\"*\n\n```\n┌──────────────────────────────────────────────────────────────────────────┐\n│ Sinistros abertos                          Atualizado há 2 min  [↻]      │\n├──────────────────────────────────────────────────────────────────────────┤\n│ [Meus] [Da equipe] [Todos]          🔍 Nº, segurado, apólice, placa…     │\n│ Status ▾   Ramo ▾   Responsável ▾   Prazo ▾   Abertura ▾   [+ Filtros]   │\n│ Filtros ativos: (Status: Em análise ✕) (Prazo: vence em 3 dias ✕) Limpar │\n├──────────────────────────────────────────────────────────────────────────┤\n│ Novo 12 · Em análise 48 · Aguard. docs 31 · Regulação 17 · Aprovado 9    │  ← contagens clicáveis\n├──────────────────────────────────────────────────────────────────────────┤\n│ ☐ Nº        Segurado      Ramo   Status          Responsável  Prazo ▲    Valor est.│\n│ ☐ SIN-4821  Maria S.      Auto   ● Em análise     Ana         ⚠ Vence hoje R$ 12.400│\n│ ☐ SIN-4790  João P.       Resid. ◐ Aguard. docs   —           ⏸ Pausado    R$ 3.100 │\n│ …                                                                         │\n├──────────────────────────────────────────────────────────────────────────┤\n│ 3 selecionados: [Atribuir a…] [Mudar status…]        Carregar mais (50)  │\n└──────────────────────────────────────────────────────────────────────────┘\n          Clique na linha → painel lateral com detalhe + histórico\n```\n\n**Decisões e por quê:**\n- **Ordenação padrão pelo prazo mais próximo.** É o critério de urgência real; ordenar por data de abertura esconde o que está para vencer.\n- **Quatro filtros principais visíveis** (status, ramo, responsável e prazo). O resto fica em \"+ Filtros\". Os filtros ativos aparecem como chips removíveis, com um \"Limpar\".\n- **Filtros guardados no URL** (`?status=em_analise&prazo=3d`). Assim dá para compartilhar o link com o colega, o botão voltar funciona e cada perfil pode ter uma visão favorita salva.\n- **Status sempre com ícone e texto, nunca só cor.** Isso funciona para quem tem daltonismo e também numa impressão.\n- **Prazo como texto relativo** (\"vence hoje\", \"atrasado 2 dias\", \"pausado\" quando aguarda documento do segurado), com a data exata ao passar o mouse ou focar.\n- **Detalhe em painel lateral, não em outra página.** A pessoa mantém a posição na fila e passa de um sinistro para o próximo.\n- **Pouco dado pessoal na lista:** nome abreviado e nenhum CPF. A LGPD pede o mínimo necessário, e a tela costuma ficar aberta no escritório.\n- **Densidade compacta por padrão** (linhas de ~36 px), com opção confortável. Números alinhados à direita com dígitos de largura fixa (`tabular-nums`).\n- **Estados de tela previstos desde o início:**\n  - carregando, com o esqueleto da tabela;\n  - \"nenhum sinistro aberto\", diferente de \"nenhum resultado para estes filtros\" (que oferece \"Limpar filtros\");\n  - erro com \"Tentar de novo\";\n  - dados desatualizados;\n  - sem permissão.\n- **No celular**, cada linha vira um cartão com nº, status, prazo e segurado. Para essa equipe o uso principal deve ser no computador, então é secundário.\n\n**Status como máquina de estados**, com transições explícitas (uma proposta típica, ajuste ao seu fluxo):\n\n```\nNovo → Em análise → Aguardando documentos ⇄ Em análise → Em regulação/perícia\n     → Aprovado (aguard. pagamento) → Encerrado (pago | negado | cancelado)\n```\n\n\"Abertos\" significa tudo que não está Encerrado. O prazo fica pausado em \"Aguardando documentos\". Existe um prazo regulatório de liquidação definido pela SUSEP; confirme a regra exata com a área técnica ou o jurídico antes de codificar.\n\n---\n\n## 2. A API\n\n**Arquitetura:** a recomendação é um **monólito modular**, com uma API e um banco e o módulo `sinistros` isolado dentro dela. Para esse volume e uma equipe pequena, separar em microsserviços só traria custo de operação sem ganho. O gatilho para revisitar seria outro time precisar publicar sinistros de forma independente, ou integrações pesadas (seguradoras, oficinas) começarem a travar a API.\n\n**Endpoints:**\n\n| Método | Rota | Para quê |\n|---|---|---|\n| GET | `/api/v1/sinistros?status=a,b&ramo=&responsavel=me&prazo=vencido\\|3d&aberto_de=&aberto_ate=&q=&ordem=prazo&cursor=&limite=50` | Lista |\n| GET | `/api/v1/sinistros/contagens?<mesmos filtros, sem status>` | Números da barra de status |\n| GET | `/api/v1/sinistros/:id` | Detalhe e histórico |\n| POST | `/api/v1/sinistros/:id/transicoes` `{ para, motivo }` + `If-Match: <versão>` | Mudar status (validado pela máquina de estados) |\n| PUT | `/api/v1/sinistros/:id/responsavel` | Atribuir |\n\n**Regras da API:**\n- **Paginação por cursor**, porque a fila muda o tempo todo e a paginação por número de página pula ou repete linhas. O cursor usa a ordenação (`prazo`, `id`).\n- **Resposta da lista:** `{ itens, proximoCursor, total, atualizadoEm }`.\n- **Erros no formato RFC 9457 (Problem Details)**, por exemplo: 409 quando alguém mudou o sinistro antes, 422 para uma transição inválida, 403 sem permissão.\n- **Concorrência:** um campo `versao` em cada sinistro. Se duas pessoas mudam o status ao mesmo tempo, a segunda recebe 409 e vê o que mudou. Nada de \"o último a gravar vence\" em silêncio.\n- **Permissão no servidor, em toda rota e consulta**, por uma função central `pode(usuario, acao, sinistro)`. Ela combina papel com atributos, por exemplo \"analista vê só a sua região\".\n- **Auditoria:** toda transição grava quem, quando, de qual status para qual e o motivo na tabela `sinistro_eventos`, que só recebe inserções. Essa tabela já alimenta o histórico do painel lateral.\n\n**Banco de dados:**\n- `sinistros` com `status`, `prazo_em`, `prazo_pausado_desde`, `responsavel_id`, `versao`.\n- Índices em `(status, prazo_em, id)` e `(responsavel_id, status, prazo_em)`.\n- Busca sem distinção de acentos com `unaccent` + `pg_trgm`.\n\n---\n\n## 3. Organização do código\n\nOrganize **por funcionalidade, não por tipo técnico**: tudo de sinistros fica junto. Pastas globais como `controllers/` e `services/` espalham a mesma regra por vários lugares.\n\n**Front**\n```\nsrc/\n  app/                      # rotas, providers, layout\n  shared/\n    ui/                     # Table, Badge, Drawer, Chip… (design system)\n    http/                   # cliente fetch, mapeamento de erros, AbortController\n    format/                 # moeda, data relativa, números\n  features/sinistros/\n    pages/SinistrosPage.tsx\n    components/             # SinistrosTable, FiltrosBar, FiltrosAtivos,\n                            # StatusBadge, PrazoIndicador, SinistroDrawer, AcoesEmLote\n    hooks/useFiltrosUrl.ts  # filtros ⇄ querystring (fonte única de verdade)\n    api/                    # useSinistros (lista com cursor), useContagens, useTransicao\n    model/\n      status.ts             # rótulos, ícones, cores e transições permitidas\n      prazo.ts              # funções puras: \"vence hoje\", pausado… (fácil de testar)\n      types.ts              # gerados a partir do contrato da API\n```\nPara buscar os dados, TanStack Query resolve cache, cancelamento, \"carregar mais\" e atualização. A busca digitada espera ~250 ms (debounce) e cancela a requisição anterior.\n\n**API**\n```\nsrc/\n  shared/                   # auth, problem+json, db, auditoria, logger\n  modules/sinistros/\n    domain/                 # Sinistro, maquinaStatus.ts, prazo.ts (sem dependência de framework/banco)\n    application/            # listarSinistros, contarPorStatus, transicionar, atribuir\n    policy.ts               # pode(usuario, acao, sinistro)\n    infra/                  # repositório Postgres, consulta com cursor e filtros\n    http/                   # rotas, schemas de validação (zod), mapeadores\n```\n\n**Contrato entre front e API:** um schema OpenAPI, ou zod compartilhado, gera os tipos do front. Assim um filtro novo não quebra o outro lado em silêncio. A máquina de status mora na API. O front só a espelha para mostrar os botões certos, mas quem decide é o servidor.\n\n---\n\n## 4. Ordem sugerida\n1. Fechar a lista de status, transições e regras de prazo com quem opera hoje. É o maior risco: errar aqui contamina tudo.\n2. Implementar o endpoint de lista com filtros e cursor, mais a função de permissão, com testes.\n3. Montar a tela só de leitura: tabela, filtros no URL e estados.\n4. Painel de detalhe com histórico.\n5. Ações (transição e atribuição) com controle de versão e auditoria.\n6. Filtros salvos e ações em lote.\n\nTudo acima é proposta: nada foi implementado nem testado, porque o repositório ainda está vazio. Se você responder as 3 perguntas e me disser a stack que vai usar, posso criar o esqueleto do projeto (estrutura, contrato da API, máquina de estados com testes e a tela com dados de exemplo) e registrar as decisões em `docs/adr/`."
+}

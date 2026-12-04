@@ -1,0 +1,19 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.022124099999999997,
+ "criteria": [
+  {
+   "id": "explica-mudanca",
+   "pass": true,
+   "evidence": "Explica em português simples e com tabela antes/depois: erro agora aparece \"em vermelho embaixo do campo errado, diz o que fazer e só some quando ela corrige\"; vírgula \"45,90\" agora é entendida; aviso \"Gasto salvo\"."
+  },
+  {
+   "id": "verificacao",
+   "pass": true,
+   "evidence": "\"Como testei: abri uma cópia do app num navegador automático. Testei salvar com campos vazios, valor inválido (\"doze\"), corrigir e salvar certo... Não testei com os dados reais dela.\" Declara o que foi testado e o que não foi."
+  }
+ ],
+ "pass": 2,
+ "total": 2,
+ "missing": []
+}

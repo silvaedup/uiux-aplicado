@@ -1,0 +1,75 @@
+{
+ "tool_calls": 9,
+ "tools": {
+  "Skill": 1,
+  "Bash": 4,
+  "Read": 2,
+  "Write": 1,
+  "Edit": 1
+ },
+ "skill_invoked": true,
+ "skill_reads": [
+  "atchpad/bench/react-erro-formulario__C__r2__20261204T145313/proj/.claude/skills/ux-ui-web-completo/references/usability/forms-states-copy.md"
+ ],
+ "result": {
+  "subtype": "success",
+  "is_error": false,
+  "duration_ms": 60109,
+  "duration_api_ms": 58352,
+  "num_turns": 11,
+  "total_cost_usd": 0.361805,
+  "usage": {
+   "input_tokens": 14,
+   "cache_creation_input_tokens": 22635,
+   "cache_read_input_tokens": 222745,
+   "output_tokens": 6806,
+   "output_tokens_details": {
+    "thinking_tokens": 876
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 22635,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1314,
+     "cache_read_input_tokens": 39236,
+     "cache_creation_input_tokens": 689,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 689
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 14,
+    "outputTokens": 6806,
+    "cacheReadInputTokens": 222745,
+    "cacheCreationInputTokens": 22635,
+    "webSearchRequests": 0,
+    "costUSD": 0.361805,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 876,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 22635,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  }
+ },
+ "final_text": "Troquei os `alert` por erros que aparecem embaixo de cada campo e por um aviso dentro do próprio formulário quando o salvamento falha. O código continua só com React e `useState`, como já estava (o componente não usa biblioteca de formulário), e não entrou nenhuma dependência nova. Testei só as funções de validação. A tela não foi aberta no navegador nem passou pelo verificador de tipos.\n\n| O que mudou | Por quê |\n|---|---|\n| O \"Dados inválidos\" genérico virou uma mensagem por campo, que diz o que corrigir. Exemplos: \"O CPF tem 11 números; você digitou 9\" e \"Confira o e-mail. Ex.: nome@empresa.com.br\". | Antes o atendente não sabia qual campo estava errado. |\n| Ao enviar com erro, o cursor vai para o primeiro campo inválido, e o que foi digitado fica no formulário. | Corrige sem precisar procurar e sem digitar de novo. |\n| O CPF agora tem os dígitos verificadores conferidos e é aceito com ou sem pontuação. | Antes qualquer sequência de 11 números passava, inclusive 111.111.111-11. |\n| O \"Erro 500: …\" virou uma mensagem em português dizendo que os dados foram mantidos e o que fazer. Falta de conexão tem mensagem própria. O erro técnico vai para o `console.error`. | O atendente não tem o que fazer com um \"Erro 500\". |\n| O botão \"OK\" virou \"Salvar cliente\", fica desativado e mostra \"Salvando…\" enquanto envia, e ignora clique duplo. | Evita cliente cadastrado em dobro. |\n| Depois de salvar, aparece \"Cliente X cadastrado.\", o formulário é limpo e o cursor volta para Nome. | Antes não havia nenhuma confirmação de que deu certo. |\n| Cada campo ganhou rótulo visível, dica de formato e teclado numérico no CPF. Os erros também são anunciados por leitores de tela. | Antes o nome do campo ficava só no placeholder, que some quando a pessoa começa a digitar. |\n\nO erro de formato aparece quando a pessoa sai do campo, não enquanto digita, e some assim que o valor fica certo.\n\n**O que você precisa saber:**\n- **Os dados enviados para `onSalvar` continuam iguais:** o CPF vai do jeito que foi digitado. A única diferença é que tiro os espaços do começo e do fim do nome e do e-mail.\n- **Mudança de comportamento:** depois de salvar com sucesso, o formulário é limpo. Se o atendimento preferir que os dados continuem na tela, é só tirar uma linha.\n- **Mensagens de erro do servidor:** como `onSalvar` só dispara um erro sem detalhes, ainda não dá para mostrar algo como \"CPF já cadastrado\" ao lado do campo. Se a API devolver erro por campo, posso ligar isso às mensagens.\n- **Visual:** os elementos receberam as classes `campo`, `campo-dica`, `campo-erro`, `form-erro` e `form-sucesso`, mas por enquanto só o texto de erro tem cor. Falta estilizar o resto no CSS de vocês.\n\n**Como verifiquei:** testei `cpfValido` e `validarCampo` com Node em 6 CPFs, válidos e inválidos, e todos deram o resultado esperado. Falta testar o fluxo na tela: erro, foco no campo, envio, falha de rede e sucesso.\n\nO arquivo alterado é `CadastroCliente.tsx`."
+}

@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meus gastos</title>
+<style>
+  :root {
+    --texto: #1f1f1f;
+    --texto-sec: #555;       /* 7.4:1 sobre branco */
+    --borda: #767676;        /* 4.5:1 — borda de campo visível (WCAG 1.4.11) */
+    --linha: #e2e2e2;
+    --erro: #b3261e;         /* 6.5:1 sobre branco */
+    --positivo: #1b6e3a;
+    --foco: #0b57d0;
+    --primaria: #0b57d0;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; margin: 0; background: #fff; color: var(--texto); font-size: 1rem; line-height: 1.5; }
+  main { max-width: 640px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 1.75rem; margin: 0.5rem 0 1rem; }
+  h2 { font-size: 1.125rem; margin: 1.5rem 0 0.5rem; }
+
+  .pular { position: absolute; left: -9999px; top: 0; background: #fff; padding: 8px 12px; }
+  .pular:focus { left: 8px; top: 8px; z-index: 10; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  form { display: grid; gap: 12px; }
+  .campo { display: grid; gap: 4px; }
+  label { font-weight: 600; }
+  .dica { font-size: 0.875rem; color: var(--texto-sec); margin: 0; }
+  .erro-campo { font-size: 0.875rem; color: var(--erro); margin: 0; font-weight: 600; }
+  .erro-campo:empty { display: none; }
+  input {
+    font: inherit; padding: 10px 12px; min-height: 44px;
+    border: 1px solid var(--borda); border-radius: 6px; color: inherit; background: #fff;
+  }
+  input[aria-invalid="true"] { border: 2px solid var(--erro); }
+
+  button {
+    font: inherit; min-height: 44px; padding: 8px 16px; border-radius: 6px; cursor: pointer;
+    border: 1px solid var(--primaria);
+  }
+  .btn-primario { background: var(--primaria); color: #fff; font-weight: 600; }
+  .btn-secundario { background: #fff; color: var(--primaria); }
+
+  :focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--linha); }
+  .desc { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .valor { color: var(--texto-sec); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .valor.neg { color: var(--positivo); }
+  .vazio { color: var(--texto-sec); padding: 16px 0; border: 0; display: block; }
+
+  .total {
+    position: sticky; bottom: 0; margin-top: 16px;
+    background: #2b2b2b; color: #fff; padding: 16px; border-radius: 8px 8px 0 0;
+    display: flex; justify-content: space-between; font-size: 1.125rem;
+  }
+  .total strong { font-variant-numeric: tabular-nums; }
+
+  #aviso {
+    position: fixed; left: 50%; bottom: 88px; transform: translateX(-50%);
+    width: max-content; max-width: calc(100% - 32px);
+    background: #2b2b2b; color: #fff; padding: 8px 8px 8px 16px; border-radius: 8px;
+    display: flex; gap: 12px; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,.25);
+  }
+  #aviso[hidden] { display: none; }
+  #aviso button { background: transparent; color: #fff; border-color: #fff; }
+  #aviso :focus-visible { outline-color: #8ab4f8; }
+
+  @media (prefers-color-scheme: dark) {
+    :root { --texto: #eee; --texto-sec: #bbb; --borda: #999; --linha: #3a3a3a; --erro: #ff8a80; --positivo: #81c995; --foco: #8ab4f8; --primaria: #8ab4f8; }
+    body, input, .btn-secundario, .pular { background: #121212; }
+    .btn-primario { color: #121212; }
+    .total, #aviso { background: #2f2f2f; }
+  }
+</style>
+</head>
+<body>
+<a class="pular" href="#lista-titulo">Pular para a lista de gastos</a>
+<main>
+  <h1>Meus gastos</h1>
+
+  <form id="novo" novalidate aria-labelledby="form-titulo">
+    <h2 id="form-titulo" style="margin-top:0">Adicionar gasto</h2>
+
+    <div class="campo">
+      <label for="desc">Descrição</label>
+      <input id="desc" name="desc" autocomplete="off" maxlength="80"
+             aria-describedby="desc-erro" required>
+      <p id="desc-erro" class="erro-campo"></p>
+    </div>
+
+    <div class="campo">
+      <label for="valor">Valor (R$)</label>
+      <p id="valor-dica" class="dica">Ex.: 12,50. Use sinal de menos para estornos (ex.: -20).</p>
+      <input id="valor" name="valor" inputmode="decimal" autocomplete="off"
+             aria-describedby="valor-dica valor-erro" required>
+      <p id="valor-erro" class="erro-campo"></p>
+    </div>
+
+    <button type="submit" class="btn-primario">Adicionar gasto</button>
+  </form>
+
+  <h2 id="lista-titulo" tabindex="-1">Lista de gastos <span id="contagem" class="dica" style="display:inline"></span></h2>
+  <ul id="lista" aria-labelledby="lista-titulo"></ul>
+
+  <div class="total" aria-live="off">
+    <span>Total</span>
+    <strong id="total"></strong>
+  </div>
+</main>
+
+<!-- Região viva: anuncia confirmações para leitores de tela -->
+<div id="aviso" role="status" aria-live="polite" hidden>
+  <span id="aviso-texto"></span>
+  <button type="button" id="aviso-acao" class="btn-secundario" hidden>Desfazer</button>
+</div>
+
+<script>
+  const CHAVE = "gastos";
+  const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+  const fmt = (v) => brl.format(v);
+
+  function carregar() {
+    try {
+      const dados = JSON.parse(localStorage.getItem(CHAVE) || "[]");
+      if (!Array.isArray(dados)) return [];
+      return dados
+        .filter((g) => g && typeof g.desc === "string" && Number.isFinite(g.valor))
+        .map((g) => ({ id: g.id || novoId(), desc: g.desc, valor: g.valor }));
+    } catch { return []; }
+  }
+  function salvar() {
+    try { localStorage.setItem(CHAVE, JSON.stringify(gastos)); }
+    catch { aviso("Não foi possível salvar no navegador. Seus dados podem se perder ao fechar a página."); }
+  }
+  function novoId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+  let gastos = carregar();
+
+  // Aceita "12,50", "12.50", "1.234,56", "R$ 10" e "-20"
+  function lerValor(texto) {
+    let t = texto.replace(/R\$|\s/gi, "");
+    if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
+    if (!/^-?\d+(\.\d{1,2})?$/.test(t)) return NaN;
+    return Math.round(parseFloat(t) * 100) / 100;
+  }
+
+  // ---------- Aviso (toast) ----------
+  const elAviso = document.getElementById("aviso");
+  const elAvisoTexto = document.getElementById("aviso-texto");
+  const elAvisoAcao = document.getElementById("aviso-acao");
+  let timerAviso, acaoAviso;
+
+  function aviso(texto, acao) {
+    clearTimeout(timerAviso);
+    elAvisoTexto.textContent = texto;
+    acaoAviso = acao || null;
+    elAvisoAcao.hidden = !acao;
+    elAviso.hidden = false;
+    agendarFechamento();
+  }
+  function agendarFechamento() {
+    clearTimeout(timerAviso);
+    // Mais tempo quando há ação (Desfazer), para dar chance de reagir
+    timerAviso = setTimeout(fecharAviso, acaoAviso ? 8000 : 4000);
+  }
+  function fecharAviso() {
+    if (elAviso.contains(document.activeElement)) document.getElementById("lista-titulo").focus();
+    elAviso.hidden = true;
+    acaoAviso = null;
+  }
+  // Não some enquanto o usuário está interagindo com ele
+  ["mouseenter", "focusin"].forEach((ev) => elAviso.addEventListener(ev, () => clearTimeout(timerAviso)));
+  ["mouseleave", "focusout"].forEach((ev) => elAviso.addEventListener(ev, (e) => {
+    if (!elAviso.contains(e.relatedTarget)) agendarFechamento();
+  }));
+  elAvisoAcao.addEventListener("click", () => { const a = acaoAviso; fecharAviso(); if (a) a(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !elAviso.hidden) fecharAviso(); });
+
+  // ---------- Lista ----------
+  function render() {
+    const ul = document.getElementById("lista");
+    ul.replaceChildren();
+
+    if (!gastos.length) {
+      const li = document.createElement("li");
+      li.className = "vazio";
+      li.textContent = "Nenhum gasto ainda. Adicione o primeiro pelo formulário acima.";
+      ul.appendChild(li);
+    }
+
+    gastos.forEach((g) => {
+      const li = document.createElement("li");
+      li.dataset.id = g.id;
+
+      const desc = document.createElement("span");
+      desc.className = "desc";
+      desc.textContent = g.desc;   // textContent evita injeção de HTML
+
+      const valor = document.createElement("span");
+      valor.className = "valor" + (g.valor < 0 ? " neg" : "");
+      valor.textContent = fmt(g.valor);
+      if (g.valor < 0) valor.prepend(Object.assign(document.createElement("span"), { className: "sr-only", textContent: "Estorno: " }));
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn-secundario";
+      btn.textContent = "Excluir";
+      btn.setAttribute("aria-label", `Excluir ${g.desc}, ${fmt(g.valor)}`);
+      btn.addEventListener("click", () => apagar(g.id));
+
+      li.append(desc, valor, btn);
+      ul.appendChild(li);
+    });
+
+    const n = gastos.length;
+    document.getElementById("contagem").textContent = n ? `(${n} ${n === 1 ? "item" : "itens"})` : "";
+    document.getElementById("total").textContent = fmt(gastos.reduce((s, g) => s + g.valor, 0));
+    salvar();
+  }
+
+  // Exclusão sem confirm(): remove na hora e oferece "Desfazer"
+  function apagar(id) {
+    const i = gastos.findIndex((g) => g.id === id);
+    if (i < 0) return;
+    const [removido] = gastos.splice(i, 1);
+    render();
+
+    // Foco vai para o próximo item (ou anterior, ou o título da lista) para não se perder
+    const botoes = document.querySelectorAll("#lista button");
+    const alvo = botoes[i] || botoes[i - 1] || document.getElementById("lista-titulo");
+    alvo.focus();
+
+    aviso(`"${removido.desc}" excluído.`, () => {
+      gastos.splice(Math.min(i, gastos.length), 0, removido);
+      render();
+      const btn = document.querySelector(`#lista li[data-id="${CSS.escape(removido.id)}"] button`);
+      if (btn) btn.focus();
+      aviso(`"${removido.desc}" restaurado.`);
+    });
+  }
+
+  // ---------- Formulário ----------
+  const form = document.getElementById("novo");
+
+  function marcarErro(campo, msg) {
+    const el = document.getElementById(campo.id + "-erro");
+    el.textContent = msg;
+    if (msg) campo.setAttribute("aria-invalid", "true");
+    else campo.removeAttribute("aria-invalid");
+  }
+
+  // Limpa o erro assim que o usuário corrige
+  form.desc.addEventListener("input", () => { if (form.desc.value.trim()) marcarErro(form.desc, ""); });
+  form.valor.addEventListener("input", () => { if (!isNaN(lerValor(form.valor.value))) marcarErro(form.valor, ""); });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const desc = form.desc.value.trim();
+    const textoValor = form.valor.value.trim();
+    const v = lerValor(textoValor);
+
+    let primeiroInvalido = null;
+    if (!desc) {
+      marcarErro(form.desc, "Informe uma descrição, por exemplo: Mercado.");
+      primeiroInvalido = form.desc;
+    } else marcarErro(form.desc, "");
+
+    if (!textoValor) {
+      marcarErro(form.valor, "Informe o valor do gasto.");
+      primeiroInvalido ||= form.valor;
+    } else if (isNaN(v)) {
+      marcarErro(form.valor, "Valor inválido. Use apenas números, com até 2 casas decimais (ex.: 12,50).");
+      primeiroInvalido ||= form.valor;
+    } else if (v === 0) {
+      marcarErro(form.valor, "O valor não pode ser zero.");
+      primeiroInvalido ||= form.valor;
+    } else marcarErro(form.valor, "");
+
+    if (primeiroInvalido) { primeiroInvalido.focus(); return; }
+
+    gastos.push({ id: novoId(), desc, valor: v });
+    form.reset();
+    render();
+    form.desc.focus();   // pronto para o próximo lançamento
+    aviso(`"${desc}" adicionado: ${fmt(v)}. Total: ${fmt(gastos.reduce((s, g) => s + g.valor, 0))}.`);
+  });
+
+  render();
+</script>
+</body>
+</html>

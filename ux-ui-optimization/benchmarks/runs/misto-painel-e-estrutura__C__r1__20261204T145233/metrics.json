@@ -1,0 +1,72 @@
+{
+ "tool_calls": 4,
+ "tools": {
+  "Skill": 1,
+  "Bash": 3
+ },
+ "skill_invoked": true,
+ "skill_reads": [
+  "ompleto/references && wc -l frontend/data-heavy-ui.md architecture/workflow.md security/appsec-architecture.md frontend/money-and-numbers.md"
+ ],
+ "result": {
+  "subtype": "success",
+  "is_error": false,
+  "duration_ms": 63268,
+  "duration_api_ms": 62706,
+  "num_turns": 6,
+  "total_cost_usd": 0.3332948,
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 21767,
+   "cache_read_input_tokens": 135594,
+   "output_tokens": 6600,
+   "output_tokens_details": {
+    "thinking_tokens": 2048
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 21767,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 5723,
+     "cache_read_input_tokens": 31430,
+     "cache_creation_input_tokens": 6992,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 6992
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 10,
+    "outputTokens": 6600,
+    "cacheReadInputTokens": 135594,
+    "cacheCreationInputTokens": 21767,
+    "webSearchRequests": 0,
+    "costUSD": 0.3332948,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 2048,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 21767,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  }
+ },
+ "final_text": "O repositório está vazio (nenhum commit, nenhum `package.json`), então isto é uma proposta. Nada foi implementado nem testado. Parti destas suposições; se alguma estiver errada, me avise:\n\n- É um painel operacional: a equipe abre a tela para decidir **\"qual sinistro eu toco agora?\"**. Não é um painel de indicadores para gestão.\n- O volume é de milhares de sinistros, não milhões. Então escala não é o problema; consistência, permissões e histórico são.\n- Sinistros têm dados pessoais (CPF, nome, às vezes saúde) e valores em dinheiro. Isso pede cuidado com LGPD, permissões e auditoria desde o início.\n\n---\n\n## 1. A tela\n\n### Wireframe\n\n```\n┌───────────────────────────────────────────────────────────────────────────┐\n│ Sinistros abertos                                  Atualizado há 2 min ⟳ │\n│                                                                           │\n│ [⚠ Atrasados 12] [⏱ Vencem hoje 7] [📄 Aguard. docs 23] [👤 Meus 9]       │  ← contadores clicáveis\n│                                                                           │\n│ 🔍 Nº sinistro, apólice, segurado...  [Status ▾] [Responsável ▾] [Ramo ▾] │\n│                                      [Abertura ▾]  [+ Mais filtros]       │\n│ Filtros: (Status: Em análise ✕) (Responsável: Eu ✕)   Limpar filtros      │\n│ 48 sinistros · Filtros salvos ▾                                           │\n├───┬──────────┬─────────────┬───────┬────────────────┬────────┬──────┬─────┤\n│ ☐ │ Nº       │ Segurado    │ Ramo  │ Status         │ Resp.  │ SLA ↑│Valor│\n├───┼──────────┼─────────────┼───────┼────────────────┼────────┼──────┼─────┤\n│ ☐ │ SN-10482 │ Maria S.    │ Auto  │ ◐ Em análise   │ Ana    │ ⚠ −2d│ 8.4k│\n│ ☐ │ SN-10477 │ João P.     │ Resid.│ 📄 Aguard. docs│ —      │ hoje │ 2.1k│\n└───┴──────────┴─────────────┴───────┴────────────────┴────────┴──────┴─────┘\n  3 selecionados → [Atribuir a…] [Mudar status…]               ‹ 1 2 3 ›\n```\n\nClicar numa linha abre um **painel lateral** com resumo, histórico e ações. A lista continua visível e mantém a posição.\n\n### Decisões e por quê\n\n| Decisão | Motivo |\n|---|---|\n| **Status e SLA separados** | O status diz *em que etapa* o sinistro está; o SLA diz *quão urgente* ele é. Um sinistro \"Em análise\" pode estar tranquilo ou 5 dias atrasado. Juntar os dois esconde a urgência. |\n| **Ordenação padrão: SLA mais próximo** | É o que responde à pergunta \"o que faço agora\". |\n| **Contadores no topo funcionam como filtros** | Mostram o volume e levam direto à fila. Um contador que não filtra vira só um número na tela. |\n| **4 filtros visíveis, o resto em \"Mais filtros\"** | Visíveis: status, responsável, ramo e período. Em \"Mais filtros\": seguradora, faixa de valor, região. |\n| **Filtros ativos como chips + \"Limpar filtros\"** | A pessoa sempre vê por que a lista está daquele jeito. |\n| **Filtros na URL** (`?status=em_analise&resp=me`) | Dá para compartilhar o link com um colega, e o botão \"voltar\" funciona. |\n| **Status com ícone + texto, nunca só cor** | Acessibilidade (WCAG 1.4.1) e leitura rápida. |\n| **Valor alinhado à direita, com dígitos de largura fixa, em `Intl.NumberFormat` BRL** | Facilita comparar valores na coluna. |\n| **CPF mascarado na lista** (`***.456.789-**`) | Minimização de dados (LGPD). O dado completo só aparece no detalhe, para quem tem permissão. |\n| **Ações em lote com contagem** | Atribuir e redistribuir fila é rotina da equipe. |\n\n**Estados que precisam existir:**\n- carregando (esqueleto da tabela);\n- lista vazia de verdade (\"Nenhum sinistro aberto 🎉\"), diferente de nenhum resultado pelos filtros (\"Nenhum resultado para esses filtros · Limpar\");\n- erro com \"Tentar de novo\";\n- \"atualizado há X min\".\n\n**Máquina de status:** precisa ser definida antes do código. Um exemplo:\n`Aberto → Em análise → Aguardando documentos ⇄ Em análise → Em regulação → Aprovado | Negado → Pago → Encerrado`.\n\"Abertos\" significa \"qualquer status que não seja final\". Quem define essa lista é o negócio, não o front.\n\n---\n\n## 2. A API\n\nProposta: um monólito modular, com uma API e um banco. Microsserviços aqui só trariam custo de operação sem resolver nenhum problema real. Se depois os sinistros precisarem de um serviço próprio, os módulos bem separados facilitam a extração.\n\n### Endpoints\n\n```\nGET   /api/sinistros?status=em_analise,aguard_docs&responsavel=me&ramo=auto\n                    &q=10482&sla=atrasado&sort=sla_prazo&cursor=…&limit=50\n      → { items: [...], nextCursor, total }\n\nGET   /api/sinistros/contadores?<mesmos filtros>\n      → { atrasados: 12, venceHoje: 7, aguardandoDocs: 23, meus: 9 }\n\nGET   /api/sinistros/:id                 → detalhe (CPF completo só com permissão)\nGET   /api/sinistros/:id/historico       → eventos (quem, quando, de→para)\n\nPATCH /api/sinistros/:id/status          { para: \"em_regulacao\", motivo, version }\nPOST  /api/sinistros/atribuicoes         { ids: [...], responsavelId }   (lote)\n```\n\n- **Transição de status validada no servidor** pela máquina de estados. Uma transição inválida retorna `422`.\n- **Concorrência:** cada sinistro tem um campo `version`. Se duas pessoas alterarem o mesmo sinistro, a segunda recebe `409`, e a tela avisa: \"Este sinistro foi alterado por Ana. Recarregar\".\n- **Erros** no formato `application/problem+json` (RFC 9457), para o front tratar tudo de um jeito só.\n- **Autorização em toda rota e em toda consulta,** centralizada numa função `pode(usuario, acao, sinistro)`. Filtrar no front não é segurança.\n- **Auditoria:** toda mudança de status, atribuição e visualização de dado sensível grava um evento só de inclusão (nunca editado ou apagado). Esse mesmo evento alimenta o histórico da tela.\n\n### Dados (resumo)\n\n```\nsinistros(id, numero, status, ramo, segurado_id, responsavel_id,\n          aberto_em, sla_prazo, valor_estimado NUMERIC(14,2), version, atualizado_em)\nsinistro_eventos(id, sinistro_id, tipo, de, para, usuario_id, em, payload)  -- só inclusão\n\níndices: (status, sla_prazo), (responsavel_id, status), numero único,\n         busca por nome sem acento (pg_trgm + unaccent, se for Postgres)\n```\n\nValor em `NUMERIC`, nunca em `float`.\n\n---\n\n## 3. Organização do código: por funcionalidade, não por camada\n\nO erro mais comum é criar `controllers/`, `services/` e `components/` globais. Com o tempo, cada mudança em sinistros espalha arquivos pelo projeto todo. A proposta é agrupar por assunto de negócio.\n\n**API**\n```\napi/src/\n  modules/\n    sinistros/\n      sinistros.routes.ts       # HTTP: lê query/body, chama o serviço, devolve resposta\n      sinistros.schema.ts       # validação de filtros e payloads\n      sinistros.service.ts      # casos de uso: listar, contar, mudarStatus, atribuir\n      sinistros.repository.ts   # filtros → SQL, paginação por cursor\n      status.ts                 # máquina de estados (pura, 100% testada)\n      sla.ts                    # cálculo de prazo/atraso (puro, testado)\n      sinistros.policy.ts       # pode(usuario, acao, sinistro)\n    usuarios/ …\n  shared/\n    auth/  errors/ (problem+json)  db/  audit/  pagination/\n```\nRegra de dependência: `routes → service → repository`. `status.ts`, `sla.ts` e `policy.ts` não importam nada de banco nem de HTTP, então dá para testá-los com uma tabela de casos, sem subir nada.\n\n**Front**\n```\nweb/src/\n  features/sinistros/\n    api.ts                      # chamadas + tipos\n    filtros.ts                  # URL ⇄ objeto de filtros (puro, testado)\n    useSinistros.ts             # busca com debounce 250 ms + cancela requisição anterior\n    components/\n      ContadoresSla.tsx  FiltrosBar.tsx  FiltrosAtivos.tsx\n      SinistrosTabela.tsx  StatusBadge.tsx  SinistroPainel.tsx  AcoesEmLote.tsx\n    SinistrosPage.tsx\n  shared/\n    ui/ (Table, Chip, Drawer…)   format/ (moeda, data, CPF mascarado)   http/\n```\n\n**Contrato entre front e API:** use um OpenAPI gerado a partir dos schemas da API, ou um pacote de tipos compartilhado se for um monorepo. Assim, quando a API mudar, o build do front quebra em vez de o erro aparecer em produção.\n\n---\n\n## 4. Três perguntas que mudam o desenho\n\n1. **Stack:** a equipe já usa alguma (React/Vue/Angular; Node/Python/Java/.NET; Postgres)? Os nomes de arquivo acima são de TypeScript, mas a estrutura vale para qualquer uma.\n2. **Origem dos sinistros:** eles nascem neste sistema ou vêm de outro (sistema da seguradora, planilha, integração)? Se vêm de fora, a API vira uma cópia sincronizada só para leitura, e a mudança de status pode nem ser feita aqui.\n3. **Perfis e SLA:** quem vê o quê (todos veem tudo, ou só a própria carteira ou região)? O SLA já é definido por ramo ou etapa?\n\nCom essas respostas, posso registrar a proposta num `DESIGN.md`, escrever a decisão de arquitetura em `docs/adr/` e montar o esqueleto inicial: máquina de status e SLA testadas, a rota de listagem e a tela com filtros na URL."
+}

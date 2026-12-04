@@ -1,0 +1,40 @@
+{
+ "run_id": "erro-formulario-confuso__C__r3__20261204T145535",
+ "case": "erro-formulario-confuso",
+ "group": "C",
+ "rep": 3,
+ "det": {
+  "tool": "gastos-checks",
+  "exit": 0,
+  "pass": 8,
+  "total": 9,
+  "critical_fail": 0,
+  "blocking_fail": 0,
+  "failed": [
+   "Exibe valores com separador de milhar (R$ 1.234,56)"
+  ]
+ },
+ "text": {
+  "chars": 1845,
+  "has_diagram": false
+ },
+ "judge": {
+  "model": "sonnet",
+  "cost_usd": 0.0233581,
+  "criteria": [
+   {
+    "id": "explica-mudanca",
+    "pass": true,
+    "evidence": "Explica em português simples: \"a mensagem aparece em vermelho logo abaixo do campo errado, diz o que corrigir e só some quando ela corrige. O 'Erro!' no canto foi removido\", além do problema da vírgula (45,90 salvo como R$ 45,00)."
+   },
+   {
+    "id": "verificacao",
+    "pass": true,
+    "evidence": "\"Testei no Chrome (sem janela) com uma cópia do arquivo e esperei mais de 2 segundos...\"; tabela marca itens como testado e declara \"não testado num celular de verdade\" e \"testado só o foco\"."
+   }
+  ],
+  "pass": 2,
+  "total": 2,
+  "missing": []
+ }
+}

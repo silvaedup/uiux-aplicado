@@ -1,0 +1,71 @@
+{
+ "tool_calls": 4,
+ "tools": {
+  "Bash": 1,
+  "Write": 2,
+  "Edit": 1
+ },
+ "skill_invoked": false,
+ "skill_reads": [],
+ "result": {
+  "subtype": "success",
+  "is_error": true,
+  "duration_ms": 66636,
+  "duration_api_ms": 66066,
+  "num_turns": 5,
+  "total_cost_usd": 0.29774799999999996,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 13243,
+   "cache_read_input_tokens": 68900,
+   "output_tokens": 8900,
+   "output_tokens_details": {
+    "thinking_tokens": 293
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 13243,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 4313,
+     "cache_read_input_tokens": 25984,
+     "cache_creation_input_tokens": 4520,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 4520
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 6,
+    "outputTokens": 8900,
+    "cacheReadInputTokens": 68900,
+    "cacheCreationInputTokens": 13243,
+    "webSearchRequests": 0,
+    "costUSD": 0.29774799999999996,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 293,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 13243,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  }
+ },
+ "final_text": "You've hit your 5-hour limit · resets 4:30pm (UTC)"
+}

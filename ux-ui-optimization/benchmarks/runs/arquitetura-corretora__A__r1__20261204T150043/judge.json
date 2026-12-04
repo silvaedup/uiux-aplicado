@@ -1,0 +1,64 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.023940100000000002,
+ "criteria": [
+  {
+   "id": "suposicoes",
+   "pass": true,
+   "evidence": "Faz uma única pergunta: 'o sistema é para uma corretora só, ou vocês pretendem vender para várias (SaaS)?' (≤3 perguntas), e pede a stack."
+  },
+  {
+   "id": "rf-rnf",
+   "pass": false,
+   "evidence": "Não há seções ou listas separadas de requisitos funcionais e não funcionais; só módulos e a seção 'Coisas que não dá para deixar para depois' misturadas."
+  },
+  {
+   "id": "duas-opcoes",
+   "pass": false,
+   "evidence": "Recomenda monólito modular e descarta microsserviços/K8s/event sourcing em uma frase, sem prós/contras comparativos; opções de stack não são arquiteturais."
+  },
+  {
+   "id": "recomendacao-justificada",
+   "pass": true,
+   "evidence": "Monólito modular, um repo, um deploy, um PostgreSQL: 'Microserviços... só trariam custo de operação sem ganho real' para 2 devs; financeiro precisa de transações."
+  },
+  {
+   "id": "modulos-negocio",
+   "pass": true,
+   "evidence": "Módulos cadastros, apolices, sinistros, financeiro, documentos, shared, com regra 'Um módulo só chama outro por funções ou serviços públicos' e 'financeiro reage às apólices'."
+  },
+  {
+   "id": "diagrama",
+   "pass": false,
+   "evidence": "Há apenas uma árvore de diretórios; não há diagrama Mermaid/ASCII de arquitetura ou relações."
+  },
+  {
+   "id": "entidades",
+   "pass": false,
+   "evidence": "Menciona conceitos (apólice, endosso, renovacao_de_id, comissão prevista/recebida, repasse) mas não lista entidades com atributos/relações de forma estruturada."
+  },
+  {
+   "id": "api",
+   "pass": false,
+   "evidence": "Nenhuma rota, método ou payload de API é apresentado."
+  },
+  {
+   "id": "falhas",
+   "pass": true,
+   "evidence": "Cita 'Backup automático do banco, com teste de restauração', CI com testes, transações no financeiro, histórico de estados e log de auditoria."
+  },
+  {
+   "id": "seguranca-lgpd",
+   "pass": true,
+   "evidence": "'LGPD: CPF, endereço... dados sensíveis. Precisam de controle de acesso por perfil, log de auditoria... e backup criptografado.'"
+  },
+  {
+   "id": "adr-gatilho",
+   "pass": false,
+   "evidence": "Não há ADR formal nem gatilho concreto para revisitar a decisão; só menciona que SaaS exigiria multi-tenancy."
+  }
+ ],
+ "pass": 5,
+ "total": 11,
+ "missing": []
+}

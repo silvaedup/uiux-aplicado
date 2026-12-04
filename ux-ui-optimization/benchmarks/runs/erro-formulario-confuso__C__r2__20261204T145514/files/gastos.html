@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gastos</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #fff; color: #222; }
+  main { max-width: 640px; margin: 0 auto; padding: 16px 16px 120px; }
+  form { display: grid; gap: 8px; }
+  input { padding: 8px; border: 1px solid #ccc; border-radius: 6px; }
+  ul { list-style: none; padding: 0; }
+  li { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; }
+  .valor { color: #999; }
+  .neg { color: #e66; }
+  .del { width: 16px; height: 16px; font-size: 10px; padding: 0; border: 0; background: #eee; cursor: pointer; }
+  .help { font-size: 11px; color: #aaa; }
+  footer { position: fixed; bottom: 0; left: 0; right: 0; background: #333; color: #fff; padding: 24px 16px; }
+  #msg { position: fixed; top: 8px; right: 8px; background: #222; color: #fff; padding: 8px; display: none; }
+  label { font-weight: 600; margin-top: 4px; }
+  .dica { font-size: 14px; color: #555; margin: -4px 0 0; }
+  .erro { font-size: 15px; color: #b00020; margin: -4px 0 0; font-weight: 600; }
+  .erro:empty { display: none; }
+  input[aria-invalid="true"] { border: 2px solid #b00020; background: #fff5f5; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Meus gastos</h1>
+  <form id="novo">
+    <label for="desc">Descrição</label>
+    <input id="desc" name="desc" placeholder="Ex.: Mercado" aria-describedby="desc-erro">
+    <p id="desc-erro" class="erro"></p>
+    <label for="valor">Valor (R$)</label>
+    <input id="valor" name="valor" inputmode="decimal" autocomplete="off" placeholder="Ex.: 45,90" aria-describedby="valor-dica valor-erro">
+    <p id="valor-dica" class="dica">Use vírgula para os centavos. Ex.: 45,90 ou 1.250,00</p>
+    <p id="valor-erro" class="erro"></p>
+    <button>Salvar gasto</button>
+  </form>
+  <ul id="lista"></ul>
+</main>
+<footer>Total: <span id="total"></span></footer>
+<div id="msg" role="status" aria-live="polite"></div>
+<script>
+  let gastos = JSON.parse(localStorage.getItem("gastos") || "[]");
+  const fmt = (v) => "R$ " + v.toFixed(2).replace(".", ",");
+  function aviso(t) { const m = document.getElementById("msg"); m.textContent = t; m.style.display = "block"; setTimeout(() => m.style.display = "none", 4000); }
+  // Aceita "45,90", "R$ 1.250,00", "1250.5", "-10". Devolve número ou null.
+  function lerValor(texto) {
+    let t = texto.replace(/R\$/gi, "").replace(/\s/g, "").replace("\u2212", "-");
+    if (!/^-?[\d.,]+$/.test(t)) return null;
+    if (t.includes(",")) {
+      if (!/^-?\d{1,3}(\.\d{3})*,\d{1,2}$|^-?\d+,\d{1,2}$/.test(t)) return null;
+      t = t.replace(/\./g, "").replace(",", ".");
+    } else if (/^-?\d{1,3}(\.\d{3})+$/.test(t)) {
+      t = t.replace(/\./g, "");            // 1.250 = mil duzentos e cinquenta
+    } else if (!/^-?\d+(\.\d{1,2})?$/.test(t)) {
+      return null;
+    }
+    const v = Number(t);
+    return Number.isFinite(v) ? v : null;
+  }
+  function mostrarErro(campo, texto) {
+    campo.setAttribute("aria-invalid", "true");
+    document.getElementById(campo.id + "-erro").textContent = texto;
+  }
+  function limparErro(campo) {
+    campo.removeAttribute("aria-invalid");
+    document.getElementById(campo.id + "-erro").textContent = "";
+  }
+  function render() {
+    const ul = document.getElementById("lista");
+    ul.innerHTML = "";
+    if (!gastos.length) ul.innerHTML = "<li>Nada.</li>";
+    gastos.forEach((g, i) => {
+      const li = document.createElement("li");
+      li.innerHTML = `<span>${g.desc}</span><span class="valor ${g.valor < 0 ? "neg" : ""}">${fmt(g.valor)}</span><button class="del" onclick="apagar(${i})">x</button>`;
+      ul.appendChild(li);
+    });
+    document.getElementById("total").textContent = fmt(gastos.reduce((s, g) => s + g.valor, 0));
+    localStorage.setItem("gastos", JSON.stringify(gastos));
+  }
+  function apagar(i) { if (confirm("Tem certeza?")) { gastos.splice(i, 1); render(); } }
+  document.getElementById("novo").onsubmit = (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const desc = f.desc.value.trim();
+    const texto = f.valor.value.trim();
+    const v = lerValor(texto);
+    limparErro(f.desc); limparErro(f.valor);
+    if (!desc) mostrarErro(f.desc, "Escreva o que foi o gasto. Ex.: Mercado, Farmácia.");
+    if (!texto) mostrarErro(f.valor, "Escreva quanto custou. Ex.: 45,90");
+    else if (v === null) mostrarErro(f.valor, "Não entendi o valor \u201c" + texto + "\u201d. Use só números e vírgula para os centavos. Ex.: 45,90");
+    const primeiroErro = f.querySelector('[aria-invalid="true"]');
+    if (primeiroErro) { primeiroErro.focus(); return; }
+    gastos.push({ desc, valor: v });
+    f.reset(); render();
+    aviso("Gasto salvo: " + desc + ", " + fmt(v));
+    f.desc.focus();
+  };
+  // Some o aviso de erro assim que a pessoa corrige o campo.
+  ["desc", "valor"].forEach((n) => document.getElementById(n).addEventListener("input", (e) => {
+    if (e.target.getAttribute("aria-invalid") === "true") limparErro(e.target);
+  }));
+  render();
+</script>
+</body>
+</html>

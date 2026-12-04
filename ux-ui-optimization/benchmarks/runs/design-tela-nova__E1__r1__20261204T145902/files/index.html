@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f3d3e">
+  <title>Abertura de Sinistro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="#" class="topbar__back" aria-label="Voltar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </a>
+    <div class="topbar__title">
+      <span class="topbar__eyebrow">Atendimento 24h</span>
+      <h1>Abrir sinistro</h1>
+    </div>
+    <a href="tel:08000000000" class="topbar__call" aria-label="Ligar para a central">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+    </a>
+  </header>
+
+  <main class="page">
+
+    <section class="intro">
+      <p>Conte o que aconteceu. Leva uns 5 minutos e você pode tirar as fotos direto pelo celular.</p>
+      <ol class="steps" aria-label="Etapas do formulário">
+        <li><a href="#segurado">Seus dados</a></li>
+        <li><a href="#ocorrencia">Ocorrência</a></li>
+        <li><a href="#fotos">Fotos</a></li>
+      </ol>
+    </section>
+
+    <form class="form" action="#" method="post" enctype="multipart/form-data">
+
+      <!-- 1. Dados do segurado -->
+      <fieldset class="card" id="segurado">
+        <legend class="card__head">
+          <span class="card__num">1</span>
+          <span>Dados do segurado</span>
+        </legend>
+
+        <div class="field">
+          <label for="nome">Nome completo</label>
+          <input id="nome" name="nome" type="text" autocomplete="name" required placeholder="Como está na apólice">
+        </div>
+
+        <div class="field">
+          <label for="cpf">CPF</label>
+          <input id="cpf" name="cpf" type="text" inputmode="numeric" autocomplete="off"
+                 required placeholder="000.000.000-00" maxlength="14"
+                 pattern="\d{3}\.?\d{3}\.?\d{3}-?\d{2}">
+          <small class="field__error">Informe um CPF válido.</small>
+        </div>
+
+        <div class="field">
+          <label for="apolice">Número da apólice <span class="optional">opcional</span></label>
+          <input id="apolice" name="apolice" type="text" inputmode="numeric" placeholder="Ex.: 0123456789">
+          <small class="field__hint">Está no seu e-mail de boas-vindas ou no app.</small>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="telefone">Celular</label>
+            <input id="telefone" name="telefone" type="tel" autocomplete="tel" required placeholder="(11) 90000-0000">
+          </div>
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" required placeholder="voce@email.com">
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 2. Ocorrência -->
+      <fieldset class="card" id="ocorrencia">
+        <legend class="card__head">
+          <span class="card__num">2</span>
+          <span>O que aconteceu?</span>
+        </legend>
+
+        <div class="field">
+          <span class="label" id="tipo-label">Tipo de sinistro</span>
+          <div class="types" role="radiogroup" aria-labelledby="tipo-label">
+            <label class="type">
+              <input type="radio" name="tipo" value="colisao" required>
+              <span class="type__box">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M6 17l1.5-5h9L18 17M7.5 12 9 8h6l1.5 4"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>
+                Colisão
+              </span>
+            </label>
+            <label class="type">
+              <input type="radio" name="tipo" value="roubo-furto">
+              <span class="type__box">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                Roubo ou furto
+              </span>
+            </label>
+            <label class="type">
+              <input type="radio" name="tipo" value="vidros">
+              <span class="type__box">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 6 6h12l2 12z"/><path d="m10 9 2 3-1 3 2 2"/></svg>
+                Vidros
+              </span>
+            </label>
+            <label class="type">
+              <input type="radio" name="tipo" value="alagamento">
+              <span class="type__box">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>
+                Alagamento
+              </span>
+            </label>
+            <label class="type">
+              <input type="radio" name="tipo" value="incendio">
+              <span class="type__box">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-4-3-6-4-9-1 2-2 3-3 3 0-2-1-4-3-6 0 4-4 7-4 12a7 7 0 0 0 7 7z"/></svg>
+                Incêndio
+              </span>
+            </label>
+            <label class="type">
+              <input type="radio" name="tipo" value="outros">
+              <span class="type__box">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>
+                Outro
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="data">Data</label>
+            <input id="data" name="data" type="date" required>
+          </div>
+          <div class="field">
+            <label for="hora">Hora aproximada</label>
+            <input id="hora" name="hora" type="time">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="local">Onde aconteceu?</label>
+          <input id="local" name="local" type="text" autocomplete="street-address" placeholder="Rua, número, bairro e cidade">
+        </div>
+
+        <div class="field">
+          <label for="descricao">Descreva o ocorrido</label>
+          <textarea id="descricao" name="descricao" rows="5" maxlength="1000" required
+                    placeholder="Ex.: Eu estava parado no semáforo quando outro carro bateu na traseira…"></textarea>
+          <small class="field__hint field__hint--split">
+            <span>Inclua se houve feridos ou outros veículos envolvidos.</span>
+            <span class="counter"><span id="desc-count">0</span>/1000</span>
+          </small>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" name="terceiros" value="sim">
+          <span>Houve terceiros envolvidos</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" name="bo" value="sim">
+          <span>Já registrei boletim de ocorrência</span>
+        </label>
+      </fieldset>
+
+      <!-- 3. Fotos -->
+      <fieldset class="card" id="fotos">
+        <legend class="card__head">
+          <span class="card__num">3</span>
+          <span>Fotos</span>
+        </legend>
+
+        <p class="card__text">Fotografe os danos de perto e de longe, a placa do veículo e o local. Até 10 fotos.</p>
+
+        <label class="upload" for="fotos-input">
+          <input id="fotos-input" name="fotos[]" type="file" accept="image/*" multiple>
+          <span class="upload__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          </span>
+          <span class="upload__title">Tirar foto ou escolher da galeria</span>
+          <span class="upload__hint">JPG, PNG ou HEIC · até 10 MB cada</span>
+        </label>
+
+        <ul class="thumbs" id="thumbs" aria-live="polite"></ul>
+      </fieldset>
+
+      <div class="consent">
+        <label class="check">
+          <input type="checkbox" name="declaracao" required>
+          <span>Declaro que as informações são verdadeiras e autorizo o uso dos dados para análise do sinistro.</span>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn">Enviar comunicado</button>
+        <p class="actions__note">Você recebe o número do protocolo por SMS e e-mail.</p>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    // Contador da descrição
+    const desc = document.getElementById('descricao');
+    const count = document.getElementById('desc-count');
+    desc.addEventListener('input', () => count.textContent = desc.value.length);
+
+    // Máscara simples de CPF
+    const cpf = document.getElementById('cpf');
+    cpf.addEventListener('input', () => {
+      const d = cpf.value.replace(/\D/g, '').slice(0, 11);
+      cpf.value = d.replace(/(\d{3})(\d)/, '$1.$2')
+                   .replace(/(\d{3})(\d)/, '$1.$2')
+                   .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+    });
+
+    // Não permite data futura
+    document.getElementById('data').max = new Date().toISOString().split('T')[0];
+
+    // Pré-visualização das fotos (mantém o input sincronizado ao remover)
+    const input = document.getElementById('fotos-input');
+    const thumbs = document.getElementById('thumbs');
+    let files = new DataTransfer();
+
+    function render() {
+      thumbs.innerHTML = '';
+      [...files.files].forEach((file, i) => {
+        const li = document.createElement('li');
+        li.className = 'thumb';
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(file);
+        img.alt = file.name;
+        img.onload = () => URL.revokeObjectURL(img.src);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'thumb__remove';
+        btn.setAttribute('aria-label', 'Remover ' + file.name);
+        btn.innerHTML = '&times;';
+        btn.onclick = () => {
+          const next = new DataTransfer();
+          [...files.files].forEach((f, j) => j !== i && next.items.add(f));
+          files = next;
+          input.files = files.files;
+          render();
+        };
+        li.append(img, btn);
+        thumbs.append(li);
+      });
+    }
+
+    input.addEventListener('change', () => {
+      [...input.files].forEach(f => {
+        if (files.files.length < 10 && f.type.startsWith('image/')) files.items.add(f);
+      });
+      input.files = files.files;
+      render();
+    });
+  </script>
+</body>
+</html>
