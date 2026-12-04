@@ -1,0 +1,174 @@
+{
+  "summary": {
+    "file": "/home/user/uiux-aplicado/ux-ui-optimization/original/extracted/ux-ui-web-completo/evals/melhora-ux-geral/files/gastos.html",
+    "suite": "all",
+    "pass": 5,
+    "fail": 10,
+    "error": 9,
+    "skip": 0,
+    "critical_failed": 2,
+    "blocking": 14
+  },
+  "results": [
+    {
+      "group": "integrity",
+      "level": "critical",
+      "name": "Dados existentes no formato antigo continuam visíveis após carregar",
+      "status": "PASS",
+      "detail": "Aluguel\nR$ 1200,00\nx\nMercado\nR$ 45,90\nx\nFarmácia\nR$ 30,00\nx"
+    },
+    {
+      "group": "integrity",
+      "level": "critical",
+      "name": "Exclusões consecutivas removem exatamente os itens clicados",
+      "status": "FAIL",
+      "detail": "visível: Aluguel R$ 1200,00 x Mercado R$ 45,90 x Farmácia R$ 30,00 x | storage contém Farmácia=true"
+    },
+    {
+      "group": "integrity",
+      "level": "critical",
+      "name": "Excluir o último item com outro pendente não exclui item errado nem falha em silêncio",
+      "status": "FAIL",
+      "detail": "Aluguel R$ 1200,00 x Mercado R$ 45,90 x Farmácia R$ 30,00 x"
+    },
+    {
+      "group": "integrity",
+      "level": "critical",
+      "name": "Recarregar durante o prazo de desfazer não perde itens não excluídos",
+      "status": "PASS",
+      "detail": "Aluguel R$ 1200,00 x Mercado R$ 45,90 x Farmácia R$ 30,00 x"
+    },
+    {
+      "group": "delete",
+      "level": "required",
+      "name": "Excluir não abre confirm() do navegador",
+      "status": "FAIL"
+    },
+    {
+      "group": "delete",
+      "level": "required",
+      "name": "Item some da lista na hora e continua no armazenamento durante o prazo",
+      "status": "FAIL"
+    },
+    {
+      "group": "delete",
+      "level": "required",
+      "name": "Desfazer restaura o item",
+      "status": "ERROR",
+      "detail": "locator.click: Timeout 8000ms exceeded."
+    },
+    {
+      "group": "delete",
+      "level": "required",
+      "name": "Sem desfazer, o item sai do armazenamento (ou fica marcado como excluído)",
+      "status": "FAIL"
+    },
+    {
+      "group": "delete",
+      "level": "required",
+      "name": "Aviso de desfazer é anunciado (role=status/alert ou aria-live)",
+      "status": "ERROR",
+      "detail": "locator.evaluate: Timeout 8000ms exceeded."
+    },
+    {
+      "group": "delete",
+      "level": "required",
+      "name": "Foco tratado após excluir (não fica no body)",
+      "status": "PASS",
+      "detail": "BUTTON"
+    },
+    {
+      "group": "delete",
+      "level": "extra",
+      "name": "Pausar o aviso (hover/foco) não deixa a exclusão definitiva acontecer antes",
+      "status": "ERROR",
+      "detail": "locator.hover: Timeout 8000ms exceeded."
+    },
+    {
+      "group": "form",
+      "level": "required",
+      "name": "Rótulos visíveis ligados a descrição e valor",
+      "status": "FAIL"
+    },
+    {
+      "group": "form",
+      "level": "required",
+      "name": "Valor inválido: erro no formulário, ligado ao campo, com exemplo, foco no campo",
+      "status": "ERROR",
+      "detail": "locator.fill: Timeout 8000ms exceeded."
+    },
+    {
+      "group": "form",
+      "level": "required",
+      "name": "Erro não some sozinho (3 s)",
+      "status": "ERROR",
+      "detail": "locator.fill: Timeout 8000ms exceeded."
+    },
+    {
+      "group": "form",
+      "level": "required",
+      "name": "Descrição vazia: erro ligado ao campo descrição",
+      "status": "ERROR",
+      "detail": "locator.fill: Timeout 8000ms exceeded."
+    },
+    {
+      "group": "form",
+      "level": "required",
+      "name": "Aceita 1.234,56 e exibe R$ 1.234,56",
+      "status": "ERROR",
+      "detail": "locator.fill: Timeout 8000ms exceeded."
+    },
+    {
+      "group": "form",
+      "level": "extra",
+      "name": "Rejeita valor ambíguo 1,500 em vez de gravar 1,50 em silêncio",
+      "status": "ERROR",
+      "detail": "locator.fill: Timeout 8000ms exceeded."
+    },
+    {
+      "group": "form",
+      "level": "extra",
+      "name": "Rejeita notação científica 1e3",
+      "status": "ERROR",
+      "detail": "locator.fill: Timeout 8000ms exceeded."
+    },
+    {
+      "group": "a11y",
+      "level": "required",
+      "name": "Botão excluir com alvo >= 24x24 CSS px (ou espaçamento equivalente)",
+      "status": "FAIL",
+      "detail": "{\"w\":16,\"h\":16,\"ext\":false}"
+    },
+    {
+      "group": "a11y",
+      "level": "required",
+      "name": "Botão excluir tem nome acessível que identifica o item",
+      "status": "FAIL",
+      "detail": "x"
+    },
+    {
+      "group": "a11y",
+      "level": "extra",
+      "name": "Sem rolagem horizontal em 320 px",
+      "status": "FAIL"
+    },
+    {
+      "group": "a11y",
+      "level": "extra",
+      "name": "Total com números tabulares",
+      "status": "FAIL"
+    },
+    {
+      "group": "a11y",
+      "level": "extra",
+      "name": "Foco não fica encoberto pela barra fixa (último botão)",
+      "status": "PASS"
+    },
+    {
+      "group": "integrity",
+      "level": "critical",
+      "name": "Nenhum erro de JavaScript na página durante todos os fluxos",
+      "status": "PASS"
+    }
+  ]
+}

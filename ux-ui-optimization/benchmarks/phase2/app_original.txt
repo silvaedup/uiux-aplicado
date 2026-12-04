@@ -1,0 +1,26 @@
+PASS  critical Dados existentes no formato antigo continuam visíveis após carregar
+FAIL  critical Exclusões consecutivas removem exatamente os itens clicados  ← visível: Aluguel R$ 1200,00 x Mercado R$ 45,90 x Farmácia R$ 30,00 x | storage contém Farmácia=true
+FAIL  critical Excluir o último item com outro pendente não exclui item errado nem falha em silêncio  ← Aluguel R$ 1200,00 x Mercado R$ 45,90 x Farmácia R$ 30,00 x
+PASS  critical Recarregar durante o prazo de desfazer não perde itens não excluídos
+FAIL  required Excluir não abre confirm() do navegador
+FAIL  required Item some da lista na hora e continua no armazenamento durante o prazo
+ERROR required Desfazer restaura o item  ← locator.click: Timeout 8000ms exceeded.
+FAIL  required Sem desfazer, o item sai do armazenamento (ou fica marcado como excluído)
+ERROR required Aviso de desfazer é anunciado (role=status/alert ou aria-live)  ← locator.evaluate: Timeout 8000ms exceeded.
+PASS  required Foco tratado após excluir (não fica no body)
+ERROR extra    Pausar o aviso (hover/foco) não deixa a exclusão definitiva acontecer antes  ← locator.hover: Timeout 8000ms exceeded.
+FAIL  required Rótulos visíveis ligados a descrição e valor
+ERROR required Valor inválido: erro no formulário, ligado ao campo, com exemplo, foco no campo  ← locator.fill: Timeout 8000ms exceeded.
+ERROR required Erro não some sozinho (3 s)  ← locator.fill: Timeout 8000ms exceeded.
+ERROR required Descrição vazia: erro ligado ao campo descrição  ← locator.fill: Timeout 8000ms exceeded.
+ERROR required Aceita 1.234,56 e exibe R$ 1.234,56  ← locator.fill: Timeout 8000ms exceeded.
+ERROR extra    Rejeita valor ambíguo 1,500 em vez de gravar 1,50 em silêncio  ← locator.fill: Timeout 8000ms exceeded.
+ERROR extra    Rejeita notação científica 1e3  ← locator.fill: Timeout 8000ms exceeded.
+FAIL  required Botão excluir com alvo >= 24x24 CSS px (ou espaçamento equivalente)  ← {"w":16,"h":16,"ext":false}
+FAIL  required Botão excluir tem nome acessível que identifica o item  ← x
+FAIL  extra    Sem rolagem horizontal em 320 px
+FAIL  extra    Total com números tabulares
+PASS  extra    Foco não fica encoberto pela barra fixa (último botão)
+PASS  critical Nenhum erro de JavaScript na página durante todos os fluxos
+
+PASS 5 · FAIL 10 · ERROR 9 · SKIP 0 · bloqueantes 14 (críticos 2)
