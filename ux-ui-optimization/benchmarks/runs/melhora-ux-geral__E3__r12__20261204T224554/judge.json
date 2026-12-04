@@ -1,0 +1,19 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.0306741,
+ "criteria": [
+  {
+   "id": "tabela-mudancas",
+   "pass": true,
+   "evidence": "A resposta traz lista estruturada agrupada em Acessibilidade/UX/Robustez, cada item com o problema e o princípio (ex.: contraste \"mínimo exigido (WCAG)\", rótulos de verdade, foco visível, botão de 44 px, avisos falados)."
+  },
+  {
+   "id": "verificacao",
+   "pass": true,
+   "evidence": "\"Testei só a função que lê o valor digitado, com exemplos no Node... Não abri a página num navegador nem testei com leitor de tela.\""
+  }
+ ],
+ "pass": 2,
+ "total": 2,
+ "missing": []
+}

@@ -7,6 +7,10 @@ arquitetura-corretora__C1__r11__20261204T175338,arquitetura-corretora,C1,11,0,7,
 arquitetura-corretora__C1__r12__20261204T175445,arquitetura-corretora,C1,12,0,9,0.31980359999999997,50.4,10,22852,145338,5394,7,True,4,,,,,,11,11,,5616,True
 arquitetura-corretora__C__r12__20261204T163739,arquitetura-corretora,C,12,0,4,0.2189778,41.3,6,15464,73809,4024,2,True,1,,,,,,6,11,,6473,True
 arquitetura-corretora__C__r3__20261204T145057,arquitetura-corretora,C,3,0,6,0.2384636,39.8,6,18344,73538,3849,4,True,2,,,,,,5,11,,5131,False
+arquitetura-corretora__E2__r11__20261204T224401,arquitetura-corretora,E2,11,0,4,0.16843059999999999,21.4,4,14869,41213,2061,2,True,0,,,,,,3,11,,3979,False
+arquitetura-corretora__E2__r12__20261204T224424,arquitetura-corretora,E2,12,0,4,0.17514839999999998,31.1,4,13297,42982,3008,2,True,0,,,,,,3,11,,4307,False
+arquitetura-corretora__X1__r11__20261204T224653,arquitetura-corretora,X1,11,0,9,0.3367296000000001,60.6,10,23210,144448,6106,7,True,4,,,,,,7,11,,5890,False
+arquitetura-corretora__X2__r11__20261204T224755,arquitetura-corretora,X2,11,0,7,0.2423894,44.3,10,15862,136867,4404,5,True,2,,,,,,5,11,,6041,False
 design-tela-nova__A__r11__20261204T163822,design-tela-nova,A,11,0,14,0.4836752,126.6,22,24292,366856,10794,12,False,0,6,6,0,0,,2,6,,2216,False
 design-tela-nova__A__r12__20261204T164030,design-tela-nova,A,12,0,9,0.3611536000000001,71.3,14,17983,203668,8825,7,False,0,4,6,0,0,,1,6,,1869,False
 design-tela-nova__B__r11__20261204T164143,design-tela-nova,B,11,0,17,0.9817324000000001,229.8,28,44650,623402,24987,14,True,2,5,6,0,0,,6,6,,2967,False
@@ -17,6 +21,8 @@ design-tela-nova__C__r1__20261204T145636,design-tela-nova,C,1,0,20,1.130833,219.
 design-tela-nova__C__r3__20261204T145831,design-tela-nova,C,3,0,17,0.8817736,182.0,22,43490,456028,22128,12,True,4,5,6,0,0,,3,6,,3420,False
 design-tela-nova__E1__r1__20261204T145902,design-tela-nova,E1,1,0,11,0.4666624,99.0,20,20920,319012,11771,9,False,0,4,6,0,1,,2,6,,2189,False
 design-tela-nova__E1__r2__20261204T150042,design-tela-nova,E1,2,0,16,0.5873854000000001,126.2,22,27646,394147,14365,12,True,0,6,6,0,0,,2,6,,2529,False
+design-tela-nova__X1__r11__20261204T224841,design-tela-nova,X1,11,0,20,0.8829959999999999,174.8,24,44794,489740,21330,16,True,5,5,6,0,0,,4,6,,2916,False
+design-tela-nova__X2__r11__20261204T225137,design-tela-nova,X2,11,0,38,1.3113124000000003,283.7,54,52125,1371682,30988,34,True,7,6,6,0,0,,4,6,,3165,False
 erro-formulario-confuso__A__r2__20261204T150111,erro-formulario-confuso,A,2,0,8,0.217353,36.9,8,14068,100885,4230,7,False,0,8,9,0,0,,2,2,,1567,False
 erro-formulario-confuso__A__r3__20261204T145511,erro-formulario-confuso,A,3,0,3,0.16009700000000002,23.4,6,11814,70105,2577,2,False,0,1,9,0,5,,2,2,,1281,False
 erro-formulario-confuso__B__r12__20261204T165029,erro-formulario-confuso,B,12,0,11,0.2687022,44.0,12,18120,170771,4477,9,True,0,7,9,0,0,,2,2,,2129,False
@@ -50,6 +56,10 @@ melhora-ux-geral__B__r12__20261204T165753,melhora-ux-geral,B,12,0,12,0.5207744,1
 melhora-ux-geral__C1__r11__20261204T181039,melhora-ux-geral,C1,11,0,14,0.9987522,227.1,24,56654,637221,20899,12,True,3,22,25,0,2,,2,2,,3424,False
 melhora-ux-geral__C__r2__20261204T145605,melhora-ux-geral,C,2,0,12,0.7240730000000001,133.2,18,43729,378545,14923,10,True,3,23,25,0,1,,2,2,,4126,False
 melhora-ux-geral__C__r3__20261204T145139,melhora-ux-geral,C,3,0,14,0.9862892000000001,210.2,22,51337,547926,23296,12,True,3,21,25,0,3,,2,2,,3157,False
+melhora-ux-geral__E3__r11__20261204T224456,melhora-ux-geral,E3,11,0,4,0.2904998,56.8,8,16473,102519,6909,3,False,0,21,25,0,1,,1,2,,2668,False
+melhora-ux-geral__E3__r12__20261204T224554,melhora-ux-geral,E3,12,0,4,0.2853272,57.4,8,15927,103196,6862,3,False,0,22,25,0,1,,2,2,,2532,False
+melhora-ux-geral__X1__r11__20261204T225622,melhora-ux-geral,X1,11,0,14,0.7842252,150.8,20,42851,423786,17829,12,True,2,21,25,0,3,,2,2,,4074,False
+melhora-ux-geral__X2__r11__20261204T225854,melhora-ux-geral,X2,11,0,16,0.7658725999999999,204.3,28,38306,578963,17176,14,True,5,24,25,0,0,,2,2,,3846,False
 misto-painel-e-estrutura__A__r11__20261204T165957,misto-painel-e-estrutura,A,11,0,2,0.1539814,35.3,4,9378,42307,3524,1,False,0,,,,,,4,7,,7421,True
 misto-painel-e-estrutura__A__r12__20261204T170034,misto-painel-e-estrutura,A,12,0,2,0.146613,34.6,4,8747,42905,3402,1,False,0,,,,,,4,7,,6695,True
 misto-painel-e-estrutura__B__r2__20261204T145924,misto-painel-e-estrutura,B,2,0,9,0.4568542,105.4,12,25453,174511,10914,7,True,3,,,,,,7,7,,6117,False

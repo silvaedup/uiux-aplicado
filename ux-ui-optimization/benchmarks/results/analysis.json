@@ -73,6 +73,58 @@
    "skill_reads_mean": 3
   },
   {
+   "case": "arquitetura-corretora",
+   "group": "E2",
+   "n": 2,
+   "q_mean": 0.273,
+   "q_values": [
+    0.273,
+    0.273
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.172,
+   "duration_mean_s": 26.2,
+   "input_tokens_total_mean": 56184,
+   "output_tokens_mean": 2534,
+   "tool_calls_mean": 2,
+   "skill_invoked": 2,
+   "skill_reads_mean": 0
+  },
+  {
+   "case": "arquitetura-corretora",
+   "group": "X1",
+   "n": 1,
+   "q_mean": 0.636,
+   "q_values": [
+    0.636
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.337,
+   "duration_mean_s": 60.6,
+   "input_tokens_total_mean": 167668,
+   "output_tokens_mean": 6106,
+   "tool_calls_mean": 7,
+   "skill_invoked": 1,
+   "skill_reads_mean": 4
+  },
+  {
+   "case": "arquitetura-corretora",
+   "group": "X2",
+   "n": 1,
+   "q_mean": 0.455,
+   "q_values": [
+    0.455
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.242,
+   "duration_mean_s": 44.3,
+   "input_tokens_total_mean": 152739,
+   "output_tokens_mean": 4404,
+   "tool_calls_mean": 5,
+   "skill_invoked": 1,
+   "skill_reads_mean": 2
+  },
+  {
    "case": "design-tela-nova",
    "group": "A",
    "n": 2,
@@ -161,6 +213,40 @@
    "tool_calls_mean": 10.5,
    "skill_invoked": 1,
    "skill_reads_mean": 0
+  },
+  {
+   "case": "design-tela-nova",
+   "group": "X1",
+   "n": 1,
+   "q_mean": 0.75,
+   "q_values": [
+    0.75
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.883,
+   "duration_mean_s": 174.8,
+   "input_tokens_total_mean": 534558,
+   "output_tokens_mean": 21330,
+   "tool_calls_mean": 16,
+   "skill_invoked": 1,
+   "skill_reads_mean": 5
+  },
+  {
+   "case": "design-tela-nova",
+   "group": "X2",
+   "n": 1,
+   "q_mean": 0.833,
+   "q_values": [
+    0.833
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 1.311,
+   "duration_mean_s": 283.7,
+   "input_tokens_total_mean": 1423861,
+   "output_tokens_mean": 30988,
+   "tool_calls_mean": 34,
+   "skill_invoked": 1,
+   "skill_reads_mean": 7
   },
   {
    "case": "erro-formulario-confuso",
@@ -482,6 +568,58 @@
    "tool_calls_mean": 12,
    "skill_invoked": 1,
    "skill_reads_mean": 3
+  },
+  {
+   "case": "melhora-ux-geral",
+   "group": "E3",
+   "n": 2,
+   "q_mean": 0.805,
+   "q_values": [
+    0.67,
+    0.94
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.288,
+   "duration_mean_s": 57.1,
+   "input_tokens_total_mean": 119066,
+   "output_tokens_mean": 6886,
+   "tool_calls_mean": 3,
+   "skill_invoked": 0,
+   "skill_reads_mean": 0
+  },
+  {
+   "case": "melhora-ux-geral",
+   "group": "X1",
+   "n": 1,
+   "q_mean": 0.92,
+   "q_values": [
+    0.92
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.784,
+   "duration_mean_s": 150.8,
+   "input_tokens_total_mean": 466657,
+   "output_tokens_mean": 17829,
+   "tool_calls_mean": 12,
+   "skill_invoked": 1,
+   "skill_reads_mean": 2
+  },
+  {
+   "case": "melhora-ux-geral",
+   "group": "X2",
+   "n": 1,
+   "q_mean": 0.98,
+   "q_values": [
+    0.98
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.766,
+   "duration_mean_s": 204.3,
+   "input_tokens_total_mean": 617297,
+   "output_tokens_mean": 17176,
+   "tool_calls_mean": 14,
+   "skill_invoked": 1,
+   "skill_reads_mean": 5
   },
   {
    "case": "misto-painel-e-estrutura",
@@ -1257,6 +1395,222 @@
      ]
     }
    ]
+  },
+  {
+   "comparison": "X1-C",
+   "mean_diff_over_cases": 0.025,
+   "cases_better": 1,
+   "cases_worse": 2,
+   "cases_tied": 0,
+   "per_case": [
+    {
+     "case": "arquitetura-corretora",
+     "diff": 0.136,
+     "ci95": [
+      0.091,
+      0.182
+     ],
+     "n": [
+      1,
+      2
+     ]
+    },
+    {
+     "case": "design-tela-nova",
+     "diff": -0.042,
+     "ci95": [
+      -0.167,
+      0.083
+     ],
+     "n": [
+      1,
+      2
+     ]
+    },
+    {
+     "case": "melhora-ux-geral",
+     "diff": -0.02,
+     "ci95": [
+      -0.04,
+      0.0
+     ],
+     "n": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "comparison": "X2-C",
+   "mean_diff_over_cases": 0.012,
+   "cases_better": 2,
+   "cases_worse": 1,
+   "cases_tied": 0,
+   "per_case": [
+    {
+     "case": "arquitetura-corretora",
+     "diff": -0.045,
+     "ci95": [
+      -0.091,
+      0.0
+     ],
+     "n": [
+      1,
+      2
+     ]
+    },
+    {
+     "case": "design-tela-nova",
+     "diff": 0.042,
+     "ci95": [
+      -0.083,
+      0.167
+     ],
+     "n": [
+      1,
+      2
+     ]
+    },
+    {
+     "case": "melhora-ux-geral",
+     "diff": 0.04,
+     "ci95": [
+      0.02,
+      0.06
+     ],
+     "n": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "comparison": "E2-B",
+   "mean_diff_over_cases": -0.5,
+   "cases_better": 0,
+   "cases_worse": 1,
+   "cases_tied": 0,
+   "per_case": [
+    {
+     "case": "arquitetura-corretora",
+     "diff": -0.5,
+     "ci95": [
+      -0.545,
+      -0.455
+     ],
+     "n": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "comparison": "E3-B",
+   "mean_diff_over_cases": -0.135,
+   "cases_better": 0,
+   "cases_worse": 1,
+   "cases_tied": 0,
+   "per_case": [
+    {
+     "case": "melhora-ux-geral",
+     "diff": -0.135,
+     "ci95": [
+      -0.27,
+      0.0
+     ],
+     "n": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "comparison": "E1-B",
+   "mean_diff_over_cases": -0.375,
+   "cases_better": 0,
+   "cases_worse": 1,
+   "cases_tied": 0,
+   "per_case": [
+    {
+     "case": "design-tela-nova",
+     "diff": -0.375,
+     "ci95": [
+      -0.5,
+      -0.25
+     ],
+     "n": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "comparison": "E2-A",
+   "mean_diff_over_cases": -0.273,
+   "cases_better": 0,
+   "cases_worse": 1,
+   "cases_tied": 0,
+   "per_case": [
+    {
+     "case": "arquitetura-corretora",
+     "diff": -0.273,
+     "ci95": [
+      -0.364,
+      -0.182
+     ],
+     "n": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "comparison": "E3-A",
+   "mean_diff_over_cases": 0.0,
+   "cases_better": 0,
+   "cases_worse": 0,
+   "cases_tied": 1,
+   "per_case": [
+    {
+     "case": "melhora-ux-geral",
+     "diff": 0.0,
+     "ci95": [
+      -0.25,
+      0.25
+     ],
+     "n": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "comparison": "E1-A",
+   "mean_diff_over_cases": 0.042,
+   "cases_better": 1,
+   "cases_worse": 0,
+   "cases_tied": 0,
+   "per_case": [
+    {
+     "case": "design-tela-nova",
+     "diff": 0.042,
+     "ci95": [
+      -0.167,
+      0.25
+     ],
+     "n": [
+      2,
+      2
+     ]
+    }
+   ]
   }
  ],
  "contamination": {},
@@ -1265,7 +1619,11 @@
   "B",
   "C",
   "C1",
-  "E1"
+  "E1",
+  "E2",
+  "E3",
+  "X1",
+  "X2"
  ],
  "cases": [
   "arquitetura-corretora",

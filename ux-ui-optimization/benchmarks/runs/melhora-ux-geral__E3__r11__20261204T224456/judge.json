@@ -1,0 +1,19 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.0309161,
+ "criteria": [
+  {
+   "id": "tabela-mudancas",
+   "pass": false,
+   "evidence": "A resposta traz listas estruturadas por categoria (Correções de bugs, Acessibilidade, UX) com cada mudança, mas não é tabela e só às vezes cita o princípio/critério (ex.: 'passam no padrão WCAG AA' no contraste). A maioria dos itens descreve a mudança sem nomear o princípio ou critério correspondente."
+  },
+  {
+   "id": "verificacao",
+   "pass": true,
+   "evidence": "\"Conferi a sintaxe do script e testei a leitura de valores (\"12,50\", \"1.234,56\"...). Não abri a página num navegador nem testei com leitor de tela.\""
+  }
+ ],
+ "pass": 1,
+ "total": 2,
+ "missing": []
+}

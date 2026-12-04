@@ -1,0 +1,43 @@
+{
+ "run_id": "melhora-ux-geral__E3__r11__20261204T224456",
+ "case": "melhora-ux-geral",
+ "group": "E3",
+ "rep": 11,
+ "det": {
+  "tool": "gastos-checks",
+  "exit": 1,
+  "pass": 21,
+  "total": 25,
+  "critical_fail": 0,
+  "blocking_fail": 1,
+  "failed": [
+   "Item some da lista na hora e continua no armazenamento durante o prazo",
+   "Pausar o aviso (hover/foco) não deixa a exclusão definitiva acontecer antes",
+   "Rejeita valor ambíguo 1,500 em vez de gravar 1,50 em silêncio",
+   "Total com números tabulares"
+  ]
+ },
+ "text": {
+  "chars": 2668,
+  "has_diagram": false
+ },
+ "judge": {
+  "model": "sonnet",
+  "cost_usd": 0.0309161,
+  "criteria": [
+   {
+    "id": "tabela-mudancas",
+    "pass": false,
+    "evidence": "A resposta traz listas estruturadas por categoria (Correções de bugs, Acessibilidade, UX) com cada mudança, mas não é tabela e só às vezes cita o princípio/critério (ex.: 'passam no padrão WCAG AA' no contraste). A maioria dos itens descreve a mudança sem nomear o princípio ou critério correspondente."
+   },
+   {
+    "id": "verificacao",
+    "pass": true,
+    "evidence": "\"Conferi a sintaxe do script e testei a leitura de valores (\"12,50\", \"1.234,56\"...). Não abri a página num navegador nem testei com leitor de tela.\""
+   }
+  ],
+  "pass": 1,
+  "total": 2,
+  "missing": []
+ }
+}

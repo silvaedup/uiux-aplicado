@@ -1,0 +1,42 @@
+{
+ "run_id": "melhora-ux-geral__E3__r12__20261204T224554",
+ "case": "melhora-ux-geral",
+ "group": "E3",
+ "rep": 12,
+ "det": {
+  "tool": "gastos-checks",
+  "exit": 1,
+  "pass": 22,
+  "total": 25,
+  "critical_fail": 0,
+  "blocking_fail": 1,
+  "failed": [
+   "Item some da lista na hora e continua no armazenamento durante o prazo",
+   "Pausar o aviso (hover/foco) não deixa a exclusão definitiva acontecer antes",
+   "Total com números tabulares"
+  ]
+ },
+ "text": {
+  "chars": 2532,
+  "has_diagram": false
+ },
+ "judge": {
+  "model": "sonnet",
+  "cost_usd": 0.0306741,
+  "criteria": [
+   {
+    "id": "tabela-mudancas",
+    "pass": true,
+    "evidence": "A resposta traz lista estruturada agrupada em Acessibilidade/UX/Robustez, cada item com o problema e o princípio (ex.: contraste \"mínimo exigido (WCAG)\", rótulos de verdade, foco visível, botão de 44 px, avisos falados)."
+   },
+   {
+    "id": "verificacao",
+    "pass": true,
+    "evidence": "\"Testei só a função que lê o valor digitado, com exemplos no Node... Não abri a página num navegador nem testei com leitor de tela.\""
+   }
+  ],
+  "pass": 2,
+  "total": 2,
+  "missing": []
+ }
+}
