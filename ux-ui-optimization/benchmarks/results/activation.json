@@ -12,7 +12,8 @@
   ],
   "routing_hits": 0,
   "routing_total": 1,
-  "cost_usd": 0.1603074
+  "cost_usd": 0.1603074,
+  "skill_version": "2.0.0"
  },
  {
   "id": "pos-02",
@@ -29,7 +30,8 @@
   ],
   "routing_hits": 0,
   "routing_total": 1,
-  "cost_usd": 0.179519
+  "cost_usd": 0.179519,
+  "skill_version": "1.x"
  },
  {
   "id": "neg-05",
@@ -42,7 +44,8 @@
   "expected_refs": [],
   "routing_hits": 0,
   "routing_total": 0,
-  "cost_usd": 0.0606208
+  "cost_usd": 0.0606208,
+  "skill_version": "1.x"
  },
  {
   "id": "pos-04",
@@ -59,7 +62,8 @@
   ],
   "routing_hits": 0,
   "routing_total": 1,
-  "cost_usd": 0.1426304
+  "cost_usd": 0.1426304,
+  "skill_version": "1.x"
  },
  {
   "id": "neg-06",
@@ -72,7 +76,8 @@
   "expected_refs": [],
   "routing_hits": 0,
   "routing_total": 0,
-  "cost_usd": 0.0769248
+  "cost_usd": 0.0769248,
+  "skill_version": "1.x"
  },
  {
   "id": "neg-04",
@@ -85,7 +90,8 @@
   "expected_refs": [],
   "routing_hits": 0,
   "routing_total": 0,
-  "cost_usd": 0.0621248
+  "cost_usd": 0.0621248,
+  "skill_version": "1.x"
  },
  {
   "id": "pos-11",
@@ -100,7 +106,8 @@
   ],
   "routing_hits": 0,
   "routing_total": 1,
-  "cost_usd": 0.1441676
+  "cost_usd": 0.1441676,
+  "skill_version": "2.0.0"
  },
  {
   "id": "neg-01",
@@ -113,7 +120,8 @@
   "expected_refs": [],
   "routing_hits": 0,
   "routing_total": 0,
-  "cost_usd": 0.0741168
+  "cost_usd": 0.0741168,
+  "skill_version": "2.0.0"
  },
  {
   "id": "neg-07",
@@ -126,7 +134,8 @@
   "expected_refs": [],
   "routing_hits": 0,
   "routing_total": 0,
-  "cost_usd": 0.0686768
+  "cost_usd": 0.0686768,
+  "skill_version": "2.0.0"
  },
  {
   "id": "neg-06",
@@ -139,7 +148,8 @@
   "expected_refs": [],
   "routing_hits": 0,
   "routing_total": 0,
-  "cost_usd": 0.0739534
+  "cost_usd": 0.0739534,
+  "skill_version": "1.x"
  },
  {
   "id": "pos-02",
@@ -156,7 +166,8 @@
   ],
   "routing_hits": 1,
   "routing_total": 1,
-  "cost_usd": 0.1766254
+  "cost_usd": 0.1766254,
+  "skill_version": "2.0.0"
  },
  {
   "id": "pos-03",
@@ -173,7 +184,8 @@
   ],
   "routing_hits": 1,
   "routing_total": 1,
-  "cost_usd": 0.3232238
+  "cost_usd": 0.3232238,
+  "skill_version": "2.0.0"
  },
  {
   "id": "pos-04",
@@ -190,7 +202,8 @@
   ],
   "routing_hits": 0,
   "routing_total": 1,
-  "cost_usd": 0.1362758
+  "cost_usd": 0.1362758,
+  "skill_version": "1.x"
  },
  {
   "id": "pos-06",
@@ -205,7 +218,8 @@
   ],
   "routing_hits": 0,
   "routing_total": 1,
-  "cost_usd": 0.0856248
+  "cost_usd": 0.0856248,
+  "skill_version": "2.0.0"
  },
  {
   "id": "pos-07",
@@ -222,7 +236,8 @@
   ],
   "routing_hits": 1,
   "routing_total": 1,
-  "cost_usd": 0.2037928
+  "cost_usd": 0.2037928,
+  "skill_version": "2.0.0"
  },
  {
   "id": "neg-04",
@@ -235,7 +250,8 @@
   "expected_refs": [],
   "routing_hits": 0,
   "routing_total": 0,
-  "cost_usd": 0.05701439999999999
+  "cost_usd": 0.05701439999999999,
+  "skill_version": "1.x"
  },
  {
   "id": "pos-01",
@@ -253,7 +269,8 @@
   ],
   "routing_hits": 0,
   "routing_total": 2,
-  "cost_usd": 0.16076400000000002
+  "cost_usd": 0.16076400000000002,
+  "skill_version": "1.x"
  },
  {
   "id": "pos-12",
@@ -268,7 +285,8 @@
   ],
   "routing_hits": 0,
   "routing_total": 1,
-  "cost_usd": 0.1274604
+  "cost_usd": 0.1274604,
+  "skill_version": "2.0.0"
  },
  {
   "id": "neg-03",
@@ -281,7 +299,8 @@
   "expected_refs": [],
   "routing_hits": 0,
   "routing_total": 0,
-  "cost_usd": 0.0997528
+  "cost_usd": 0.0997528,
+  "skill_version": "1.x"
  },
  {
   "id": "neg-02",
@@ -294,7 +313,8 @@
   "expected_refs": [],
   "routing_hits": 0,
   "routing_total": 0,
-  "cost_usd": 0.0917968
+  "cost_usd": 0.0917968,
+  "skill_version": "2.0.0"
  },
  {
   "id": "neg-06",
@@ -307,7 +327,8 @@
   "expected_refs": [],
   "routing_hits": 0,
   "routing_total": 0,
-  "cost_usd": 0.0737854
+  "cost_usd": 0.0737854,
+  "skill_version": "2.0.0"
  },
  {
   "id": "pos-05",
@@ -324,7 +345,8 @@
   ],
   "routing_hits": 1,
   "routing_total": 1,
-  "cost_usd": 0.1807108
+  "cost_usd": 0.1807108,
+  "skill_version": "2.0.0"
  },
  {
   "id": "pos-09",
@@ -340,7 +362,8 @@
   ],
   "routing_hits": 0,
   "routing_total": 2,
-  "cost_usd": 0.148926
+  "cost_usd": 0.148926,
+  "skill_version": "1.x"
  },
  {
   "id": "pos-04",
@@ -355,7 +378,8 @@
   ],
   "routing_hits": 0,
   "routing_total": 1,
-  "cost_usd": 0.1216758
+  "cost_usd": 0.1216758,
+  "skill_version": "2.0.0"
  },
  {
   "id": "pos-09",
@@ -371,7 +395,8 @@
   ],
   "routing_hits": 0,
   "routing_total": 2,
-  "cost_usd": 0.1209706
+  "cost_usd": 0.1209706,
+  "skill_version": "1.x"
  },
  {
   "id": "pos-05",
@@ -388,7 +413,8 @@
   ],
   "routing_hits": 0,
   "routing_total": 1,
-  "cost_usd": 0.1757964
+  "cost_usd": 0.1757964,
+  "skill_version": "1.x"
  },
  {
   "id": "pos-12",
@@ -405,7 +431,8 @@
   ],
   "routing_hits": 0,
   "routing_total": 1,
-  "cost_usd": 0.16687259999999998
+  "cost_usd": 0.16687259999999998,
+  "skill_version": "1.x"
  },
  {
   "id": "pos-05",
@@ -423,7 +450,8 @@
   ],
   "routing_hits": 1,
   "routing_total": 1,
-  "cost_usd": 0.2244586
+  "cost_usd": 0.2244586,
+  "skill_version": "2.0.0"
  },
  {
   "id": "neg-07",
@@ -436,7 +464,8 @@
   "expected_refs": [],
   "routing_hits": 0,
   "routing_total": 0,
-  "cost_usd": 0.0651124
+  "cost_usd": 0.0651124,
+  "skill_version": "1.x"
  },
  {
   "id": "pos-08",
@@ -451,7 +480,8 @@
   ],
   "routing_hits": 0,
   "routing_total": 1,
-  "cost_usd": 0.1501126
+  "cost_usd": 0.1501126,
+  "skill_version": "2.0.0"
  },
  {
   "id": "neg-05",
@@ -464,7 +494,8 @@
   "expected_refs": [],
   "routing_hits": 0,
   "routing_total": 0,
-  "cost_usd": 0.0571528
+  "cost_usd": 0.0571528,
+  "skill_version": "1.x"
  },
  {
   "id": "neg-02",
@@ -477,7 +508,8 @@
   "expected_refs": [],
   "routing_hits": 0,
   "routing_total": 0,
-  "cost_usd": 0.0800734
+  "cost_usd": 0.0800734,
+  "skill_version": "1.x"
  },
  {
   "id": "pos-09",
@@ -493,7 +525,8 @@
   ],
   "routing_hits": 0,
   "routing_total": 2,
-  "cost_usd": 0.15992420000000002
+  "cost_usd": 0.15992420000000002,
+  "skill_version": "2.0.0"
  },
  {
   "id": "pos-03",
@@ -508,7 +541,8 @@
   ],
   "routing_hits": 0,
   "routing_total": 1,
-  "cost_usd": 0.05879379999999999
+  "cost_usd": 0.05879379999999999,
+  "skill_version": "1.x"
  },
  {
   "id": "neg-01",
@@ -521,7 +555,8 @@
   "expected_refs": [],
   "routing_hits": 0,
   "routing_total": 0,
-  "cost_usd": 0.083129
+  "cost_usd": 0.083129,
+  "skill_version": "1.x"
  },
  {
   "id": "pos-08",
@@ -538,7 +573,8 @@
   ],
   "routing_hits": 0,
   "routing_total": 1,
-  "cost_usd": 0.184458
+  "cost_usd": 0.184458,
+  "skill_version": "1.x"
  },
  {
   "id": "neg-04",
@@ -551,7 +587,8 @@
   "expected_refs": [],
   "routing_hits": 0,
   "routing_total": 0,
-  "cost_usd": 0.0620368
+  "cost_usd": 0.0620368,
+  "skill_version": "2.0.1"
  },
  {
   "id": "neg-02",
@@ -564,7 +601,8 @@
   "expected_refs": [],
   "routing_hits": 0,
   "routing_total": 0,
-  "cost_usd": 0.09710479999999999
+  "cost_usd": 0.09710479999999999,
+  "skill_version": "1.x"
  },
  {
   "id": "pos-08",
@@ -581,7 +619,8 @@
   ],
   "routing_hits": 0,
   "routing_total": 1,
-  "cost_usd": 0.1680934
+  "cost_usd": 0.1680934,
+  "skill_version": "1.x"
  },
  {
   "id": "pos-07",
@@ -596,7 +635,8 @@
   ],
   "routing_hits": 0,
   "routing_total": 1,
-  "cost_usd": 0.10007760000000002
+  "cost_usd": 0.10007760000000002,
+  "skill_version": "1.x"
  },
  {
   "id": "pos-05",
@@ -613,7 +653,8 @@
   ],
   "routing_hits": 0,
   "routing_total": 1,
-  "cost_usd": 0.1962366
+  "cost_usd": 0.1962366,
+  "skill_version": "1.x"
  },
  {
   "id": "neg-07",
@@ -626,7 +667,8 @@
   "expected_refs": [],
   "routing_hits": 0,
   "routing_total": 0,
-  "cost_usd": 0.0696368
+  "cost_usd": 0.0696368,
+  "skill_version": "2.0.1"
  },
  {
   "id": "pos-12",
@@ -643,7 +685,8 @@
   ],
   "routing_hits": 0,
   "routing_total": 1,
-  "cost_usd": 0.1580742
+  "cost_usd": 0.1580742,
+  "skill_version": "1.x"
  },
  {
   "id": "pos-11",
@@ -660,7 +703,8 @@
   ],
   "routing_hits": 0,
   "routing_total": 1,
-  "cost_usd": 0.1959222
+  "cost_usd": 0.1959222,
+  "skill_version": "1.x"
  },
  {
   "id": "neg-03",
@@ -673,7 +717,8 @@
   "expected_refs": [],
   "routing_hits": 0,
   "routing_total": 0,
-  "cost_usd": 0.0990848
+  "cost_usd": 0.0990848,
+  "skill_version": "2.0.1"
  },
  {
   "id": "pos-01",
@@ -691,7 +736,8 @@
   ],
   "routing_hits": 1,
   "routing_total": 2,
-  "cost_usd": 0.18869560000000002
+  "cost_usd": 0.18869560000000002,
+  "skill_version": "2.0.1"
  },
  {
   "id": "neg-02",
@@ -704,7 +750,8 @@
   "expected_refs": [],
   "routing_hits": 0,
   "routing_total": 0,
-  "cost_usd": 0.0879454
+  "cost_usd": 0.0879454,
+  "skill_version": "2.0.1"
  },
  {
   "id": "pos-08",
@@ -721,7 +768,8 @@
   ],
   "routing_hits": 1,
   "routing_total": 1,
-  "cost_usd": 0.17360040000000002
+  "cost_usd": 0.17360040000000002,
+  "skill_version": "2.0.1"
  },
  {
   "id": "neg-03",
@@ -734,7 +782,8 @@
   "expected_refs": [],
   "routing_hits": 0,
   "routing_total": 0,
-  "cost_usd": 0.0957846
+  "cost_usd": 0.0957846,
+  "skill_version": "2.0.1"
  },
  {
   "id": "pos-02",
@@ -751,7 +800,8 @@
   ],
   "routing_hits": 0,
   "routing_total": 1,
-  "cost_usd": 0.1774292
+  "cost_usd": 0.1774292,
+  "skill_version": "1.x"
  },
  {
   "id": "pos-02",
@@ -766,7 +816,8 @@
   ],
   "routing_hits": 0,
   "routing_total": 1,
-  "cost_usd": 0.138395
+  "cost_usd": 0.138395,
+  "skill_version": "2.0.1"
  },
  {
   "id": "pos-03",
@@ -781,7 +832,8 @@
   ],
   "routing_hits": 0,
   "routing_total": 1,
-  "cost_usd": 0.253624
+  "cost_usd": 0.253624,
+  "skill_version": "1.x"
  },
  {
   "id": "neg-05",
@@ -794,7 +846,8 @@
   "expected_refs": [],
   "routing_hits": 0,
   "routing_total": 0,
-  "cost_usd": 0.0611728
+  "cost_usd": 0.0611728,
+  "skill_version": "2.0.1"
  },
  {
   "id": "pos-07",
@@ -811,7 +864,8 @@
   ],
   "routing_hits": 1,
   "routing_total": 1,
-  "cost_usd": 0.2288468
+  "cost_usd": 0.2288468,
+  "skill_version": "2.0.1"
  },
  {
   "id": "pos-01",
@@ -829,7 +883,8 @@
   ],
   "routing_hits": 0,
   "routing_total": 2,
-  "cost_usd": 0.1547348
+  "cost_usd": 0.1547348,
+  "skill_version": "1.x"
  },
  {
   "id": "pos-10",
@@ -844,7 +899,8 @@
   ],
   "routing_hits": 0,
   "routing_total": 1,
-  "cost_usd": 0.1167908
+  "cost_usd": 0.1167908,
+  "skill_version": "1.x"
  },
  {
   "id": "pos-06",
@@ -861,7 +917,8 @@
   ],
   "routing_hits": 0,
   "routing_total": 1,
-  "cost_usd": 0.15472740000000001
+  "cost_usd": 0.15472740000000001,
+  "skill_version": "1.x"
  },
  {
   "id": "neg-08",
@@ -874,7 +931,8 @@
   "expected_refs": [],
   "routing_hits": 0,
   "routing_total": 0,
-  "cost_usd": 0.0876928
+  "cost_usd": 0.0876928,
+  "skill_version": "1.x"
  },
  {
   "id": "neg-08",
@@ -887,7 +945,8 @@
   "expected_refs": [],
   "routing_hits": 0,
   "routing_total": 0,
-  "cost_usd": 0.08942560000000001
+  "cost_usd": 0.08942560000000001,
+  "skill_version": "2.0.1"
  },
  {
   "id": "pos-04",
@@ -905,7 +964,8 @@
   ],
   "routing_hits": 1,
   "routing_total": 1,
-  "cost_usd": 0.1855962
+  "cost_usd": 0.1855962,
+  "skill_version": "2.0.1"
  },
  {
   "id": "pos-01",
@@ -924,7 +984,8 @@
   ],
   "routing_hits": 2,
   "routing_total": 2,
-  "cost_usd": 0.22206000000000004
+  "cost_usd": 0.22206000000000004,
+  "skill_version": "2.0.1"
  },
  {
   "id": "neg-03",
@@ -937,7 +998,8 @@
   "expected_refs": [],
   "routing_hits": 0,
   "routing_total": 0,
-  "cost_usd": 0.0932926
+  "cost_usd": 0.0932926,
+  "skill_version": "1.x"
  },
  {
   "id": "pos-11",
@@ -955,7 +1017,8 @@
   ],
   "routing_hits": 1,
   "routing_total": 1,
-  "cost_usd": 0.24044300000000002
+  "cost_usd": 0.24044300000000002,
+  "skill_version": "2.0.1"
  },
  {
   "id": "pos-06",
@@ -972,7 +1035,8 @@
   ],
   "routing_hits": 0,
   "routing_total": 1,
-  "cost_usd": 0.1476618
+  "cost_usd": 0.1476618,
+  "skill_version": "1.x"
  },
  {
   "id": "pos-03",
@@ -990,7 +1054,8 @@
   ],
   "routing_hits": 1,
   "routing_total": 1,
-  "cost_usd": 0.3651542
+  "cost_usd": 0.3651542,
+  "skill_version": "2.0.1"
  },
  {
   "id": "pos-06",
@@ -1005,7 +1070,8 @@
   ],
   "routing_hits": 0,
   "routing_total": 1,
-  "cost_usd": 0.0783886
+  "cost_usd": 0.0783886,
+  "skill_version": "2.0.1"
  },
  {
   "id": "pos-10",
@@ -1022,7 +1088,8 @@
   ],
   "routing_hits": 0,
   "routing_total": 1,
-  "cost_usd": 0.1673556
+  "cost_usd": 0.1673556,
+  "skill_version": "1.x"
  },
  {
   "id": "neg-08",
@@ -1035,7 +1102,8 @@
   "expected_refs": [],
   "routing_hits": 0,
   "routing_total": 0,
-  "cost_usd": 0.0768736
+  "cost_usd": 0.0768736,
+  "skill_version": "1.x"
  },
  {
   "id": "neg-07",
@@ -1048,7 +1116,8 @@
   "expected_refs": [],
   "routing_hits": 0,
   "routing_total": 0,
-  "cost_usd": 0.0640924
+  "cost_usd": 0.0640924,
+  "skill_version": "1.x"
  },
  {
   "id": "pos-07",
@@ -1065,7 +1134,8 @@
   ],
   "routing_hits": 0,
   "routing_total": 1,
-  "cost_usd": 0.11026639999999999
+  "cost_usd": 0.11026639999999999,
+  "skill_version": "1.x"
  },
  {
   "id": "neg-05",
@@ -1078,7 +1148,8 @@
   "expected_refs": [],
   "routing_hits": 0,
   "routing_total": 0,
-  "cost_usd": 0.0568448
+  "cost_usd": 0.0568448,
+  "skill_version": "2.0.1"
  },
  {
   "id": "pos-11",
@@ -1095,7 +1166,8 @@
   ],
   "routing_hits": 0,
   "routing_total": 1,
-  "cost_usd": 0.2122378
+  "cost_usd": 0.2122378,
+  "skill_version": "1.x"
  },
  {
   "id": "neg-06",
@@ -1108,7 +1180,8 @@
   "expected_refs": [],
   "routing_hits": 0,
   "routing_total": 0,
-  "cost_usd": 0.0803368
+  "cost_usd": 0.0803368,
+  "skill_version": "2.0.1"
  },
  {
   "id": "pos-12",
@@ -1126,7 +1199,8 @@
   ],
   "routing_hits": 1,
   "routing_total": 1,
-  "cost_usd": 0.2190386
+  "cost_usd": 0.2190386,
+  "skill_version": "2.0.1"
  },
  {
   "id": "neg-01",
@@ -1139,7 +1213,8 @@
   "expected_refs": [],
   "routing_hits": 0,
   "routing_total": 0,
-  "cost_usd": 0.0707324
+  "cost_usd": 0.0707324,
+  "skill_version": "1.x"
  },
  {
   "id": "neg-01",
@@ -1152,7 +1227,8 @@
   "expected_refs": [],
   "routing_hits": 0,
   "routing_total": 0,
-  "cost_usd": 0.0721244
+  "cost_usd": 0.0721244,
+  "skill_version": "2.0.1"
  },
  {
   "id": "neg-08",
@@ -1165,7 +1241,8 @@
   "expected_refs": [],
   "routing_hits": 0,
   "routing_total": 0,
-  "cost_usd": 0.0891856
+  "cost_usd": 0.0891856,
+  "skill_version": "2.0.1"
  },
  {
   "id": "pos-10",
@@ -1180,7 +1257,8 @@
   ],
   "routing_hits": 0,
   "routing_total": 1,
-  "cost_usd": 0.1380286
+  "cost_usd": 0.1380286,
+  "skill_version": "2.0.1"
  },
  {
   "id": "neg-04",
@@ -1193,7 +1271,8 @@
   "expected_refs": [],
   "routing_hits": 0,
   "routing_total": 0,
-  "cost_usd": 0.0575864
+  "cost_usd": 0.0575864,
+  "skill_version": "2.0.1"
  },
  {
   "id": "pos-09",
@@ -1209,6 +1288,7 @@
   ],
   "routing_hits": 0,
   "routing_total": 2,
-  "cost_usd": 0.1762574
+  "cost_usd": 0.1762574,
+  "skill_version": "2.0.1"
  }
 ]

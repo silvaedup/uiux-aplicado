@@ -6,7 +6,7 @@
  },
  "skill_md_tokens": {
   "B": 2960,
-  "C": 4491
+  "C": 4820
  },
  "references_total_tokens": {
   "B": 11124,
@@ -42,56 +42,56 @@
   {
    "cenario": "A rápido: contraste de um botão",
    "B": 7378,
-   "C": 4491,
-   "delta_%": -39.1
+   "C": 4820,
+   "delta_%": -34.7
   },
   {
    "cenario": "A completo: formulário com erro (HTML)",
    "B": 7378,
-   "C": 7326,
-   "delta_%": -0.7
+   "C": 7655,
+   "delta_%": 3.8
   },
   {
    "cenario": "A completo: exclusão com desfazer",
    "B": 7378,
-   "C": 7896,
-   "delta_%": 7.0
+   "C": 8225,
+   "delta_%": 11.5
   },
   {
    "cenario": "A completo: formulário React",
    "B": 9865,
-   "C": 7988,
-   "delta_%": -19.0
+   "C": 8317,
+   "delta_%": -15.7
   },
   {
    "cenario": "A profundo: auditoria WCAG ampla",
    "B": 7378,
-   "C": 13288,
-   "delta_%": 80.1
+   "C": 13617,
+   "delta_%": 84.6
   },
   {
    "cenario": "B completo: tela nova",
    "B": 9458,
-   "C": 8712,
-   "delta_%": -7.9
+   "C": 9041,
+   "delta_%": -4.4
   },
   {
    "cenario": "C completo: estrutura para 2 devs",
    "B": 5099,
-   "C": 6265,
-   "delta_%": 22.9
+   "C": 6594,
+   "delta_%": 29.3
   },
   {
    "cenario": "C profundo: SaaS multi-tenant",
    "B": 5099,
-   "C": 9742,
-   "delta_%": 91.1
+   "C": 10071,
+   "delta_%": 97.5
   },
   {
    "cenario": "A+C: painel + estrutura",
    "B": 7179,
-   "C": 7823,
-   "delta_%": 9.0
+   "C": 8152,
+   "delta_%": 13.6
   }
  ]
 }

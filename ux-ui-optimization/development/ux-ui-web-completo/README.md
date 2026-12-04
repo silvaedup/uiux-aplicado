@@ -1,4 +1,4 @@
-# ux-ui-web-completo 2.0
+# ux-ui-web-completo 2.0.2
 
 Skill do Claude Code para **melhorar**, **projetar** e **arquitetar** produtos web com evidência.
 Um único ponto de entrada (`SKILL.md`) faz a triagem e carrega só as referências necessárias.
@@ -17,7 +17,7 @@ servidor, dados pessoais, multi-tenant, migração sobem o nível), não pelo ta
 Por projeto (recomendado; não altera nada global):
 ```bash
 mkdir -p .claude/skills
-unzip ux-ui-web-completo-2.0.0.zip -d .claude/skills/
+unzip ux-ui-web-completo-2.0.2.zip -d .claude/skills/
 ```
 Para todos os projetos do seu usuário, copie para `~/.claude/skills/ux-ui-web-completo/` (decisão sua).
 Requisitos opcionais: Python 3.9+ (scripts `.py`, só biblioteca padrão; PyYAML é usado se existir),
@@ -56,7 +56,7 @@ Limites declarados em cada cabeçalho: auditorias automáticas não provam confo
 
 ```
 SKILL.md                 roteador (triagem, mapa de carregamento, regras, modos)
-references/              27 arquivos por tema, carregados sob demanda
+references/              29 arquivos por tema, carregados sob demanda
 assets/patterns/         money.mjs (entrada monetária), deferred-delete.mjs (exclusão com desfazer)
 knowledge/               base pesquisável (67 entradas): componentes, padrões, paletas verificadas, tipografia, arquitetura
 scripts/                 ferramentas determinísticas (stdlib)
@@ -69,8 +69,8 @@ licenses/, THIRD_PARTY_NOTICES.md, SOURCES.md, CHANGELOG.md
 ## Testes
 
 ```bash
-python3 -m pytest -q tests/                 # scripts Python (39 testes)
-node --test tests/*.test.mjs                # padrões JS + browser_audit (22 testes; browser_audit pula sem Playwright)
+python3 -m pytest -q tests/                 # scripts Python (40 testes)
+node --test tests/*.test.mjs                # padrões JS + browser_audit (27 testes; browser_audit pula sem Playwright)
 python3 scripts/validate_skill.py --strict  # estrutura
 node evals/functional/gastos-checks.cjs evals/functional/melhora-ux-geral/referencia/gastos.html --suite all
 ```

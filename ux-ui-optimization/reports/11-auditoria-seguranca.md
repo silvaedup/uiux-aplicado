@@ -25,7 +25,8 @@ de exclusão não depende de `pagehide`/`keepalive` e persiste a exclusão lógi
 | Servidor local do `gastos-checks.cjs` caía com URI malformada (`decodeURIComponent` sem try) — página gerada podia derrubar o verificador | Média | CORRIGIDO (400 em vez de exceção) e reverificado (referência 25/25) |
 | Checagem de prefixo sem separador (`ROOT=/x/files` aceitava `/x/files-outro`) | Baixa (não explorável via navegador: o parser de URL normaliza `%2e%2e`, demonstrado) | CORRIGIDO (`ROOT + path.sep`) |
 | Servidor escuta só em 127.0.0.1, porta aleatória, vive só durante a verificação | — | OK |
-| Execuções aninhadas do benchmark (`claude -p`) com Bash permitido | Médio (inerente ao teste de agente) | Mitigado: diretório isolado fora do repositório, `--strict-mcp-config` (sem conectores), `--max-budget-usd`, sem `--dangerously-skip-permissions`, `git init` local, diretório apagado após cada execução |
+| Execuções aninhadas do benchmark (`claude -p`) com Bash permitido **sem restrição de caminho** | Médio (inerente ao teste de agente) | PARCIALMENTE MITIGADO: diretório de trabalho fora do repositório, `--strict-mcp-config` (sem conectores), `--max-budget-usd`, sem `--dangerously-skip-permissions`, diretório apagado após cada execução. **Não havia sandbox de sistema de arquivos**: em `design-tela-nova__B__r12` o agente criou e apagou `/tmp/sintest` fora do diretório de trabalho (`rm -rf`). Sem dano, mas o isolamento era por convenção. Para repetir com segurança: contêiner descartável ou `--allowedTools` com Bash restrito |
+| Varredura de contaminação | Baixo | Limitada: procura só caminhos de outras execuções/do repositório em chamadas de ferramenta; não detecta conhecimento vindo por outro canal (ex.: memória do modelo, cache) |
 | Código gerado (não confiável) executado no Chromium dos avaliadores | Baixo | Páginas geradas a partir de prompts benignos; executadas sem credenciais nem cookies; contexto novo por verificação |
 | Dependências dos avaliadores (react, react-dom, jsdom) | Baixo | Versões fixadas em `benchmarks/graders/package.json`, fora da skill |
 
@@ -37,7 +38,7 @@ de exclusão não depende de `pagehide`/`keepalive` e persiste a exclusão lógi
 ## 4. Bloqueadores da missão (seção 14) — situação
 | Bloqueador | Situação |
 |---|---|
-| Perda de dados / exclusão errada | Corrigido e testado (padrão + checks críticos) |
+| Perda de dados / exclusão errada | Corrigido e testado na 2.0.2. Até a 2.0.1 havia 2 caminhos de perda no próprio padrão novo (achados pela revisão adversarial; relatório 04, R1–R2) |
 | Vulnerabilidade | Nenhuma conhecida na skill; 2 corrigidas no avaliador |
 | Vazamento de segredo | Nenhum |
 | Violação de isolamento de tenant | Não aplicável a código executável; orientação em `saas-multitenancy.md` |

@@ -13,25 +13,29 @@
 Conclusão: BM25 + radical + sinônimos ajuda (+0,20 sobre substring no holdout limpo), mas erra 40% das
 paráfrases no topo. Por isso a busca é **opcional** no SKILL.md. O número do holdout 1 não deve ser usado.
 
-## 2. Ablação de partes da skill (benchmark real, n=1, contra C 2.0.0 n=2)
-| Caso | C 2.0.0 | X1 sem scripts/base/assets | X2 sem referências/templates |
-|---|---|---|---|
-| arquitetura-corretora | 0,500 | 0,636 | 0,455 |
-| design-tela-nova | 0,792 | 0,750 | 0,833 |
-| melhora-ux-geral | 0,940 | 0,920 | 0,980 |
-| Diferença média vs C | — | +0,03 | +0,01 |
+## 2. Ablação de partes da skill — **RETIRADA (NÃO CONCLUSIVO)**
+Executada com n=1 por caso contra C 2.0.0 (n=2): X1 sem scripts/base/assets, X2 sem referências/templates.
+Diferenças médias medidas: X1 +0,03, X2 +0,01.
 
-Conclusão: **nestes três casos, nem os scripts nem as 27 referências mostraram contribuição mensurável** na
-qualidade final; o efeito vem do SKILL.md. Isso é coerente com o diagnóstico da 2.0.0 (o modelo nem sempre lê
-as referências) e com a correção 2.0.1 (que pôs os entregáveis no SKILL.md). Ressalvas: n=1; casos escolhidos
-antes do resultado; os casos que mais dependeriam das referências (WCAG profundo, multi-tenant com segurança,
-exclusão no servidor) não foram ablados por limite de uso. Os scripts têm valor verificado isoladamente
-(relatórios 06 e 08), mas não aparecem no resultado destes casos.
+A revisão adversarial mostrou que as cópias de ablação **não isolavam o que diziam isolar**:
+1. Foram montadas a partir da 2.0.0 apagando pastas, mas o SKILL.md continuou apontando para os arquivos
+   removidos; em 5 das 6 execuções de ablação os eventos mostram erro de arquivo inexistente. O tratamento foi "skill com
+   ponteiros quebrados", não "skill sem referências".
+2. A 2.0.0 é justamente a versão em que o modelo pulava as referências (diagnóstico da 2.0.1); remover algo
+   que já não era lido não mede a contribuição desse algo na versão entregue.
+3. n=1 com juiz de concordância 92,7%: as diferenças (+0,01 a +0,03) estão dentro do ruído.
+
+Conclusão anterior ("nem os scripts nem as referências mostraram contribuição mensurável") **retirada**.
+A contribuição das 29 referências e dos scripts para o resultado final é **NÃO TESTADA**. Para medir: montar as
+cópias a partir da versão entregue, reescrever o SKILL.md sem os ponteiros e rodar n ≥ 3 em casos que dependam
+das referências (WCAG profundo, multi-tenant, exclusão no servidor). Os scripts têm valor verificado
+isoladamente (relatórios 06 e 08).
 
 ## 3. Ablação natural: 2.0.0 → 2.0.1
 Única mudança: seção "entrega mínima" por modo e "leia a referência mapeada" no SKILL.md (+295 tokens).
 Efeito: C1 − C = +0,08 em média; +0,46 na arquitetura e +0,21 no painel (casos de diagnóstico); no holdout,
-C1 superou B no SaaS (+0,25). Mostra que, para estes pedidos, **o que está no SKILL.md decide** o resultado.
+C1 superou B no SaaS (+0,25). Indica que, para estes pedidos, o que está no SKILL.md pesa muito no resultado avaliado — com a ressalva de que a
+"entrega mínima" espelha tipos de critério das rubricas (relatório 09), então parte do ganho pode ser ajuste ao avaliador.
 
 ## 4. Não testado
 Roteamento adaptativo desligado (carregar tudo sempre), descrição curta vs longa, SKILL.md compactado,

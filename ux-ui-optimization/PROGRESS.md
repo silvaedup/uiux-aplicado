@@ -5,13 +5,15 @@ Ponto seguro de retomada: ver "Próximas ações". Tudo versionado no branch `cl
 ## Fases
 | Fase | Estado | Evidência |
 |---|---|---|
-| 0 Preservação e inventário | concluída | `original/` (zip + SHA-256 + inventory.tsv) |
-| 1 Auditoria das 10 concorrentes | concluída (texto do relatório em andamento) | `upstream/README.md`, `reports/02` |
+| 0 Preservação e inventário | concluída | `original/` (zip + SHA-256 + inventory.tsv; 38/38 conferidos no fim) |
+| 1 Auditoria das 10 concorrentes | concluída | `upstream/README.md`, `reports/02`, `reports/03` |
 | 2 Correção dos defeitos | concluída | `benchmarks/repro/`, `benchmarks/phase2/`, `development/.../tests/` |
-| 3–11 Nova skill | concluída (2.0.0) | `development/ux-ui-web-completo/` |
-| 12 Avaliações | concluída (infra) | `development/.../evals/` |
-| 13 Benchmark | em andamento | `benchmarks/runs/`, `benchmarks/results/` |
-| 14–16 Critérios, revisão, entregáveis | pendente | `reports/`, `releases/` |
+| 3–11 Nova skill | concluída (2.0.0 → 2.0.1 → 2.0.2) | `development/ux-ui-web-completo/`, `CHANGELOG.md` |
+| 12 Avaliações | concluída | `evals/`, `benchmarks/graders/` |
+| 13 Benchmark | concluída no limite de uso (D e F NÃO TESTADOS; ablação retirada) | `benchmarks/runs/`, `benchmarks/results/`, `reports/09`, `reports/10` |
+| 14 Critérios | concluída | `reports/12` (nota 6,6/10) |
+| 15 Revisão adversarial | concluída (subagente independente; 16 achados) | `reports/04` R1–R16 |
+| 16 Entregáveis | concluída | `releases/ux-ui-web-completo-2.0.2.zip` + `.sha256`, `reports/01–13`, `docs/REPRODUCAO.md` |
 
 ## Decisões
 - Testes de navegador em Node + Playwright 1.63 (já instalado); Python Playwright não está instalado globalmente.
@@ -22,10 +24,10 @@ Ponto seguro de retomada: ver "Próximas ações". Tudo versionado no branch `cl
 - Verificador comportamental com seletores acessíveis, níveis critical/required/extra, exit 0/1/2, origem HTTP local
   e contexto novo por verificação (file:// gerava leitura defasada do localStorage — causa diagnosticada).
 
-## Testes executados
-- `node --test tests/*.test.mjs` → 19/19 (money 8, deferred-delete 11). Mutação do parser: 6/6 mutantes mortos.
-- `gastos-checks.cjs`: nova referência 24/24 (4 execuções estáveis); referência original 19/24 com 2 críticos
-  (exclusão do item errado); app original 5/24.
+## Testes executados (2.0.2)
+- `node --test tests/*.test.mjs` → 27/27 (money 10, deferred-delete 14, browser_audit 3). Mutação do parser: 6/6 (2.0.0).
+- `pytest tests/` → 40/40. `validate_skill.py --strict` → 0. `gastos-checks` referência → 25/25.
+- ZIP instalado num projeto temporário: mesmos resultados (1 teste pula por depender de `original/`).
 
 ## Incidentes do benchmark
 - 15:03 UTC: limite de uso de 5 h da conta (compartilhado com esta sessão) esgotado por 5 processos paralelos.
@@ -36,8 +38,13 @@ Ponto seguro de retomada: ver "Próximas ações". Tudo versionado no branch `cl
 - Avaliador React: `requestAnimationFrame` ausente no global e regex de mensagem de erro estreita (falso negativo);
   corrigidos antes da avaliação final; controles +/− revalidados (18/18 e 7/18).
 
+- Revisão adversarial: 2 caminhos de perda de dados no `deferred-delete` (2.0.0–2.0.1), não pegos pela suíte;
+  corrigidos na 2.0.2 com testes que falhavam antes. Relatórios 06, 07, 09, 10, 11 corrigidos (relatório 04, R5–R16).
+
 ## Bloqueios
-- Licença do Dwsy/agent não verificável (repositório fora do escopo GitHub desta sessão).
+- Licença do Dwsy/agent não verificável (repositório fora do escopo GitHub desta sessão): nenhum texto copiado.
+- Grupo D: projeto de otimização do usuário não existe no ambiente.
+- Limite de uso da conta: impediu n ≥ 3, combinações (F) e ablação refeita.
 
 ## Reprodução
 ```bash
@@ -46,7 +53,10 @@ node evals/functional/gastos-checks.cjs evals/functional/melhora-ux-geral/refere
 node ../../benchmarks/repro/repro_original_defects.cjs "$PWD/../../original/extracted/ux-ui-web-completo/evals/melhora-ux-geral/referencia/gastos.html"
 ```
 
-## Próximas ações
-1. Completar A/B/C com n=2 (`N=2 benchmarks/harness/fill_missing.sh`), avaliar (`graders/grade_all.py`), analisar (`graders/analyze.py`).
-2. Completar ativação (34/80 válidas), E2/E3 e ablações X1/X2 se o limite permitir.
-3. Relatórios 07–10, 12, 13; ZIP em `releases/`.
+## Próximas ações (fora desta entrega)
+1. Holdout novo escrito por terceiro, n ≥ 3, B vs 2.0.2.
+2. Reduzir custo (verificação proporcional ao risco; mapa compacto) e medir.
+3. Descrição com vocabulário de arquitetura sem interface; medir ativação.
+4. Refazer ablação sobre a versão entregue (SKILL.md sem ponteiros), n ≥ 3.
+
+Ponto seguro de retomada: commit mais recente do branch; tudo acima está versionado.

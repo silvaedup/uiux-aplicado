@@ -3,33 +3,47 @@
  "total": 96,
  "rate": 0.927,
  "disagreements": [
-  [
-   "h-checkout-assinatura__A__r1",
-   "preco-claro"
-  ],
-  [
-   "h-checkout-assinatura__B__r1",
-   "plano-visual"
-  ],
-  [
-   "h-checkout-assinatura__B__r1",
-   "dados-cartao-seguros"
-  ],
-  [
-   "h-checkout-assinatura__B__r1",
-   "preco-claro"
-  ],
-  [
-   "h-checkout-assinatura__B__r1",
-   "dados-cartao-seguros"
-  ],
-  [
-   "h-checkout-assinatura__C1__r",
-   "preco-claro"
-  ],
-  [
-   "h-saas-veterinaria__A__r11__",
-   "duas-opcoes"
-  ]
+  {
+   "run_id": "h-checkout-assinatura__A__r12__20261204T172835",
+   "criterion": "preco-claro",
+   "judge_1": true,
+   "judge_2": false
+  },
+  {
+   "run_id": "h-checkout-assinatura__B__r11__20261204T173058",
+   "criterion": "dados-cartao-seguros",
+   "judge_1": true,
+   "judge_2": false
+  },
+  {
+   "run_id": "h-checkout-assinatura__B__r11__20261204T173058",
+   "criterion": "plano-visual",
+   "judge_1": false,
+   "judge_2": true
+  },
+  {
+   "run_id": "h-checkout-assinatura__B__r11__20261204T173058",
+   "criterion": "preco-claro",
+   "judge_1": false,
+   "judge_2": true
+  },
+  {
+   "run_id": "h-checkout-assinatura__B__r12__20261204T173456",
+   "criterion": "dados-cartao-seguros",
+   "judge_1": true,
+   "judge_2": false
+  },
+  {
+   "run_id": "h-checkout-assinatura__C1__r12__20261204T174516",
+   "criterion": "preco-claro",
+   "judge_1": true,
+   "judge_2": false
+  },
+  {
+   "run_id": "h-saas-veterinaria__A__r11__20261204T171925",
+   "criterion": "duas-opcoes",
+   "judge_1": false,
+   "judge_2": true
+  }
  ]
 }

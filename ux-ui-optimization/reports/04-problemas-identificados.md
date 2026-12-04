@@ -32,3 +32,26 @@ Estado: CORRIGIDO (com evidência) · MITIGADO · ABERTO.
 | N8 | Check "1.234,56" misturava aceitar valor e formatar milhar | M | piloto | CALIBRADO antes dos grupos A/B; registrado |
 | N9 | SKILL.md 51% maior que o original (4.481 vs 2.967 tokens) | M (custo) | calibração de tokens | ABERTO: medido; ver relatórios 07 e 10 |
 | N10 | Execuções simultâneas do benchmark compartilham o diretório-pai | M (contaminação possível) | revisão do harness | AUDITADO nos eventos (relatório 09) |
+
+## Encontrados pela revisão adversarial independente (após o benchmark)
+Revisor: agente separado (subagente com contexto próprio), instruído a procurar defeitos e afirmações sem base.
+Cada achado foi verificado antes de aceito; os de código, reproduzidos com teste que falhava.
+
+| # | Problema | Sev. | Estado |
+|---|---|---|---|
+| R1 | `deferred-delete`: `softDelete` lento que falha depois do prazo → expurgo apagava o item | B (perda de dados) | CORRIGIDO 2.0.2 (expurgo só de ids confirmados, dentro da fila; teste) |
+| R2 | `localStorageStore.purgeExpired` apagava todas as exclusões lógicas (desfazer de outra aba) | B (perda de dados) | CORRIGIDO 2.0.2 (`retentionMs`; teste) |
+| R3 | `undo` dizia sucesso quando nada era restaurado | A | CORRIGIDO 2.0.2 (erro visível; teste) |
+| R4 | `parseMoney` aceitava "R$R$10", "10R$", "--10", "-R$-10"; `maxCents` inválido aceito | A | CORRIGIDO 2.0.2 (testes) |
+| R5 | Relatório 06 marcava a exclusão segura como COMPROVADO com R1–R3 abertos | A (afirmação sem base) | CORRIGIDO no relatório |
+| R6 | Ablações X1/X2 montadas com ponteiros quebrados sobre a 2.0.0 | A | Conclusão RETIRADA (relatório 10) |
+| R7 | Holdout não independente da correção 2.0.1 (entrega mínima espelha tipos de critério das rubricas) | A | DECLARADO (relatório 09); não corrigível sem novo holdout |
+| R8 | Custo da 2.0.1 omitido (+45% custo, +60% tokens vs 1.x) | A | CORRIGIDO (relatórios 07 e 09) |
+| R9 | q misturava comportamento e formato; falhas em checks obrigatórios por grupo omitidas | M | CORRIGIDO (relatório 09) |
+| R10 | SKILL.md: "leia sempre" contradizia "Rápido: sem referências" | M | CORRIGIDO 2.0.2 |
+| R11 | Relatório 07: "rotas entre −39% e +9%" omitia rota +22,9%; descrição citada como 82 tokens (é 380) | M | CORRIGIDO |
+| R12 | Estatística: IC bootstrap com n=2 degenerado; sem correção para comparações múltiplas | M | DECLARADO (descritiva) |
+| R13 | `a11y_static_audit` não detectava `input type=image` sem alt e `role=button` sem tabindex | M | CORRIGIDO 2.0.2 (teste) |
+| R14 | Contagem de referências errada (27; são 29), versão e nome do ZIP desatualizados | N | CORRIGIDO |
+| R15 | `judge_agreement.json` com ids truncados; ativação sem marcação de versão do corpo | N | CORRIGIDO (script `judge_agreement.py`; campo `skill_version`) |
+| R16 | Sessão aninhada rodou `rm -rf` fora do diretório de trabalho | M | DECLARADO (relatório 11) |

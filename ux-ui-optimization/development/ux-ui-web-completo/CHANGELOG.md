@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.0.2 — 2026-12-04
+### Corrigido (revisão adversarial independente)
+- **Perda de dados** em `deferred-delete.mjs`: se `softDelete` fosse lento e falhasse depois do prazo, o expurgo
+  apagava o item mesmo assim. Agora só itens com exclusão lógica confirmada são expurgados, dentro da fila.
+- **Perda de dados** em `localStorageStore.purgeExpired`: apagava todas as exclusões lógicas, inclusive o desfazer
+  de outra aba. Agora respeita `retentionMs` (padrão 7 dias).
+- `undo` informava sucesso quando a restauração não afetava nenhum item; agora lança erro (falha visível).
+- `parseMoney`: aceitava "R$R$10", "10R$", "--10" e "-R$-10"; `maxCents` inválido não era rejeitado.
+- SKILL.md: "leia sempre a referência mapeada" contradizia "Rápido: sem referências"; leitura obrigatória agora
+  vale para Completo/Profundo.
+- `a11y_static_audit.py`: detecta `<input type=image>` sem alt e `role=button` (e similares) sem `tabindex`.
+- Testes: `node --test` 27/27, `pytest` 40/40.
+
 ## 2.0.1 — 2026-12-04
 ### Corrigido (encontrado no benchmark)
 - A 2.0.0 ficou abaixo da 1.x em 3 de 7 casos porque os entregáveis obrigatórios (ADR, suposições, estados,
@@ -21,6 +34,6 @@ Reestruturação completa a partir da 1.x (preservada em `ux-ui-optimization/ori
 
 ### Adicionado
 - SKILL.md roteador: modos A/B/C combináveis, profundidade Rápido/Completo/Profundo por risco, registro, mapa de carregamento.
-- 27 referências modulares (WCAG 2.2 classificado em normativo/suficiente/recomendação, frameworks, arquitetura, multi-tenant, segurança, desempenho, pesquisa).
+- 29 referências modulares (o texto original desta entrada dizia 27, contagem errada) (WCAG 2.2 classificado em normativo/suficiente/recomendação, frameworks, arquitetura, multi-tenant, segurança, desempenho, pesquisa).
 - Scripts: `search_knowledge.py`, `contrast_check.py`, `a11y_static_audit.py`, `browser_audit.cjs`, `analyze_dependencies.py`, `validate_skill.py`; base `knowledge/` (67 entradas).
 - Templates PRODUCT, DESIGN, AUDIT, ADR, ARCHITECTURE. Avisos de terceiros e licenças.

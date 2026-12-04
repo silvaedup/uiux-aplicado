@@ -5,7 +5,7 @@ Formato ADR resumido. Cada decisão tem gatilho para revisitar.
 ## D1 — Uma skill com roteador, não várias skills
 - **Contexto:** pedidos reais misturam UX e arquitetura ("melhora a tela e organiza a API"). Várias skills
   disputariam o gatilho e duplicariam regras.
-- **Decisão:** um SKILL.md com triagem (modo × profundidade × registro × stack) e mapa condição→arquivo; 27
+- **Decisão:** um SKILL.md com triagem (modo × profundidade × registro × stack) e mapa condição→arquivo; 29
   referências carregadas sob demanda.
 - **Consequência:** SKILL.md maior que o da 1.x (4.481 tokens). Rotas comuns carregam o mesmo ou menos;
   rotas Profundo carregam mais (relatório 07).

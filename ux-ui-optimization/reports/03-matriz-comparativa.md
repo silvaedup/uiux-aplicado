@@ -16,7 +16,7 @@ Legenda: ● coberto com artefato verificável (script testado, teste, dado veri
 | Base pesquisável (paletas, fontes, padrões) | ○ | ● (67, BM25 avaliado) | ○ | ● (~3 mil linhas) | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
 | Design system / tokens | ◐ | ◐ | ◐ | ◐ | ○ | ◐ | ○ | ○ | ○ | ○ | ○ | ○ |
 | UI densa (tabelas, dashboards) | ◐ | ◐ | ○ | ◐ | ◐ | ◐ | ○ | ○ | ○ | ○ | ○ | ○ |
-| Exclusão segura / integridade de dados | ✗ (apaga errado) | ● (padrão + 11 testes) | ○ | ○ | ◐ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
+| Exclusão segura / integridade de dados | ✗ (apaga errado) | ● (padrão + 14 testes; 2 caminhos de perda achados na revisão e corrigidos na 2.0.2) | ○ | ○ | ◐ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
 | Entrada monetária pt-BR | ✗ (parser ambíguo) | ● (contrato + testes + mutação) | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
 | Frameworks (React, Vue, Angular, Svelte, Tailwind) | ◐ | ◐ | ○ | ◐ | ◐ | ◐ | ○ | ○ | ○ | ○ | ○ | ○ |
 | Verificação no navegador | ✗ | ● | ○ | ○ | ○ | ● | ○ | ○ | ○ | ○ | ○ | ○ |

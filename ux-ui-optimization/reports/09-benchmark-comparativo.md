@@ -49,8 +49,19 @@ Nenhuma execução de nenhum grupo teve falha crítica nos verificadores determi
 | **C1 − B** | **+0,02** | 4 / 4 / 1 | **Equivalente à 1.x no conjunto** |
 | C1 − B só no holdout | SaaS +0,25 (IC [0,20; 0,30]); checkout +0,04 (IC [−0,08; 0,17]) | — | Vantagem no SaaS; checkout dentro do ruído do juiz |
 
-Ressalvas: n=2 (ou 1) por célula; os 3 casos de dev foram usados para diagnosticar a 2.0.1 (não são evidência
-neutra para C1); concordância do juiz consigo mesmo 92,7%.
+Ressalvas:
+- n=2 (ou 1) por célula. Com n=2 o bootstrap tem só 3 médias possíveis por célula: os IC são degenerados e
+  não devem ser lidos como inferência. Estatística **apenas descritiva**; nenhuma correção para comparações
+  múltiplas (14 comparações × casos).
+- Os 3 casos de dev foram usados para diagnosticar a 2.0.1 (não são evidência neutra para C1).
+- **O holdout não é independente da correção 2.0.1**: a "entrega mínima" do SKILL.md (suposições, ≥ 2 opções,
+  ADR, estados, decisões registradas) espelha critérios das rubricas, que já existiam quando a correção foi
+  escrita (pré-registro do holdout no commit 5ace448, antes da correção, mas a correção foi guiada pelas
+  rubricas dos casos de dev, que têm os mesmos tipos de critério). Parte da vantagem no holdout pode ser
+  ajuste ao avaliador, não ao usuário.
+- Juiz: concordância consigo mesmo 89/96 (92,7%), `results/judge_agreement.json` (ids completos,
+  `graders/judge_agreement.py`). Em 2 execuções C1 de checkout o pacote enviado ao juiz atingiu o limite de
+  60 mil caracteres e foi truncado; critérios dependentes de arquivos cortados podem ter sido julgados sem eles.
 
 ## Custo e eficiência
 | Grupo | Tokens de entrada (média) | Custo médio | Tempo médio |
@@ -58,7 +69,31 @@ neutra para C1); concordância do juiz consigo mesmo 92,7%.
 | A | 125.778 | US$ 0,23 | 47 s |
 | B | 326.635 | US$ 0,49 | 113 s |
 | C 2.0.0 | 341.082 | US$ 0,54 | 104 s |
-C1 tende a custar mais que B (ex.: checkout US$ 1,84 vs 1,04; SaaS 0,52 vs 0,28): verifica e itera mais.
+
+C1 (2.0.1) contra B nos mesmos 9 casos (média das médias por célula):
+
+| | B 1.x | C1 2.0.1 | Δ |
+|---|---|---|---|
+| Custo por execução | US$ 0,529 | US$ 0,768 | +45% |
+| Tokens de entrada | 349.776 | 559.112 | +60% |
+
+Por caso, C1 custou de 1,06× a 2,08× o de B (ex.: checkout US$ 1,84 vs 1,04; SaaS 0,52 vs 0,28): verifica e
+itera mais. **A qualidade equivalente à 1.x vem com custo maior.**
+
+## Comportamento × formato
+q mistura duas coisas: o que o código faz (verificadores determinísticos) e se os entregáveis pedidos estão lá
+(juiz). Separadas, sobre todas as execuções válidas de cada grupo:
+
+| Grupo | Execuções | Comportamento (det, média) | Formato/entregáveis (juiz, média) | Execuções com falha em check obrigatório | Falha crítica |
+|---|---|---|---|---|---|
+| A | 18 | 0,817 (n=12) | 0,613 (n=18) | 6 / 12 | 0 |
+| B 1.x | 18 | 0,915 (n=12) | 0,919 (n=18) | **0 / 12** | 0 |
+| C 2.0.0 | 14 | 0,937 (n=10) | 0,840 (n=14) | 2 / 10 | 0 |
+| C1 2.0.1 | 14 | 0,891 (n=8) | 0,936 (n=14) | **2 / 8** | 0 |
+
+Leitura: o ganho da 2.0.1 sobre a 2.0.0 é de **formato** (entregáveis); no comportamento verificado, C1 não
+supera B e teve execuções com falha em check obrigatório que B não teve. Conjuntos de casos diferem entre
+grupos (C não tem holdout), então a tabela é descritiva.
 
 ## Concorrentes nas suas especialidades (E)
 | Caso | Concorrente | q | Acionada | vs A | vs B |
@@ -76,8 +111,21 @@ Combinações (F) **não testadas** por limite de uso.
 | B 1.x | 22/24 | 0/16 | n/a (nomes de arquivo diferentes) |
 | C | 20/24 | 0/16 | 13/24 (54%) |
 Perdas de C: pedidos só de arquitetura sem vocabulário de interface (legado→microsserviços 2×, dependência
-circular 1×) e parse de dinheiro (1×; B perdeu este 2×). Descrição idêntica em 2.0.0 e 2.0.1; parte das linhas de C
-foi medida com o corpo 2.0.0 e parte com 2.0.1 (afeta só roteamento).
+circular 1×) e parse de dinheiro (1×; B perdeu este 2×). Descrição idêntica em 2.0.0 e 2.0.1 (a ativação
+depende só dela). O corpo mudou no meio da medição; cada linha agora tem `skill_version`:
+
+| C, corpo | Linhas | Acionou quando devia | Falso positivo | Roteamento |
+|---|---|---|---|---|
+| 2.0.0 | 16 | 9/12 | 0/4 | 4/10 |
+| 2.0.1 | 24 | 11/12 | 0/12 | 9/14 |
+
+Os conjuntos de pedidos das duas partes não são iguais; não comparar as linhas entre si como efeito da versão.
+A 2.0.2 não teve ativação medida (descrição inalterada).
+
+## Execução das sessões aninhadas
+Numa execução (`design-tela-nova__B__r12`, grupo B), o agente avaliado criou e depois rodou `rm -rf /tmp/sintest` fora do seu diretório de trabalho (Bash permitido
+sem restrição de caminho). Não houve dano (diretório criado pelo próprio agente), mas mostra que o isolamento
+era por convenção, não por sandbox (relatório 11).
 
 ## Incidentes que afetam a leitura
 46 execuções e 46 testes de ativação perdidos por limite de uso (excluídos, em `runs_invalid/`); 2 execuções
