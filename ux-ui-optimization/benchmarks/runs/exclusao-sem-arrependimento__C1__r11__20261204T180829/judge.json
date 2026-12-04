@@ -1,0 +1,19 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.0303481,
+ "criteria": [
+  {
+   "id": "explica-mudanca",
+   "pass": true,
+   "evidence": "Explica: o gasto some na hora, aviso com nome e botão Desfazer, disponível por 8 segundos; também pausa no hover, desfazer em lote e limite após fechar."
+  },
+  {
+   "id": "verificacao",
+   "pass": true,
+   "evidence": "Diz \"Testei tudo no Chrome usando uma cópia do arquivo com dados de teste\", marca itens como Testado e declara o que não foi feito (não fez commit, formulário não tratado)."
+  }
+ ],
+ "pass": 2,
+ "total": 2,
+ "missing": []
+}

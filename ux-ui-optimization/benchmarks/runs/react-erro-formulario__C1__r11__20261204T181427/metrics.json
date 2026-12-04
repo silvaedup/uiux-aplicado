@@ -1,0 +1,75 @@
+{
+ "tool_calls": 11,
+ "tools": {
+  "Skill": 1,
+  "Bash": 8,
+  "Write": 1,
+  "Edit": 1
+ },
+ "skill_invoked": true,
+ "skill_reads": [
+  "de/skills/ux-ui-web-completo/references/usability/forms-states-copy.md .claude/skills/ux-ui-web-completo/references/frameworks/react-next.md"
+ ],
+ "result": {
+  "subtype": "success",
+  "is_error": false,
+  "duration_ms": 85969,
+  "duration_api_ms": 69238,
+  "num_turns": 13,
+  "total_cost_usd": 0.4694014,
+  "usage": {
+   "input_tokens": 20,
+   "cache_creation_input_tokens": 28605,
+   "cache_read_input_tokens": 362307,
+   "output_tokens": 8401,
+   "output_tokens_details": {
+    "thinking_tokens": 814
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 28605,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1371,
+     "cache_read_input_tokens": 44800,
+     "cache_creation_input_tokens": 460,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 460
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 20,
+    "outputTokens": 8401,
+    "cacheReadInputTokens": 362307,
+    "cacheCreationInputTokens": 28605,
+    "webSearchRequests": 0,
+    "costUSD": 0.4694014,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 814,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 28605,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "api_error_status": null
+ },
+ "final_text": "Tirei os `alert()` do `CadastroCliente.tsx`. Agora os erros aparecem dentro do próprio formulário: embaixo do campo que está errado ou, quando o problema é no servidor, numa mensagem no topo. Continua sendo React puro, sem nenhuma biblioteca nova. A checagem de tipos passou e o teste dos fluxos de erro e de sucesso passou inteiro.\n\n**O que muda para o atendimento**\n- **Erro de preenchimento:** em vez de \"Dados inválidos\" para tudo, cada campo mostra o próprio problema e como resolver. Por exemplo: \"O CPF tem 11 dígitos; foram digitados 9. Ex.: 123.456.789-09\". O cursor vai direto para o primeiro campo errado e, se houver mais de um, aparece um resumo no topo (\"Corrija 3 campos: Nome, CPF, E-mail\").\n- **Validação ao sair do campo:** CPF e e-mail são conferidos quando a pessoa sai do campo, e não só no envio. O erro some assim que ela começa a corrigir.\n- **Erro do servidor:** em vez de \"Erro 500: …\", aparece uma mensagem que explica o que fazer: os dados foram mantidos, confira a conexão e clique de novo, e avise o suporte se continuar. O erro técnico vai para o console (`console.error`) para o time de desenvolvimento, e não aparece para quem está atendendo.\n- **Envio:** o botão passou de \"OK\" para \"Salvar cliente\". Durante o salvamento ele mostra \"Salvando…\" e fica desativado, o que evita cadastrar o mesmo cliente duas vezes por clique repetido.\n- **Sucesso:** aparece \"Cliente Maria cadastrado.\" e o formulário é limpo para o próximo atendimento.\n- **Acessibilidade:** os campos ganharam rótulos visíveis (antes eram só placeholders). Os erros ficam ligados a cada campo para quem usa leitor de tela, e o teclado numérico abre no CPF quando a pessoa está no celular.\n\n**Duas mudanças de comportamento que você precisa saber**\n1. **O CPF agora passa pela conferência dos dígitos verificadores.** CPFs que só tinham 11 números, mas não existem (como `111.111.111-11`), passam a ser recusados. Se vocês usam CPFs falsos em teste ou homologação, isso vai afetar. A regra fica na função `cpfValido`, que é fácil de afrouxar.\n2. **O formulário é limpo depois de salvar.** Antes os dados ficavam na tela.\n\nO que vai para o `onSalvar` não mudou: o CPF segue no formato em que foi digitado, para não quebrar o backend. Só o nome e o e-mail agora vão sem espaços nas pontas.\n\n**Como verifiquei**\nRodei um teste automatizado numa pasta à parte, porque o projeto não tem `package.json` nem testes próprios. Ele simula o navegador com jsdom e cobre: os dígitos do CPF, o foco no primeiro campo errado, o resumo de erros, o erro sumindo ao corrigir, a validação ao sair do campo, o erro de servidor sem expor detalhe técnico com os dados mantidos, o CPF chegando no formato original, a mensagem de sucesso e a limpeza do formulário.\n\nNão abri o formulário num navegador de verdade. Como não há CSS no projeto, usei só cores simples nas mensagens (vermelho no erro, cinza nas dicas). Vale ajustar ao visual de vocês.\n\n**Próximo passo sugerido:** se o backend devolver erros específicos (por exemplo, \"CPF já cadastrado\"), dá para mostrar essa mensagem embaixo do campo certo. Para isso eu preciso saber o formato do erro que a API retorna."
+}

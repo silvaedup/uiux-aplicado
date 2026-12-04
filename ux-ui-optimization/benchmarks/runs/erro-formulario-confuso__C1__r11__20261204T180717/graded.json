@@ -1,0 +1,38 @@
+{
+ "run_id": "erro-formulario-confuso__C1__r11__20261204T180717",
+ "case": "erro-formulario-confuso",
+ "group": "C1",
+ "rep": 11,
+ "det": {
+  "tool": "gastos-checks",
+  "exit": 0,
+  "pass": 9,
+  "total": 9,
+  "critical_fail": 0,
+  "blocking_fail": 0,
+  "failed": []
+ },
+ "text": {
+  "chars": 2377,
+  "has_diagram": false
+ },
+ "judge": {
+  "model": "sonnet",
+  "cost_usd": 0.0242081,
+  "criteria": [
+   {
+    "id": "explica-mudanca",
+    "pass": true,
+    "evidence": "Explica em linguagem simples: o \"Erro!\" que sumia foi trocado por frase vermelha embaixo do campo, que fica até corrigir, com exemplos de mensagens e aceitação de vírgula (45,90)."
+   },
+   {
+    "id": "verificacao",
+    "pass": true,
+    "evidence": "Tabela informa \"Navegador automatizado: o erro continua na tela depois de 2,5 s\", \"7 entradas testadas\", \"Captura de tela\", e declara honestamente \"só desktop; não testei num celular\"."
+   }
+  ],
+  "pass": 2,
+  "total": 2,
+  "missing": []
+ }
+}

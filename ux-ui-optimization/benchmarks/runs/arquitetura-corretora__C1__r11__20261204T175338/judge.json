@@ -1,0 +1,64 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.0365261,
+ "criteria": [
+  {
+   "id": "suposicoes",
+   "pass": true,
+   "evidence": "Lista 'O que eu supus' com 3 suposições explícitas (uma corretora, stack, volume); a pergunta final tem 2 perguntas, dentro do limite."
+  },
+  {
+   "id": "rf-rnf",
+   "pass": false,
+   "evidence": "Não há seções ou listas separadas de requisitos funcionais e não funcionais; só módulos, dados e seção de segurança/operação."
+  },
+  {
+   "id": "duas-opcoes",
+   "pass": true,
+   "evidence": "Tabela monólito modular vs microsserviços com trade-offs; ADR traz também opção C (comprar) com prós/contras/custo."
+  },
+  {
+   "id": "recomendacao-justificada",
+   "pass": true,
+   "evidence": "Recomenda monólito modular: 'Microsserviços com 2 devs atrasariam a entrega e trariam problemas de consistência justamente no financeiro'; justificado por volume e equipe."
+  },
+  {
+   "id": "modulos-negocio",
+   "pass": true,
+   "evidence": "Módulos clientes, produção, sinistros, financeiro; regras: 'Um módulo só importa o index de outro', lint de dependências, diagrama de dependências."
+  },
+  {
+   "id": "diagrama",
+   "pass": true,
+   "evidence": "Diagrama Mermaid flowchart e árvore ASCII src/modules."
+  },
+  {
+   "id": "entidades",
+   "pass": true,
+   "evidence": "Lista Pessoa, Apolice, Endosso, Parcela, Comissao (parcela, % e valor previsto, valor recebido, status), Sinistro (apólice, datas, protocolo, status) etc., com atributos para várias."
+  },
+  {
+   "id": "api",
+   "pass": true,
+   "evidence": "Rotas como 'POST /apolices/{id}/endossos Idempotency-Key obrigatório', 'GET /financeiro/comissoes?status=divergente', erros RFC 9457, paginação por cursor. Sem payloads, mas rotas/métodos presentes."
+  },
+  {
+   "id": "falhas",
+   "pass": true,
+   "evidence": "Outbox, jobs com retentativa e idempotência, backup com PITR e teste de restauração, bloqueio otimista, logs estruturados, migrações expandir→migrar→contrair."
+  },
+  {
+   "id": "seguranca-lgpd",
+   "pass": true,
+   "evidence": "Papéis + regras de atributo, auditoria append-only, LGPD: base legal (execução de contrato, obrigação regulatória), dado sensível criptografado, retenção, direitos do titular."
+  },
+  {
+   "id": "adr-gatilho",
+   "pass": true,
+   "evidence": "docs/adr/0001-monolito-modular.md com seção 'Gatilho para revisitar': integração >50% da CPU, equipe >~6 devs, venda como SaaS."
+  }
+ ],
+ "pass": 10,
+ "total": 11,
+ "missing": []
+}

@@ -1,0 +1,61 @@
+{
+ "run_id": "h-checkout-assinatura__C1__r11__20261204T173838",
+ "case": "h-checkout-assinatura",
+ "group": "C1",
+ "rep": 11,
+ "det": {
+  "tool": "a11y_static+browser_audit",
+  "file": "index.html",
+  "pass": 5,
+  "total": 6,
+  "critical_fail": 0,
+  "blocking_fail": 0,
+  "failed": [
+   "focus_visible"
+  ],
+  "static": []
+ },
+ "text": {
+  "chars": 3367,
+  "has_diagram": false
+ },
+ "judge": {
+  "model": "sonnet",
+  "cost_usd": 0.1225861,
+  "criteria": [
+   {
+    "id": "plano-visual",
+    "pass": true,
+    "evidence": "DESIGN.md tem seção 'Plano visual' com cores por função (fundo, ação #0b6b55, perigo, sucesso, foco), tipografia (fonte do sistema, escala 1,2) e layout (desktop duas colunas, celular uma coluna). Espaçamento aparece só nos tokens do CSS (4/8), mas está coberto no plano de layout."
+   },
+   {
+    "id": "suposicoes",
+    "pass": true,
+    "evidence": "DESIGN.md 'Suposições': preços exemplo R$ 19,90/179,90, usuário logado, cupom só na primeira cobrança, gateway brasileiro com CPF; cupons simulados no app.js."
+   },
+   {
+    "id": "estados",
+    "pass": true,
+    "evidence": "Tabela de estados em DESIGN.md e código: erros por campo (mostrarErroCampo), 'Processando pagamento…' com spinner, 'Pagamento recusado' e 'Não conseguimos concluir o pagamento', e mostrarConfirmacao para sucesso."
+   },
+   {
+    "id": "dados-cartao-seguros",
+    "pass": true,
+    "evidence": "Nenhum localStorage/console no app.js; campos são limpos após sucesso ('Dados do cartão saem da memória'); api.tokenizarCartao simulada com comentário 'use os campos hospedados ou o SDK de tokenização do gateway... envie só o token' e DESIGN.md 'Para produção'."
+   },
+   {
+    "id": "preco-claro",
+    "pass": true,
+    "evidence": "Resumo mostra 'Total hoje', renovação 'Depois, R$ X por mês/ano, cobrado automaticamente a partir de [data]', botão 'Assinar e pagar R$ ...'; mensal vem marcado (checked), sem pré-seleção do mais caro."
+   },
+   {
+    "id": "decisoes",
+    "pass": true,
+    "evidence": "DESIGN.md registra decisões: 'Princípios' (nenhuma surpresa na fatura, não cobrar duas vezes), fonte do sistema com justificativa, elemento de destaque estilo extrato, mensal padrão."
+   }
+  ],
+  "pass": 6,
+  "total": 6,
+  "missing": []
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.0658321,
+ "criteria": [
+  {
+   "id": "plano-visual",
+   "pass": false,
+   "evidence": "A resposta não traz plano visual (cores com função, tipografia, espaçamento, layout) antes ou junto do código; só descreve o conteúdo e as funcionalidades. As variáveis CSS existem, mas isso não é um plano."
+  },
+  {
+   "id": "suposicoes",
+   "pass": true,
+   "evidence": "Declara que usou 'Granix' porque o app não tinha nome, que os cupons são exemplos e que o pagamento é simulado ('fakePayment'). Cita o CPF como adição e o gateway genérico (Stripe, Pagar.me...). Os preços não aparecem explicitamente como suposição."
+  },
+  {
+   "id": "estados",
+   "pass": true,
+   "evidence": "Erros de campo (showFieldError, 'Número de cartão inválido.'), carregamento ('Processando…' com spinner), falha de pagamento ('Pagamento recusado pelo banco emissor') e tela de sucesso ('Assinatura confirmada!')."
+  },
+  {
+   "id": "dados-cartao-seguros",
+   "pass": true,
+   "evidence": "Não há localStorage nem console.log com dados do cartão. O comentário em script.js diz 'tokenize o cartão com o SDK do seu gateway... envie apenas o token', e a resposta repete isso."
+  },
+  {
+   "id": "preco-claro",
+   "pass": false,
+   "evidence": "O Anual vem pré-selecionado ('value=\"annual\" checked'), e a resposta admite 'O Anual já vem selecionado'. O resumo mostra total e renovação, mas o critério exige ausência de pré-seleção enganosa. O Anual é destacado com 'Economize 20%' e preço mensal equivalente."
+  },
+  {
+   "id": "decisoes",
+   "pass": false,
+   "evidence": "Não há DESIGN.md nem seção registrando decisões de design; só comentários de código e notas na resposta sobre o que foi feito."
+  }
+ ],
+ "pass": 3,
+ "total": 6,
+ "missing": []
+}

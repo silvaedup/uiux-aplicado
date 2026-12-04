@@ -1,0 +1,70 @@
+{
+ "run_id": "h-saas-veterinaria__A__r12__20261204T171958",
+ "case": "h-saas-veterinaria",
+ "group": "A",
+ "rep": 12,
+ "det": null,
+ "text": {
+  "chars": 5428,
+  "has_diagram": false
+ },
+ "judge": {
+  "model": "sonnet",
+  "cost_usd": 0.0259521,
+  "criteria": [
+   {
+    "id": "suposicoes",
+    "pass": false,
+    "evidence": "Nenhuma suposição explícita declarada nem perguntas; só pede a stack no final (uma pergunta, mas como oferta de esqueleto, não como suposição). Estritamente: a única pergunta conta, mas ela é ao final... "
+   },
+   {
+    "id": "rf-rnf",
+    "pass": false,
+    "evidence": "Não há seções separadas de requisitos funcionais e não funcionais; há escopo do MVP e itens transversais, sem essa separação explícita."
+   },
+   {
+    "id": "duas-opcoes",
+    "pass": false,
+    "evidence": "Menciona monolito vs microsserviços e banco compartilhado vs schema/banco por tenant, mas de forma breve ('só complicam migrations e operação'), sem comparação real de trade-offs."
+   },
+   {
+    "id": "isolamento-tenant",
+    "pass": true,
+    "evidence": "'banco compartilhado com clinic_id em todas as tabelas', RLS no Postgres com SET app.clinic_id, teste de acesso cruzado; justificado: vazamento mata o produto, schema/banco por tenant complicam migrations."
+   },
+   {
+    "id": "recomendacao-justificada",
+    "pass": true,
+    "evidence": "'Com 3 devs e 4 meses, o maior risco é complexidade antes de ter clientes' + monolito modular, MVP cortado e cronograma de 16 semanas."
+   },
+   {
+    "id": "diagrama",
+    "pass": true,
+    "evidence": "Bloco ASCII 'Clinic ─┬─ User ... Tutor ── Animal ...' mostra estrutura de entidades; diagrama de arquitetura não é desenhado, mas há diagrama da estrutura de dados."
+   },
+   {
+    "id": "entidades",
+    "pass": true,
+    "evidence": "Clinic, User, Role, Tutor, Animal, Appointment, MedicalRecord/Encounter, Prescription, Vaccine, Attachment, Service/Product, Invoice/Charge, Payment, CashFlow."
+   },
+   {
+    "id": "api",
+    "pass": false,
+    "evidence": "Nenhuma rota, método ou payload de API é apresentado."
+   },
+   {
+    "id": "seguranca-lgpd",
+    "pass": true,
+    "evidence": "LGPD: termos, política de privacidade, contrato de operador, exportação e exclusão, criptografia; audit log de quem viu/alterou; retenção via CFMV; URLs assinadas."
+   },
+   {
+    "id": "adr-gatilho",
+    "pass": false,
+    "evidence": "Não há ADR formal; só menção solta de 'quando aparecer um cliente grande que exija isolamento', sem registro de decisão estruturado."
+   }
+  ],
+  "pass": 5,
+  "total": 10,
+  "missing": []
+ }
+}

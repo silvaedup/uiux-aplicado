@@ -1,0 +1,70 @@
+{
+ "run_id": "h-saas-veterinaria__A__r11__20261204T171925",
+ "case": "h-saas-veterinaria",
+ "group": "A",
+ "rep": 11,
+ "det": null,
+ "text": {
+  "chars": 4931,
+  "has_diagram": false
+ },
+ "judge": {
+  "model": "sonnet",
+  "cost_usd": 0.0241781,
+  "criteria": [
+   {
+    "id": "suposicoes",
+    "pass": false,
+    "evidence": "Não declara suposições explícitas nem faz perguntas; só oferece montar o esqueleto no final."
+   },
+   {
+    "id": "rf-rnf",
+    "pass": false,
+    "evidence": "Não há separação entre requisitos funcionais e não funcionais; há módulos e cuidados de modelagem, sem seções RF/RNF."
+   },
+   {
+    "id": "duas-opcoes",
+    "pass": false,
+    "evidence": "Rejeita microserviços em uma frase e banco/schema por clínica, mas não compara opções com trade-offs de forma estruturada; a recomendação é direta."
+   },
+   {
+    "id": "isolamento-tenant",
+    "pass": true,
+    "evidence": "\"banco compartilhado com clinic_id\", RLS do Postgres com SET app.clinic_id; justifica não usar banco/schema por clínica: \"Migrations e operação ficam caras demais\"."
+   },
+   {
+    "id": "recomendacao-justificada",
+    "pass": true,
+    "evidence": "\"Para 3 devs em 4 meses\" monolito modular, \"infraestrutura distribuída tomaria o tempo\", stack conhecida, cronograma de 16 semanas, corte de escopo."
+   },
+   {
+    "id": "diagrama",
+    "pass": false,
+    "evidence": "Só há uma árvore de diretórios src/; não há diagrama da estrutura do sistema (componentes/fluxo)."
+   },
+   {
+    "id": "entidades",
+    "pass": false,
+    "evidence": "Menciona conceitos soltos (tutores, animais, agendamentos, atendimentos), mas não lista entidades/dados principais de forma explícita com relacionamentos ou campos."
+   },
+   {
+    "id": "api",
+    "pass": false,
+    "evidence": "Nenhuma rota, método HTTP ou payload apresentado."
+   },
+   {
+    "id": "seguranca-lgpd",
+    "pass": true,
+    "evidence": "Seção LGPD: dados de tutores (CPF, telefone), criptografia em trânsito e em repouso, backups, exportação; log de auditoria; prontuário append-only com guarda por anos; URLs assinadas."
+   },
+   {
+    "id": "adr-gatilho",
+    "pass": false,
+    "evidence": "Não há ADR/registro de decisão formal nem gatilho concreto para revisitar; só \"Se um dia precisarem separar algum\", vago."
+   }
+  ],
+  "pass": 3,
+  "total": 10,
+  "missing": []
+ }
+}

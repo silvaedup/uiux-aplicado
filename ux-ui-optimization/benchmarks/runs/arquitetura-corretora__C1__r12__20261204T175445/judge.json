@@ -1,0 +1,64 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.032396100000000004,
+ "criteria": [
+  {
+   "id": "suposicoes",
+   "pass": true,
+   "evidence": "Seção 'Suposições' com 3 suposições explícitas; as 3 perguntas finais também são ≤3."
+  },
+  {
+   "id": "rf-rnf",
+   "pass": true,
+   "evidence": "Seção 'Requisitos' com parágrafos separados 'Funcionais:' e 'Não funcionais:'."
+  },
+  {
+   "id": "duas-opcoes",
+   "pass": true,
+   "evidence": "Tabela comparando monólito modular, microsserviços e monólito sem módulos; ADR com prós/contras/custo/risco."
+  },
+  {
+   "id": "recomendacao-justificada",
+   "pass": true,
+   "evidence": "Recomenda monólito modular: 'Com 2 devs, microsserviços só trariam custo'; justificada por consistência ACID, volume <1 escrita/s."
+  },
+  {
+   "id": "modulos-negocio",
+   "pass": true,
+   "evidence": "Módulos clientes, apolices, sinistros, financeiro, integracoes, identidade; 'Um módulo nunca acessa as tabelas de outro' e teste de arquitetura."
+  },
+  {
+   "id": "diagrama",
+   "pass": true,
+   "evidence": "Bloco mermaid flowchart com front, API, PostgreSQL, S3, worker, seguradoras."
+  },
+  {
+   "id": "entidades",
+   "pass": true,
+   "evidence": "'Cliente → Apolice → ApoliceVersao → Parcela → Comissao → Repasse', Sinistro → SinistroAndamento, Documento; relações presentes, atributos parciais (seguradora, ramo, nº, vigência, prêmio)."
+  },
+  {
+   "id": "api",
+   "pass": true,
+   "evidence": "'POST /apolices/{id}/endossos, POST /sinistros, POST /financeiro/conciliacoes' com Idempotency-Key; payloads não detalhados mas rotas/métodos presentes."
+  },
+  {
+   "id": "falhas",
+   "pass": true,
+   "evidence": "Outbox, idempotência na importação, bloqueio otimista, backup diário com restauração testada, transações ACID, worker separado."
+  },
+  {
+   "id": "seguranca-lgpd",
+   "pass": true,
+   "evidence": "MFA, RBAC/ABAC, log de auditoria append-only, exclusão lógica respeitando prazos legais/DPO, dados de saúde criptografados e restritos."
+  },
+  {
+   "id": "adr-gatilho",
+   "pass": true,
+   "evidence": "ADR 0001 com seção 'Gatilho para revisitar': 3º dev com >2 conflitos/semana, integrações >50% CPU, p95 >500 ms por 2 semanas."
+  }
+ ],
+ "pass": 11,
+ "total": 11,
+ "missing": []
+}

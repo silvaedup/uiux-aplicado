@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0E4F6B">
+  <title>Comunicar sinistro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo__marca">Sua Seguradora</div>
+    <h1 class="topo__titulo">Comunicar sinistro</h1>
+    <p class="topo__sub">Leva uns 5 minutos. Tenha em mãos fotos dos danos e, se houver, o boletim de ocorrência.</p>
+  </header>
+
+  <main id="conteudo">
+    <aside class="emergencia" aria-label="Emergência">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2 1 21h22L12 2Zm1 15h-2v-2h2v2Zm0-4h-2V9h2v4Z"/></svg>
+      <p>Alguém se feriu? Ligue antes para <a href="tel:192">192 (SAMU)</a> ou <a href="tel:190">190 (Polícia)</a>.</p>
+    </aside>
+
+    <!-- Resumo de erros: aparece só após tentativa de envio com erro -->
+    <div id="resumo-erros" class="resumo-erros" tabindex="-1" hidden>
+      <h2>Revise <span id="resumo-qtd"></span> antes de enviar</h2>
+      <ul id="resumo-lista"></ul>
+    </div>
+
+    <form id="form-sinistro" novalidate>
+      <!-- 1. Segurado -->
+      <fieldset class="bloco">
+        <legend class="bloco__titulo"><span class="bloco__num" aria-hidden="true">1</span>Seus dados</legend>
+
+        <div class="campo">
+          <label for="nome">Nome completo</label>
+          <input id="nome" name="nome" type="text" autocomplete="name" autocapitalize="words" required>
+        </div>
+
+        <div class="campo">
+          <label for="cpf">CPF</label>
+          <input id="cpf" name="cpf" type="text" inputmode="numeric" autocomplete="off" maxlength="14"
+                 aria-describedby="cpf-dica" required>
+          <p class="dica" id="cpf-dica">Com ou sem pontos. Ex.: 123.456.789-09</p>
+        </div>
+
+        <div class="campo">
+          <label for="apolice">Número da apólice <span class="opcional">(opcional)</span></label>
+          <input id="apolice" name="apolice" type="text" inputmode="numeric" autocomplete="off" aria-describedby="apolice-dica">
+          <p class="dica" id="apolice-dica">Está no e-mail ou no cartão do seguro. Se não tiver, encontramos pelo CPF.</p>
+        </div>
+
+        <div class="campo">
+          <label for="telefone">Celular com DDD</label>
+          <input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="15"
+                 aria-describedby="telefone-dica" required>
+          <p class="dica" id="telefone-dica">Vamos ligar ou mandar mensagem por aqui. Ex.: (11) 98765-4321</p>
+        </div>
+
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false"
+                 aria-describedby="email-dica" required>
+          <p class="dica" id="email-dica">Enviamos o número do protocolo para este e-mail.</p>
+        </div>
+      </fieldset>
+
+      <!-- 2. Tipo -->
+      <fieldset class="bloco" id="grupo-tipo" aria-describedby="tipo-dica">
+        <legend class="bloco__titulo"><span class="bloco__num" aria-hidden="true">2</span>O que aconteceu?</legend>
+        <p class="dica" id="tipo-dica">Escolha a opção mais próxima. Dá para detalhar na descrição.</p>
+
+        <div class="opcoes">
+          <label class="opcao"><input type="radio" name="tipo" value="colisao" required><span>Colisão ou batida</span></label>
+          <label class="opcao"><input type="radio" name="tipo" value="roubo"><span>Roubo ou furto</span></label>
+          <label class="opcao"><input type="radio" name="tipo" value="vidros"><span>Vidros, faróis ou retrovisores</span></label>
+          <label class="opcao"><input type="radio" name="tipo" value="natural"><span>Alagamento, granizo ou queda de árvore</span></label>
+          <label class="opcao"><input type="radio" name="tipo" value="incendio"><span>Incêndio</span></label>
+          <label class="opcao"><input type="radio" name="tipo" value="outro"><span>Outro</span></label>
+        </div>
+
+        <!-- Aparece só para roubo/furto -->
+        <div class="campo campo--condicional" id="campo-bo" hidden>
+          <label for="bo">Número do boletim de ocorrência <span class="opcional">(opcional agora)</span></label>
+          <input id="bo" name="bo" type="text" autocomplete="off" aria-describedby="bo-dica">
+          <p class="dica" id="bo-dica">O B.O. é necessário para seguir com a indenização. Se ainda não fez, pode enviar depois.</p>
+        </div>
+      </fieldset>
+
+      <!-- 3. Quando -->
+      <fieldset class="bloco">
+        <legend class="bloco__titulo"><span class="bloco__num" aria-hidden="true">3</span>Quando aconteceu?</legend>
+        <div class="linha">
+          <div class="campo">
+            <label for="data">Data</label>
+            <input id="data" name="data" type="date" required>
+          </div>
+          <div class="campo">
+            <label for="hora">Hora <span class="opcional">(opcional)</span></label>
+            <input id="hora" name="hora" type="time">
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 4. Descrição -->
+      <fieldset class="bloco">
+        <legend class="bloco__titulo"><span class="bloco__num" aria-hidden="true">4</span>Conte como foi</legend>
+        <div class="campo">
+          <label for="descricao">Descrição</label>
+          <textarea id="descricao" name="descricao" rows="6" maxlength="2000" required
+                    aria-describedby="descricao-dica descricao-contador"></textarea>
+          <p class="dica" id="descricao-dica">Onde estava, o que aconteceu e quais danos ficaram. Se houve outro veículo ou pessoa envolvida, conte também.</p>
+          <p class="contador" id="descricao-contador">0 de 2000 caracteres</p>
+        </div>
+      </fieldset>
+
+      <!-- 5. Fotos -->
+      <fieldset class="bloco" id="grupo-fotos">
+        <legend class="bloco__titulo"><span class="bloco__num" aria-hidden="true">5</span>Fotos <span class="opcional">(recomendado)</span></legend>
+        <p class="dica" id="fotos-dica">Até 10 fotos, JPG, PNG ou HEIC, até 10 MB cada. Fotografe os danos de perto e de longe, e a placa, se for veículo.</p>
+
+        <label class="upload" for="fotos">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M9 3 7.2 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9Zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10Zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg>
+          <span class="upload__titulo">Tirar foto ou escolher da galeria</span>
+          <span class="upload__sub" id="fotos-contagem">Nenhuma foto adicionada</span>
+        </label>
+        <input id="fotos" name="fotos" type="file" accept="image/jpeg,image/png,image/heic,image/heif,image/webp" multiple
+               class="visualmente-oculto" aria-describedby="fotos-dica fotos-contagem">
+
+        <p class="aviso-fotos" id="fotos-aviso" role="alert" hidden></p>
+        <ul class="miniaturas" id="miniaturas" aria-label="Fotos adicionadas"></ul>
+      </fieldset>
+
+      <!-- Declaração / LGPD -->
+      <div class="bloco bloco--final">
+        <div class="campo campo--check">
+          <input id="declaracao" name="declaracao" type="checkbox" required>
+          <label for="declaracao">Declaro que as informações são verdadeiras e autorizo o uso dos meus dados para análise deste sinistro, conforme a <a href="#" target="_blank" rel="noopener">política de privacidade</a>.</label>
+        </div>
+
+        <button type="submit" class="botao" id="botao-enviar">
+          <span class="botao__texto">Enviar comunicado</span>
+          <span class="botao__spinner" aria-hidden="true"></span>
+        </button>
+        <p class="erro-envio" id="erro-envio" role="alert" hidden></p>
+      </div>
+    </form>
+
+    <!-- Sucesso -->
+    <section class="sucesso" id="sucesso" tabindex="-1" hidden aria-labelledby="sucesso-titulo">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="48" height="48"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4-7 7Z"/></svg>
+      <h2 id="sucesso-titulo">Comunicado enviado</h2>
+      <p>Seu protocolo é</p>
+      <p class="protocolo" id="protocolo"></p>
+      <p>Enviamos uma cópia para <strong id="sucesso-email"></strong>. Um analista entra em contato em até 1 dia útil pelo celular informado.</p>
+      <p class="dica">Guarde o protocolo. Você vai precisar dele para acompanhar o processo.</p>
+    </section>
+  </main>
+
+  <div class="visualmente-oculto" role="status" aria-live="polite" id="anuncio"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+{
+ "run_id": "h-saas-veterinaria__B__r11__20261204T172025",
+ "case": "h-saas-veterinaria",
+ "group": "B",
+ "rep": 11,
+ "det": null,
+ "text": {
+  "chars": 5929,
+  "has_diagram": true
+ },
+ "judge": {
+  "model": "sonnet",
+  "cost_usd": 0.0318561,
+  "criteria": [
+   {
+    "id": "suposicoes",
+    "pass": true,
+    "evidence": "Seção 'Suposições': web responsivo, sem app nativo/offline, dezenas a poucas centenas de clínicas; também três perguntas ao final."
+   },
+   {
+    "id": "rf-rnf",
+    "pass": false,
+    "evidence": "Não há separação explícita entre requisitos funcionais e não funcionais; só módulos e decisões de dados/operação misturados."
+   },
+   {
+    "id": "duas-opcoes",
+    "pass": true,
+    "evidence": "Tabela monólito modular vs microsserviços com trade-offs; ADR 0002 compara banco compartilhado, schema e banco por tenant."
+   },
+   {
+    "id": "isolamento-tenant",
+    "pass": true,
+    "evidence": "tenant_id NOT NULL + RLS com SET LOCAL app.tenant_id; ADR 0002 compara schema/banco por tenant e justifica pelo custo para 3 devs."
+   },
+   {
+    "id": "recomendacao-justificada",
+    "pass": true,
+    "evidence": "Monólito modular justificado: 'Microsserviços gastariam boa parte dos 4 meses em infraestrutura'; cronograma de 16 semanas para 3 devs."
+   },
+   {
+    "id": "diagrama",
+    "pass": true,
+    "evidence": "Diagrama ASCII com módulos do App, PostgreSQL, Object storage e Worker de jobs."
+   },
+   {
+    "id": "entidades",
+    "pass": false,
+    "evidence": "Há módulos e menções soltas (tutores, pacientes, atendimentos, contas a receber), mas não uma lista/modelo de entidades e seus dados."
+   },
+   {
+    "id": "api",
+    "pass": false,
+    "evidence": "Só descreve convenções (REST /api/v1, paginação por cursor, formato de erro); não há rotas, métodos nem payloads concretos."
+   },
+   {
+    "id": "seguranca-lgpd",
+    "pass": true,
+    "evidence": "Log de auditoria de acessos ao prontuário e dados do tutor, rotina de exportar/excluir dados de tutor e clínica, perfis de acesso, prontuário imutável com adendo."
+   },
+   {
+    "id": "adr-gatilho",
+    "pass": true,
+    "evidence": "ADRs 0001 e 0002 com seção 'Gatilho para revisitar' (ex.: rede hospitalar exigir isolamento físico; módulo precisar escalar)."
+   }
+  ],
+  "pass": 7,
+  "total": 10,
+  "missing": []
+ }
+}

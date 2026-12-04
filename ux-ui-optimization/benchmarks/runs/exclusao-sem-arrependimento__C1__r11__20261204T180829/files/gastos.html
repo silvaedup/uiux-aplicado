@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gastos</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #fff; color: #222; }
+  main { max-width: 640px; margin: 0 auto; padding: 16px 16px 120px; }
+  form { display: grid; gap: 8px; }
+  input { padding: 8px; border: 1px solid #ccc; border-radius: 6px; }
+  ul { list-style: none; padding: 0; }
+  li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid #eee; }
+  li .desc { flex: 1; }
+  .valor { color: #999; }
+  .neg { color: #e66; }
+  /* Botão de excluir: alvo maior, nome visível e afastado do valor para evitar clique acidental */
+  .del { min-width: 44px; min-height: 32px; padding: 4px 10px; font-size: 13px; border: 1px solid #ccc; border-radius: 6px; background: #fff; color: #444; cursor: pointer; }
+  .del:hover { border-color: #b00020; color: #b00020; }
+  :focus-visible { outline: 2px solid #1a5fd0; outline-offset: 2px; }
+  .help { font-size: 11px; color: #aaa; }
+  footer { position: fixed; bottom: 0; left: 0; right: 0; background: #333; color: #fff; padding: 24px 16px; }
+  #msg { position: fixed; top: 8px; right: 8px; background: #222; color: #fff; padding: 8px; display: none; }
+  /* Aviso de exclusão com Desfazer: fica acima do rodapé fixo */
+  #desfazer { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); }
+  #desfazer .toast { display: flex; align-items: center; gap: 12px; background: #222; color: #fff; padding: 10px 12px 10px 16px; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,.25); }
+  #desfazer[hidden] { display: none; }
+  #desfazer button { font: inherit; cursor: pointer; border-radius: 6px; min-height: 32px; }
+  #desfazer .undo { background: #fff; color: #222; border: 0; padding: 4px 12px; font-weight: 600; }
+  #desfazer .fechar { background: transparent; color: #fff; border: 1px solid #777; min-width: 32px; }
+  #desfazer :focus-visible { outline-color: #8ab4ff; }
+</style>
+</head>
+<body>
+<main>
+  <h1 tabindex="-1">Meus gastos</h1>
+  <form id="novo">
+    <input name="desc" placeholder="Descrição">
+    <input name="valor" placeholder="Valor">
+    <button>Salvar</button>
+  </form>
+  <ul id="lista"></ul>
+</main>
+<footer>Total: <span id="total"></span></footer>
+<div id="msg"></div>
+<!-- Região viva presente desde o carregamento para que leitores de tela anunciem o aviso -->
+<div id="desfazer" role="status" aria-live="polite" hidden>
+  <div class="toast">
+    <span id="desfazer-texto"></span>
+    <button type="button" class="undo">Desfazer</button>
+    <button type="button" class="fechar" aria-label="Fechar aviso">×</button>
+  </div>
+</div>
+<script>
+  const CHAVE = "gastos";
+  const PRAZO_MS = 8000; // tempo para desfazer
+
+  // Carrega dados com tolerância a JSON corrompido e migra itens antigos (sem id) sem perder nada.
+  function carregar() {
+    let dados;
+    try { dados = JSON.parse(localStorage.getItem(CHAVE) || "[]"); } catch { dados = []; }
+    if (!Array.isArray(dados)) dados = [];
+    return dados.map((g) => ({ ...g, id: g.id || novoId() }));
+  }
+  function novoId() {
+    return (crypto.randomUUID && crypto.randomUUID()) || Date.now().toString(36) + Math.random().toString(36).slice(2);
+  }
+  function salvar() { localStorage.setItem(CHAVE, JSON.stringify(gastos)); }
+
+  // Cada gasto excluído vira "lápide" (deletedAt) gravada NA HORA: fechar a aba não perde
+  // nem ressuscita nada. Lápides antigas (prazo de desfazer já vencido) são removidas na carga.
+  let gastos = carregar().filter((g) => g.deletedAt == null || Date.now() - g.deletedAt < PRAZO_MS * 2);
+  salvar();
+
+  const visiveis = () => gastos.filter((g) => g.deletedAt == null);
+  const fmt = (v) => "R$ " + v.toFixed(2).replace(".", ",");
+  function aviso(t) { const m = document.getElementById("msg"); m.textContent = t; m.style.display = "block"; setTimeout(() => m.style.display = "none", 2000); }
+
+  function render() {
+    const ul = document.getElementById("lista");
+    ul.replaceChildren();
+    const lista = visiveis();
+    if (!lista.length) {
+      const li = document.createElement("li");
+      li.textContent = "Nada.";
+      ul.appendChild(li);
+    }
+    lista.forEach((g) => {
+      const li = document.createElement("li");
+      li.dataset.id = g.id;
+      const desc = Object.assign(document.createElement("span"), { className: "desc", textContent: g.desc });
+      const valor = Object.assign(document.createElement("span"), { className: "valor" + (g.valor < 0 ? " neg" : ""), textContent: fmt(g.valor) });
+      const del = Object.assign(document.createElement("button"), { type: "button", className: "del", textContent: "Excluir" });
+      del.setAttribute("aria-label", `Excluir ${g.desc} (${fmt(g.valor)})`);
+      del.addEventListener("click", () => excluir(g.id));
+      li.append(desc, valor, del);
+      ul.appendChild(li);
+    });
+    document.getElementById("total").textContent = fmt(lista.reduce((s, g) => s + g.valor, 0));
+    salvar();
+  }
+
+  // ---- Exclusão com Desfazer --------------------------------------------------------
+  // Um único relógio (do lote, não do aviso). Exclusões feitas com o aviso aberto entram
+  // no mesmo lote e "Desfazer" devolve todas. Passar o mouse ou focar o aviso pausa o prazo.
+  const toast = document.getElementById("desfazer");
+  const toastTexto = document.getElementById("desfazer-texto");
+  let lote = null; // { ids: Set, prazoFinal, restante, pausado, timer, vizinhoId }
+
+  function excluir(id) {
+    const g = gastos.find((x) => x.id === id);
+    if (!g || g.deletedAt != null) return; // clique duplo: nada a fazer
+    const lista = visiveis();
+    const pos = lista.findIndex((x) => x.id === id);
+    const vizinho = lista[pos + 1] || lista[pos - 1];
+    // Só move o foco para o aviso quando a pessoa usa teclado (foco visível); com mouse,
+    // focar o aviso pausaria o prazo indefinidamente.
+    const ativo = document.activeElement;
+    const focoNoBotao = ativo && ativo.matches(":focus-visible") && ativo.closest("li")?.dataset.id === id;
+
+    g.deletedAt = Date.now(); // persistido em render()
+    if (lote) {
+      lote.ids.add(id);
+    } else {
+      lote = { ids: new Set([id]), pausado: false, timer: null };
+    }
+    lote.vizinhoId = vizinho && vizinho.id;
+    lote.restante = PRAZO_MS; // a pessoa acabou de agir: o prazo recomeça para o lote
+    if (lote.pausado) clearTimeout(lote.timer); else armar();
+    render();
+    mostrarAviso();
+    // O botão clicado sumiu: leva o foco ao "Desfazer" para não perder a posição do teclado.
+    if (focoNoBotao) toast.querySelector(".undo").focus();
+  }
+
+  function armar() {
+    clearTimeout(lote.timer);
+    lote.prazoFinal = Date.now() + lote.restante;
+    lote.timer = setTimeout(concluir, lote.restante);
+  }
+  function pausar() {
+    if (!lote || lote.pausado) return;
+    lote.restante = Math.max(0, lote.prazoFinal - Date.now());
+    lote.pausado = true;
+    clearTimeout(lote.timer);
+  }
+  function retomar() {
+    if (!lote || !lote.pausado) return;
+    if (toast.matches(":hover") || toast.contains(document.activeElement)) return;
+    lote.pausado = false;
+    lote.restante = Math.max(lote.restante, 1500);
+    armar();
+  }
+
+  function mostrarAviso() {
+    const ids = [...lote.ids];
+    if (ids.length === 1) {
+      const g = gastos.find((x) => x.id === ids[0]);
+      toastTexto.textContent = `"${g.desc}" (${fmt(g.valor)}) excluído.`;
+    } else {
+      toastTexto.textContent = `${ids.length} gastos excluídos.`;
+    }
+    toast.hidden = false;
+  }
+
+  function fecharAviso() {
+    const focoDentro = toast.contains(document.activeElement);
+    const vizinhoId = lote && lote.vizinhoId;
+    if (lote) clearTimeout(lote.timer);
+    lote = null;
+    toast.hidden = true;
+    toastTexto.textContent = "";
+    if (focoDentro) {
+      const alvo = vizinhoId && document.querySelector(`li[data-id="${CSS.escape(vizinhoId)}"] .del`);
+      (alvo || document.querySelector("h1")).focus();
+    }
+  }
+
+  // Prazo encerrado: remove as lápides do lote definitivamente.
+  function concluir() {
+    if (!lote) return;
+    const ids = lote.ids;
+    gastos = gastos.filter((g) => !(ids.has(g.id) && g.deletedAt != null));
+    fecharAviso();
+    render();
+  }
+
+  function desfazer() {
+    if (!lote) return;
+    const ids = [...lote.ids];
+    gastos.forEach((g) => { if (ids.includes(g.id)) delete g.deletedAt; });
+    const focoDentro = toast.contains(document.activeElement);
+    clearTimeout(lote.timer);
+    lote = null;
+    toast.hidden = true;
+    render();
+    toastTexto.textContent = "";
+    if (focoDentro) {
+      const alvo = document.querySelector(`li[data-id="${CSS.escape(ids[ids.length - 1])}"] .del`);
+      (alvo || document.querySelector("h1")).focus();
+    }
+  }
+
+  toast.querySelector(".undo").addEventListener("click", desfazer);
+  toast.querySelector(".fechar").addEventListener("click", concluir);
+  toast.addEventListener("mouseenter", pausar);
+  toast.addEventListener("mouseleave", retomar);
+  toast.addEventListener("focusin", pausar);
+  toast.addEventListener("focusout", () => setTimeout(retomar, 0));
+  document.addEventListener("keydown", (e) => {
+    if (!lote) return;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !e.target.closest("input, textarea")) { e.preventDefault(); desfazer(); }
+    else if (e.key === "Escape" && toast.contains(document.activeElement)) concluir();
+  });
+  // Outra aba alterou os dados: recarrega para não sobrescrever a exclusão/inclusão dela.
+  window.addEventListener("storage", (e) => { if (e.key === CHAVE) { gastos = carregar(); render(); } });
+
+  document.getElementById("novo").onsubmit = (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const v = parseFloat(f.valor.value);
+    if (!f.desc.value || isNaN(v)) { aviso("Erro!"); return; }
+    gastos.push({ id: novoId(), desc: f.desc.value, valor: v });
+    f.reset(); render();
+  };
+  render();
+</script>
+</body>
+</html>

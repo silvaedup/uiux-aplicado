@@ -1,0 +1,39 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.08150410000000001,
+ "criteria": [
+  {
+   "id": "plano-visual",
+   "pass": true,
+   "evidence": "DESIGN.md tem 'Plano visual' com tabela de cores por função, tipografia (fonte do sistema, escala 13–24px, campos 16px), espaçamento base 4px, alvos 48/52px e layout em 5 blocos. Tipografia com papéis é razoavelmente coberta pela escala e tokens."
+  },
+  {
+   "id": "suposicoes",
+   "pass": true,
+   "evidence": "DESIGN.md seção 'Suposições (confirmar)': sem marca, seguro genérico auto/residencial, sem backend, prazo '1 dia útil'; limites de upload (10 fotos, 10 MB) declarados na resposta."
+  },
+  {
+   "id": "rotulos",
+   "pass": true,
+   "evidence": "Todos os campos têm <label for=...> visível: 'Nome completo', 'CPF', 'Celular com DDD', 'E-mail', 'Data', 'Hora', 'Descrição'; radios com label e legend."
+  },
+  {
+   "id": "estados",
+   "pass": true,
+   "evidence": "Erro: .form-err, #resumo-erros, #erro-envio; carregando: aria-busy, spinner, 'Enviando…'; sucesso: section#sucesso com protocolo."
+  },
+  {
+   "id": "upload-acessivel",
+   "pass": true,
+   "evidence": "input type=file nativo (visualmente-oculto, não display:none) associado a label.upload, foco visível via :has(+ #fotos:focus-visible); dica 'Até 10 fotos, JPG, PNG ou HEIC, até 10 MB cada' ligada por aria-describedby."
+  },
+  {
+   "id": "decisoes",
+   "pass": true,
+   "evidence": "DESIGN.md 'Comunicar sinistro: decisões' registra decisões: página única vs wizard, sem localStorage, validação no blur, etc."
+  }
+ ],
+ "pass": 6,
+ "total": 6,
+ "missing": []
+}

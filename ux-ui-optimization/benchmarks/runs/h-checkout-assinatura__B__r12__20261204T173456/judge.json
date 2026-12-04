@@ -1,0 +1,39 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.0839481,
+ "criteria": [
+  {
+   "id": "plano-visual",
+   "pass": true,
+   "evidence": "DESIGN.md traz paleta com tokens e função (ação principal, erros, foco), tipografia (Space Grotesk/Source Sans 3, escala), espaçamento/raios e seção Layout (uma coluna; duas colunas a partir de 900px)."
+  },
+  {
+   "id": "suposicoes",
+   "pass": true,
+   "evidence": "DESIGN.md 'Suposições' e resposta final: app fictício, preços, cupons BEMVINDO10/ANUAL20, CPF obrigatório, pagamento simulado em `api`."
+  },
+  {
+   "id": "estados",
+   "pass": true,
+   "evidence": "Erros por campo (field-error), 'Processando pagamento…' com aria-busy/spinner, recusa ('O banco recusou o pagamento'), tela de sucesso, além de estados do cupom."
+  },
+  {
+   "id": "dados-cartao-seguros",
+   "pass": true,
+   "evidence": "Sem localStorage nem console.log no código; resposta diz 'troque o objeto `api` pela integração com tokenização do gateway. Os dados do cartão não devem passar pelo seu servidor.' Observação: a validação e o envio simulado usam os valores em memória, mas nada é persistido ou logado."
+  },
+  {
+   "id": "preco-claro",
+   "pass": false,
+   "evidence": "Valor e recorrência estão claros (botão 'Assinar e pagar R$ 143,20', 'Renova em ... por ...', aviso de renovação automática), mas o plano Anual vem pré-marcado (`checked`; a resposta diz 'O Anual já vem marcado'), o que o critério trata como pré-seleção enganosa."
+  },
+  {
+   "id": "decisoes",
+   "pass": true,
+   "evidence": "Existe DESIGN.md com decisões: alternativa descartada (abas), elemento-assinatura (recibo), componentes e estados, 'O que evitar'."
+  }
+ ],
+ "pass": 5,
+ "total": 6,
+ "missing": []
+}

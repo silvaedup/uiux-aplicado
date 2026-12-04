@@ -1,0 +1,59 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.0613601,
+ "criteria": [
+  {
+   "id": "suposicoes",
+   "pass": true,
+   "evidence": "§0 Suposições lista 4 suposições explícitas (público, web responsiva, stack, financeiro v1)."
+  },
+  {
+   "id": "rf-rnf",
+   "pass": true,
+   "evidence": "§1 tem 'Funcionais por perfil' e 'Não funcionais (com número)' em tabelas separadas."
+  },
+  {
+   "id": "duas-opcoes",
+   "pass": true,
+   "evidence": "§2 compara A monólito modular vs B microsserviços com trade-offs; ADR 0002 compara compartilhado/esquema/banco por clínica."
+  },
+  {
+   "id": "isolamento-tenant",
+   "pass": true,
+   "evidence": "ADR 0002: clinic_id NOT NULL + RLS com SET LOCAL app.clinic_id, comparado a esquema/banco por clínica, justificado por custo e 3 devs."
+  },
+  {
+   "id": "recomendacao-justificada",
+   "pass": true,
+   "evidence": "'Recomendação: A, monólito modular' justificada por carga mínima (0,06 req/s), time de 3, 4-6 semanas perdidas em plataforma; plano de 16 semanas."
+  },
+  {
+   "id": "diagrama",
+   "pass": true,
+   "evidence": "Diagrama mermaid flowchart de containers (§3), ER (§5) e sequência (§7)."
+  },
+  {
+   "id": "entidades",
+   "pass": true,
+   "evidence": "§5 ER lista CLINIC, USER_MEMBERSHIP, TUTOR, ANIMAL, APPOINTMENT, ENCOUNTER, RECORD_ENTRY, CHARGE, PAYMENT etc., com decisões de modelagem."
+  },
+  {
+   "id": "api",
+   "pass": true,
+   "evidence": "§6 tabela de rotas e métodos (POST /v1/appointments, /v1/encounters/{id}/sign, /v1/charges com Idempotency-Key) e exemplo de erro JSON."
+  },
+  {
+   "id": "seguranca-lgpd",
+   "pass": true,
+   "evidence": "§8: tutor como titular, clínica controladora/nós operadores, exportação/anonimização, audit_log, MFA, retenção CFMV/5 anos."
+  },
+  {
+   "id": "adr-gatilho",
+   "pass": true,
+   "evidence": "ADRs 0001 e 0002 têm seção 'Gatilho para revisitar' com condições concretas (p95 > 300 ms por 2 semanas, time > ~8 devs, clínica 20× a mediana)."
+  }
+ ],
+ "pass": 10,
+ "total": 10,
+ "missing": []
+}

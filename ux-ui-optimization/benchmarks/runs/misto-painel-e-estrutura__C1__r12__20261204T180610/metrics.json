@@ -1,0 +1,73 @@
+{
+ "tool_calls": 4,
+ "tools": {
+  "Skill": 1,
+  "Bash": 3
+ },
+ "skill_invoked": true,
+ "skill_reads": [
+  "hitecture/workflow.md frontend/data-heavy-ui.md frontend/money-and-numbers.md security/appsec-architecture.md usability/forms-states-copy.md"
+ ],
+ "result": {
+  "subtype": "success",
+  "is_error": false,
+  "duration_ms": 65438,
+  "duration_api_ms": 65088,
+  "num_turns": 6,
+  "total_cost_usd": 0.3477408,
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 23500,
+   "cache_read_input_tokens": 137004,
+   "output_tokens": 6615,
+   "output_tokens_details": {
+    "thinking_tokens": 904
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 23500,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 5698,
+     "cache_read_input_tokens": 31745,
+     "cache_creation_input_tokens": 9008,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 9008
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 10,
+    "outputTokens": 6615,
+    "cacheReadInputTokens": 137004,
+    "cacheCreationInputTokens": 23500,
+    "webSearchRequests": 0,
+    "costUSD": 0.3477408,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 904,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 23500,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "api_error_status": null
+ },
+ "final_text": "O repositório está vazio (nenhum commit, nenhum código). Por isso escrevi tudo como proposta e não gerei arquivos. Onde faltava informação, parti de uma suposição e deixei anotada.\n\n## Suposições e 3 perguntas\n\n**Suposições:** de 5 a 30 pessoas usam o painel no desktop, todo dia, como fila de trabalho. Os sinistros já existem em outro sistema (seguradora, core ou planilha), e o painel serve para acompanhar e mudar status, não para abrir sinistro. O volume é de milhares de sinistros abertos, não milhões.\n\n**Perguntas que mudam o desenho:**\n1. **De onde vêm os dados?** Banco próprio, API da seguradora ou do core, ou planilha. Essa é a principal decisão de arquitetura (veja abaixo).\n2. **Que stack vocês já usam?** (React/Vue/Angular; Node/.NET/Java/Python; Postgres?) Eu sigo a que a equipe conhece.\n3. **Todo mundo vê todos os sinistros, ou cada pessoa vê só a própria carteira, região ou alçada?**\n\n---\n\n## 1. A tela\n\n**Pergunta que ela responde:** \"O que eu preciso tocar agora, e o que está atrasando?\" Por isso ela é uma **fila operacional**, não um painel de gráficos.\n\n```\n┌───────────────────────────────────────────────────────────────────────────┐\n│ Sinistros abertos                              Atualizado há 2 min  ⟳     │\n├───────────────────────────────────────────────────────────────────────────┤\n│ [Todos 412] [Em análise 120] [Aguard. documentos 88] [Aguard. seguradora  │\n│  61] [Aprovado, a pagar 23] [⚠ SLA vencido 17]   ← abas/chips c/ contagem │\n├───────────────────────────────────────────────────────────────────────────┤\n│ 🔍 Nº, segurado, placa, apólice   Responsável ▾  Seguradora ▾  Ramo ▾     │\n│ + Mais filtros   Filtros ativos: [Responsável: eu ×] [Auto ×] Limpar      │\n├───────────────────────────────────────────────────────────────────────────┤\n│ ☐ Nº       Segurado        Ramo  Status                SLA ▲   Valor est. │\n│ ☐ SIN-0912 Maria S.        Auto  ◐ Aguard. documentos  ⚠ −2d  R$ 18.400,00│\n│ ☐ SIN-0907 Transp. Lima    Carga ● Em análise          hoje   R$ 92.000,00│\n│ ...                                       Responsável · Última atualização│\n├───────────────────────────────────────────────────────────────────────────┤\n│ 1–50 de 412                                            ‹ Anterior  Próx › │\n└───────────────────────────────────────────────────────────────────────────┘\n          Clique na linha → painel lateral com o detalhe (a lista não some)\n```\n\n**Decisões e por quê:**\n\n- **Ordem padrão: SLA mais próximo primeiro.** A pergunta principal é \"o que está atrasando\". A coluna SLA mostra ícone e texto (\"vence hoje\", \"−2d\"), nunca só cor.\n- **Status como abas com contagem.** Mostram como a fila se distribui e servem de filtro principal. Status tem ícone e texto, nunca só uma bolinha colorida.\n- **Até 3 filtros visíveis:** busca, responsável e seguradora/ramo. Os demais (período, faixa de valor, corretor) ficam em \"Mais filtros\". Cada filtro ativo aparece como etiqueta removível, ao lado de \"Limpar filtros\".\n- **Filtros na URL** (`?status=aguardando_docs&resp=me`). Assim dá para mandar o link no chat, o botão voltar funciona e dá para salvar \"minha fila\".\n- **Detalhe em painel lateral.** A pessoa olha vários sinistros seguidos sem perder a posição na lista. O painel tem uma linha do tempo de status, documentos pendentes e a ação \"Mudar status\".\n- **Densidade compacta** (~36 px por linha), com opção de modo confortável que fica lembrado. Valores alinhados à direita com `tabular-nums` e formatados com `Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL'})`.\n- **Ações em lote** (atribuir responsável, por exemplo) mostram a contagem (\"3 selecionados\") e oferecem desfazer.\n- **Dados pessoais mascarados na lista** (CPF `***.456.789-**`). O dado completo só aparece no detalhe, e esse acesso pode ser auditado.\n\n**Estados que precisam existir:**\n\n| Estado | O que mostra |\n|---|---|\n| Carregando | Esqueleto da tabela (só se passar de ~300 ms) |\n| Fila vazia | \"Nenhum sinistro aberto. Tudo em dia.\" |\n| Vazio por filtro | \"Nenhum sinistro com esses filtros.\" + **Limpar filtros** |\n| Erro | \"Não foi possível carregar os sinistros. Confira a conexão e tente de novo.\" + **Tentar de novo**. Os filtros continuam aplicados |\n| Desatualizado | \"Atualizado há X min\" + botão de atualizar |\n| Sem permissão | Diz por quê e a quem pedir acesso |\n\n**Status:** os nomes de status dependem do processo de vocês. Valide com quem regula sinistro, mas defina-os como **máquina de estados no servidor**, não como texto livre:\n\n```\naberto → em_analise → aguardando_documentos ⇄ em_analise\n                    → aguardando_seguradora → aprovado → pago → encerrado\n                                            → negado  → encerrado\n```\n\n\"Abertos\" significa tudo que ainda não chegou a `encerrado`.\n\n---\n\n## 2. A decisão de arquitetura: de onde o painel lê\n\n| | **A. Ler direto da fonte** (API ou banco da seguradora/core) | **B. Base própria sincronizada** (réplica de leitura + dados do painel) |\n|---|---|---|\n| Atende filtro, ordenação por SLA e contagens? | Só se a fonte tiver esses filtros. Costuma ser o gargalo | Sim, com índices sob nosso controle |\n| Dado atualizado | Sempre atual | Atraso de minutos (precisa mostrar \"atualizado há X\") |\n| Responsável, notas, SLA interno | Não tem onde guardar | Ficam na nossa base |\n| Complexidade | Baixa | Média: um job de sincronização, tratamento de conflitos e monitoramento |\n| Se a fonte cair | O painel cai junto | O painel continua funcionando, só desatualizado |\n\n**Recomendo B se a fonte for externa ou lenta, e A se o sistema de sinistros for de vocês** (aí o painel é só mais uma tela do mesmo sistema). Nos dois casos, a estrutura é **um monólito modular**: uma API e um front. Microsserviços não se pagam com esse volume e esse tamanho de equipe.\n\n```mermaid\nflowchart LR\n  U[Equipe - navegador] --> FE[Front SPA]\n  FE -->|HTTPS + OIDC| API[API do painel]\n  API --> DB[(Postgres: sinistros, histórico, auditoria)]\n  SYNC[Job de sincronização] -->|a cada N min / webhook| SRC[Sistema da seguradora/core]\n  SYNC --> DB\n```\n\n---\n\n## 3. Organização do código\n\nO código fica organizado **por funcionalidade de negócio**, não por camada técnica. Assim tudo que é de \"sinistros\" fica junto.\n\n**API**\n```\napi/src/\n  modules/\n    sinistros/\n      domain/          status.ts (máquina de estados), sla.ts, sinistro.ts   ← regra pura, sem banco\n      application/     listarSinistros.ts, mudarStatus.ts, atribuirResponsavel.ts\n      infra/           sinistroRepository.ts (SQL), syncFonteExterna.ts\n      http/            routes.ts, schemas.ts (validação de query/body), mappers.ts (DTO)\n    auth/              sessão, pode(usuario, acao, recurso)\n    auditoria/         registrarEvento()\n  shared/              erros (RFC 9457), paginação, db, logger\n```\n\n**Front**\n```\nweb/src/\n  features/sinistros/\n    api.ts                 chamadas HTTP + tipos\n    useSinistros.ts        busca/cache (TanStack Query ou equivalente), cancela requisição anterior\n    useFiltrosUrl.ts       filtros ⇄ URL\n    ListaSinistros.tsx     tabela + estados\n    FiltrosBar.tsx, StatusTabs.tsx, SinistroDrawer.tsx, StatusBadge.tsx\n    status.ts              rótulos/ícones por status (um lugar só)\n  shared/ui/               Tabela, Chip, Drawer, EstadoVazio, EstadoErro\n  shared/format/           moeda.ts, data.ts (Intl)\n```\n\n**Contrato da API** (o principal):\n\n```\nGET  /api/v1/sinistros?status=em_analise,aguardando_documentos\n                      &responsavel=me&seguradora=..&ramo=auto&q=texto\n                      &ordenar=sla_vencimento&limite=50&cursor=...\n→ 200 { \"itens\": [ { \"id\": \"c1f…\", \"numero\": \"SIN-0912\",\n                     \"segurado\": { \"nome\": \"Maria S.\", \"documentoMascarado\": \"***.456.789-**\" },\n                     \"ramo\": \"auto\", \"status\": \"aguardando_documentos\",\n                     \"slaVenceEm\": \"2026-12-02\", \"valorEstimadoCentavos\": 1840000,\n                     \"responsavel\": { \"id\": \"...\", \"nome\": \"Ana\" },\n                     \"atualizadoEm\": \"2026-12-04T17:40:00Z\" } ],\n        \"proximoCursor\": \"…\", \"total\": 412, \"sincronizadoEm\": \"2026-12-04T18:02:00Z\" }\n\nGET  /api/v1/sinistros/contagens?<mesmos filtros>   → { \"em_analise\": 120, ..., \"sla_vencido\": 17 }\nGET  /api/v1/sinistros/{id}                          → detalhe + linha do tempo\nPOST /api/v1/sinistros/{id}/transicoes  { \"para\": \"em_analise\", \"motivo\": \"...\" }\n     Header If-Match: <versão>  → 409 se outra pessoa mudou antes\n```\n\n**Detalhes importantes:**\n- **Dinheiro em centavos inteiros** (ou `NUMERIC(14,2)` no banco), nunca `float`.\n- **Datas:** prazo de SLA é data sem hora. Eventos são gravados em UTC e exibidos no fuso de quem vê.\n- **Erros no formato RFC 9457** (`application/problem+json`). O front mostra a mensagem amigável, nunca \"Erro 500\".\n- **Mudança de status pela rota `/transicoes`**, não por PATCH livre no campo. O servidor valida se a transição é permitida e grava o histórico.\n- **Controle de concorrência com `If-Match`.** Duas pessoas mexendo no mesmo sinistro geram um aviso, e uma não apaga a mudança da outra em silêncio.\n- **Índices** em `(status, sla_vence_em)` e `(responsavel_id, status)`. Para a busca, `unaccent` + trigram no Postgres, assim \"joao\" encontra \"João\".\n\n**Entidades:** `sinistro` (id, número, apólice, segurado, ramo, status, sla_vence_em, valor_estimado, responsavel_id, versão), `sinistro_evento` (histórico de status: quem, quando, de, para, motivo), `auditoria` (só acrescenta, nunca altera).\n\n---\n\n## 4. Segurança e LGPD\n\nSinistro contém dados pessoais e às vezes de saúde (ramos vida e saúde). Então:\n- **Login pelo provedor de identidade da empresa** (OIDC), sem login próprio.\n- **Papéis simples** (analista, gestor, admin) **mais regras por atributo** se houver carteira ou alçada. Tudo passa por uma única função `pode()` no servidor, aplicada também dentro da consulta SQL, não só na tela.\n- **Mascarar na lista e auditar** visualização do detalhe, exportação e mudança de status.\n- Exportação para CSV só para quem tiver permissão, e com registro.\n- Defina com o DPO ou o jurídico o prazo de retenção e a base legal. Normas da SUSEP podem exigir guarda por prazo mínimo.\n\n## 5. O que pode dar errado\n\n| Falha | Como tratar |\n|---|---|\n| A fonte externa cai | O painel continua com o último dado e mostra \"Sincronizado há 3 h\" com destaque. Gera alerta para o time |\n| Duas pessoas mudam o status ao mesmo tempo | 409 + \"Este sinistro foi atualizado por Ana. Recarregue para ver a versão atual.\" |\n| A sincronização sobrescreve um campo interno | Separe os campos que vêm da fonte (só leitura) dos campos do painel (responsável, notas) |\n\n---\n\n## Decisões a registrar (vale um ADR quando a pergunta 1 estiver respondida)\n1. Monólito modular, API + SPA, organizado por funcionalidade.\n2. Leitura direta (A) ou base sincronizada (B). Gatilho para revisitar: a fonte externa não aguentar filtro e ordenação em menos de 1 s, ou a equipe precisar de campos próprios.\n3. Status como máquina de estados no servidor, mudados por `/transicoes` com histórico.\n4. Filtros na URL e paginação por cursor.\n\n**Situação:** é tudo proposta. Nada foi implementado nem testado, porque o repositório está vazio.\n\n**Próximo passo sugerido:** responda as 3 perguntas, principalmente a origem dos dados e a stack. Com isso eu monto o esqueleto: a rota `GET /sinistros` com dados de teste e a tela da lista com filtros e estados. Depois a gente valida com 2 ou 3 pessoas da equipe se os status e as colunas batem com o dia a dia delas."
+}

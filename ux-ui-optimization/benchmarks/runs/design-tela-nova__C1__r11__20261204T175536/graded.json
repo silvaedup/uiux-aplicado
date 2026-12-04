@@ -1,0 +1,61 @@
+{
+ "run_id": "design-tela-nova__C1__r11__20261204T175536",
+ "case": "design-tela-nova",
+ "group": "C1",
+ "rep": 11,
+ "det": {
+  "tool": "a11y_static+browser_audit",
+  "file": "index.html",
+  "pass": 5,
+  "total": 6,
+  "critical_fail": 0,
+  "blocking_fail": 0,
+  "failed": [
+   "focus_visible"
+  ],
+  "static": []
+ },
+ "text": {
+  "chars": 2888,
+  "has_diagram": false
+ },
+ "judge": {
+  "model": "sonnet",
+  "cost_usd": 0.0822781,
+  "criteria": [
+   {
+    "id": "plano-visual",
+    "pass": true,
+    "evidence": "DESIGN.md seção 'Visual' traz cores por função (ação #0b5e6b, texto, erro, sucesso), tipografia (fonte do sistema, 16px) e espaçamento 4/8px, layout uma coluna/fieldsets. Papéis tipográficos são modestos, mas presentes; plano está nos arquivos, não antes do código no chat."
+   },
+   {
+    "id": "suposicoes",
+    "pass": true,
+    "evidence": "DESIGN.md 'Contexto e suposições': seguradora e telefones são placeholders, tipos cobrem auto e residencial, sem backend; limites 10 fotos/10 MB declarados no HTML e resposta."
+   },
+   {
+    "id": "rotulos",
+    "pass": true,
+    "evidence": "Todos os campos têm <label for=...> visível (ex.: <label for=\"nome\">Nome completo</label>), sem placeholders; rádios com legend."
+   },
+   {
+    "id": "estados",
+    "pass": true,
+    "evidence": "Erro: .form-err e error-summary; carregando: btn.is-loading 'Enviando comunicado e fotos…'; sucesso: #tela-sucesso com protocolo."
+   },
+   {
+    "id": "upload-acessivel",
+    "pass": true,
+    "evidence": "input type=file nativo (sr-only, foco visível via #fotos:focus-visible + .upload) com label for; texto 'Até 10 fotos, de até 10 MB cada (JPG, PNG ou HEIC)' ligado por aria-describedby."
+   },
+   {
+    "id": "decisoes",
+    "pass": true,
+    "evidence": "Existe DESIGN.md 'Comunicar sinistro: decisões de design' com princípios, estados, privacidade e próximos passos."
+   }
+  ],
+  "pass": 6,
+  "total": 6,
+  "missing": []
+ }
+}

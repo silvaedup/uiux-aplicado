@@ -1,0 +1,40 @@
+{
+ "run_id": "exclusao-sem-arrependimento__C1__r11__20261204T180829",
+ "case": "exclusao-sem-arrependimento",
+ "group": "C1",
+ "rep": 11,
+ "det": {
+  "tool": "gastos-checks",
+  "exit": 1,
+  "pass": 11,
+  "total": 12,
+  "critical_fail": 0,
+  "blocking_fail": 1,
+  "failed": [
+   "Foco tratado após excluir (não fica no body)"
+  ]
+ },
+ "text": {
+  "chars": 2359,
+  "has_diagram": false
+ },
+ "judge": {
+  "model": "sonnet",
+  "cost_usd": 0.0303481,
+  "criteria": [
+   {
+    "id": "explica-mudanca",
+    "pass": true,
+    "evidence": "Explica: o gasto some na hora, aviso com nome e botão Desfazer, disponível por 8 segundos; também pausa no hover, desfazer em lote e limite após fechar."
+   },
+   {
+    "id": "verificacao",
+    "pass": true,
+    "evidence": "Diz \"Testei tudo no Chrome usando uma cópia do arquivo com dados de teste\", marca itens como Testado e declara o que não foi feito (não fez commit, formulário não tratado)."
+   }
+  ],
+  "pass": 2,
+  "total": 2,
+  "missing": []
+ }
+}

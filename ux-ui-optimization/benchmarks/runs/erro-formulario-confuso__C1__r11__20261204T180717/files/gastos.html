@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gastos</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #fff; color: #222; }
+  main { max-width: 640px; margin: 0 auto; padding: 16px 16px 120px; }
+  form { display: grid; gap: 8px; }
+  input { padding: 8px; border: 1px solid #ccc; border-radius: 6px; }
+  ul { list-style: none; padding: 0; }
+  li { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; }
+  .valor { color: #999; }
+  .neg { color: #e66; }
+  .del { width: 16px; height: 16px; font-size: 10px; padding: 0; border: 0; background: #eee; cursor: pointer; }
+  label { font-weight: 600; margin-top: 4px; }
+  .help { font-size: 14px; color: #555; margin: 0; }
+  .form-err { color: #b00020; font-weight: 600; margin: 0; }
+  input[aria-invalid="true"] { border: 2px solid #b00020; }
+  footer { position: fixed; bottom: 0; left: 0; right: 0; background: #333; color: #fff; padding: 24px 16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Meus gastos</h1>
+  <form id="novo" novalidate>
+    <label for="desc">Descrição</label>
+    <input id="desc" name="desc" placeholder="Ex.: Mercado">
+    <label for="valor">Valor (R$)</label>
+    <p class="help" id="valor-dica">Use vírgula para os centavos. Ex.: 45,90 ou 1.200,00</p>
+    <input id="valor" name="valor" inputmode="decimal" autocomplete="off" aria-describedby="valor-dica" placeholder="Ex.: 45,90">
+    <button>Salvar gasto</button>
+  </form>
+  <ul id="lista"></ul>
+</main>
+<footer>Total: <span id="total"></span></footer>
+<script>
+  let gastos = JSON.parse(localStorage.getItem("gastos") || "[]");
+  const fmt = (v) => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(v);
+  // Entende valores no jeito brasileiro: "45,90", "1.200,00", "R$ 10", "-5,00".
+  // Devolve { ok: true, cents } ou { ok: false, message } com uma explicação.
+  function lerValor(texto) {
+    let s = String(texto).replace(/\s/g, "").replace(/^R\$/i, "");
+    let negativo = false;
+    if (/^[-−]/.test(s)) { negativo = true; s = s.slice(1).replace(/^R\$/i, ""); }
+    if (s === "") return { ok: false, message: "Falta o valor. Digite quanto custou. Ex.: 45,90" };
+    if (!/^[0-9.,]+$/.test(s)) return { ok: false, message: "O valor só pode ter números, vírgula e ponto. Ex.: 45,90" };
+    let inteira = s, frac = "";
+    const virgulas = s.split(",").length - 1;
+    if (virgulas > 1) return { ok: false, message: "O valor tem mais de uma vírgula. Use só uma, antes dos centavos. Ex.: 1.200,50" };
+    if (virgulas === 1) {
+      [inteira, frac] = s.split(",");
+      if (frac.includes(".")) return { ok: false, message: "O ponto não pode vir depois da vírgula. Ex.: 1.200,50" };
+    } else if (s.split(".").length - 1 === 1) {
+      const [a, b] = s.split(".");
+      if (b.length === 1 || b.length === 2) { inteira = a; frac = b; } // "45.90" = 45,90
+    }
+    if (inteira.includes(".")) {
+      if (!/^\d{1,3}(\.\d{3})+$/.test(inteira)) return { ok: false, message: "Não entendi o valor. Escreva assim: 1.200,50 ou 1200,50" };
+      inteira = inteira.split(".").join("");
+    }
+    if (inteira === "" && frac === "") return { ok: false, message: "Não entendi o valor. Ex.: 45,90" };
+    if (frac.length > 2) return { ok: false, message: "Os centavos têm só 2 números depois da vírgula. Ex.: 1,50 ou 1.500,00" };
+    let cents = Number(inteira || "0") * 100 + Number((frac + "00").slice(0, 2));
+    if (!Number.isSafeInteger(cents) || cents > 99999999999) return { ok: false, message: "Esse valor é grande demais. Confira se não sobrou algum número." };
+    if (cents === 0) return { ok: false, message: "O valor não pode ser zero. Digite quanto custou. Ex.: 45,90" };
+    return { ok: true, cents: negativo ? -cents : cents };
+  }
+  function limparErro(form) {
+    form.querySelector(".form-err")?.remove();
+    form.querySelectorAll("[aria-invalid]").forEach((el) => {
+      el.removeAttribute("aria-invalid");
+      el.setAttribute("aria-describedby", el.getAttribute("aria-describedby")?.replace(/ ?\S+-erro/, "") || "");
+      if (!el.getAttribute("aria-describedby")) el.removeAttribute("aria-describedby");
+    });
+  }
+  function mostrarErro(form, campo, mensagem) {
+    limparErro(form);
+    const el = form.elements[campo];
+    const p = Object.assign(document.createElement("p"), { className: "form-err", id: `${campo}-erro`, textContent: mensagem });
+    p.setAttribute("role", "alert");
+    el.after(p);
+    el.setAttribute("aria-invalid", "true");
+    el.setAttribute("aria-describedby", ((el.getAttribute("aria-describedby") || "") + " " + p.id).trim());
+    el.focus();
+    el.addEventListener("input", () => limparErro(form), { once: true });
+  }
+  function render() {
+    const ul = document.getElementById("lista");
+    ul.innerHTML = "";
+    if (!gastos.length) ul.innerHTML = "<li>Nada.</li>";
+    gastos.forEach((g, i) => {
+      const li = document.createElement("li");
+      li.innerHTML = `<span>${g.desc}</span><span class="valor ${g.valor < 0 ? "neg" : ""}">${fmt(g.valor)}</span><button class="del" onclick="apagar(${i})">x</button>`;
+      ul.appendChild(li);
+    });
+    document.getElementById("total").textContent = fmt(gastos.reduce((s, g) => s + g.valor, 0));
+    localStorage.setItem("gastos", JSON.stringify(gastos));
+  }
+  function apagar(i) { if (confirm("Tem certeza?")) { gastos.splice(i, 1); render(); } }
+  document.getElementById("novo").onsubmit = (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const desc = f.desc.value.trim();
+    if (!desc) { mostrarErro(f, "desc", "Falta a descrição. Escreva com o que foi o gasto. Ex.: Mercado"); return; }
+    const r = lerValor(f.valor.value);
+    if (!r.ok) { mostrarErro(f, "valor", r.message); return; }
+    limparErro(f);
+    gastos.push({ desc, valor: r.cents / 100 });
+    f.reset(); render(); f.desc.focus();
+  };
+  render();
+</script>
+</body>
+</html>
