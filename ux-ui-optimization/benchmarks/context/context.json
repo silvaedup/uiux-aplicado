@@ -1,0 +1,97 @@
+{
+ "bytes_per_token": 2.4,
+ "description_tokens": {
+  "B": 298,
+  "C": 380
+ },
+ "skill_md_tokens": {
+  "B": 2960,
+  "C": 4491
+ },
+ "references_total_tokens": {
+  "B": 11124,
+  "C": 47003
+ },
+ "largest_refs_C": [
+  [
+   4221,
+   "references/accessibility/wcag22.md"
+  ],
+  [
+   2425,
+   "references/usability/destructive-actions.md"
+  ],
+  [
+   2386,
+   "references/usability/heuristics.md"
+  ],
+  [
+   2366,
+   "references/visual-design/art-direction.md"
+  ],
+  [
+   2190,
+   "references/frontend/web-interface-checklist.md"
+  ],
+  [
+   1869,
+   "references/architecture/patterns.md"
+  ]
+ ],
+ "routes": [
+  {
+   "cenario": "A rápido: contraste de um botão",
+   "B": 7378,
+   "C": 4491,
+   "delta_%": -39.1
+  },
+  {
+   "cenario": "A completo: formulário com erro (HTML)",
+   "B": 7378,
+   "C": 7326,
+   "delta_%": -0.7
+  },
+  {
+   "cenario": "A completo: exclusão com desfazer",
+   "B": 7378,
+   "C": 7896,
+   "delta_%": 7.0
+  },
+  {
+   "cenario": "A completo: formulário React",
+   "B": 9865,
+   "C": 7988,
+   "delta_%": -19.0
+  },
+  {
+   "cenario": "A profundo: auditoria WCAG ampla",
+   "B": 7378,
+   "C": 13288,
+   "delta_%": 80.1
+  },
+  {
+   "cenario": "B completo: tela nova",
+   "B": 9458,
+   "C": 8712,
+   "delta_%": -7.9
+  },
+  {
+   "cenario": "C completo: estrutura para 2 devs",
+   "B": 5099,
+   "C": 6265,
+   "delta_%": 22.9
+  },
+  {
+   "cenario": "C profundo: SaaS multi-tenant",
+   "B": 5099,
+   "C": 9742,
+   "delta_%": 91.1
+  },
+  {
+   "cenario": "A+C: painel + estrutura",
+   "B": 7179,
+   "C": 7823,
+   "delta_%": 9.0
+  }
+ ]
+}

@@ -12,7 +12,8 @@ Verifica:
   warning : SKILL.md com > 500 linhas; description sem "quando usar" reconhecível; arquivo em
             references/ que nenhum outro arquivo cita (órfão); parágrafo idêntico (>= 200 caracteres)
             repetido entre arquivos; script sem docstring/cabeçalho de uso.
-  info    : tamanho do SKILL.md (linhas, palavras, tokens estimados = caracteres/4) e da skill.
+  info    : tamanho do SKILL.md (linhas, palavras, tokens estimados = bytes/2.4, razão calibrada
+            para português em benchmarks/context/measure_context.py) e da skill.
 
 Caminhos com alternativas no formato `references/frameworks/<a|b|c>.md` são expandidos.
 Código de saída: 0 sem erros (com --strict: sem erros nem avisos); 1 com achados; 2 erro de uso.
@@ -140,7 +141,7 @@ def validate(root: Path):
             if not re.search(r"Uso:|Usage:", head):
                 add("warning", "script sem cabeçalho de uso", p.relative_to(root).as_posix())
     total = sum(len(t) for p, t in texts.items())
-    info = {"skill_md_lines": lines, "skill_md_words": len(text.split()), "skill_md_tokens_est": len(text) // 4,
+    info = {"skill_md_lines": lines, "skill_md_words": len(text.split()), "skill_md_tokens_est": round(len(text.encode()) / 2.4),
             "description_chars": len(desc), "files": len(files), "text_chars": total}
     return f, info
 
