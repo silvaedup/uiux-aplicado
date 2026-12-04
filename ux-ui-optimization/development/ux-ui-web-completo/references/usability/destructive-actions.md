@@ -27,7 +27,7 @@ Nunca combine "Tem certeza?" + Desfazer na mesma ação simples: é atrito duplo
 1. Clique em Excluir → o item some na hora; a exclusão lógica é enviada/gravada já.
 2. Aviso "Gasto excluído. [Desfazer]" em contêiner `role="status"` que existe no DOM desde o início. Se o botão clicado sumiu, mova o foco para "Desfazer"; ao fechar o aviso com foco dentro, devolva o foco a um ponto lógico (título, item vizinho).
 3. **Um único relógio**: o prazo pertence ao controlador, não ao aviso. Passar o mouse ou focar o aviso pausa **o prazo real** (WCAG 2.2.1); pausar duas vezes não desconta tempo duas vezes.
-4. Exclusões seguidas com o aviso aberto entram no mesmo **lote**: "2 gastos excluídos. [Desfazer]" restaura os dois.
+4. Exclusões seguidas com o aviso aberto entram no mesmo **lote**: "2 itens excluídos. [Desfazer]" restaura os dois.
 5. Prazo terminou → remoção definitiva (ou nada, se o servidor retém na lixeira).
 6. Desfazer → restauração. Se falhar, o item continua na lixeira e a pessoa é avisada com o próximo passo.
 
@@ -52,4 +52,4 @@ Implementação de referência, sem dependências, testada (consecutivas, simult
 
 ## 6. Testes obrigatórios (Completo/Profundo)
 
-Exclusões consecutivas (o item certo some); simultâneas; desfazer lote; desfazer depois do prazo (não faz nada); duplo clique; resposta fora de ordem; falha ao excluir (volta a aparecer + aviso); falha ao restaurar (continua recuperável + aviso); fechar/recarregar durante o prazo (nada perdido, nada ressuscitado); pausa do aviso não encurta nem estoura o prazo; exclusão do último item da lista (estado vazio correto). Para `gastos.html`: `node evals/functional/gastos-checks.cjs <arquivo>`.
+Exclusões consecutivas (o item certo some); simultâneas; desfazer lote; desfazer depois do prazo (não faz nada); duplo clique; resposta fora de ordem; falha ao excluir (volta a aparecer + aviso); falha ao restaurar (continua recuperável + aviso); fechar/recarregar durante o prazo (nada perdido, nada ressuscitado); pausa do aviso não encurta nem estoura o prazo; exclusão do último item da lista (estado vazio correto).

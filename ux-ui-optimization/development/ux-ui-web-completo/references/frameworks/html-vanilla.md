@@ -1,6 +1,6 @@
 # HTML, CSS e JavaScript sem framework
 
-Exemplo completo e testado: `evals/functional/melhora-ux-geral/referencia/gastos.html` (erro inline, exclusão com desfazer por id, toast acessível, alvos, foco). Padrões sem dependência em `assets/patterns/` (`money.mjs`, `deferred-delete.mjs`) — copie para o projeto ou importe como módulo (`<script type="module">`).
+Padrões testados e sem dependência em `assets/patterns/`: `money.mjs` (entrada monetária) e `deferred-delete.mjs` (exclusão com desfazer por id) — copie para o projeto ou importe como módulo (`<script type="module">`). Testes em `tests/`.
 
 ## Erro de formulário reutilizável
 ```js
@@ -23,7 +23,7 @@ function mostrarErro(form, campo, mensagem) {
 Use `novalidate` no `<form>` quando o app faz a própria validação (mensagens nativas não são personalizáveis nem consistentes).
 
 ## Renderização segura
-- `textContent` para dados; `innerHTML` só com conteúdo controlado. Template literal com dado do usuário em `innerHTML` é XSS (o app original de gastos fazia isso com `g.desc`).
+- `textContent` para dados; `innerHTML` só com conteúdo controlado. Template literal com dado do usuário em `innerHTML` é XSS (ex.: `` `<li>${item.desc}</li>` ``).
 - `onclick="apagar(${i})"` em string acopla o DOM ao índice; use `addEventListener` com o `id` do item.
 
 ## Estado e armazenamento

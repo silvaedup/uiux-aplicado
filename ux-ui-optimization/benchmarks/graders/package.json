@@ -1,0 +1,10 @@
+{
+  "name": "ux-ui-benchmark-graders",
+  "private": true,
+  "description": "Dependências só dos avaliadores do benchmark (não fazem parte da skill). react/react-dom/jsdom: renderizar o componente React do caso react-erro-formulario e verificar comportamento.",
+  "dependencies": {
+    "jsdom": "25.0.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
+}

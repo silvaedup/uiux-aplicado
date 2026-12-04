@@ -14,7 +14,7 @@
 - **Formulário longo**: agrupe com `<fieldset>`/`<legend>`; etapas só quando houver sequência real; salve rascunho; mostre progresso honesto.
 - **Documentos brasileiros**: aceite CPF/CNPJ/CEP com ou sem pontuação, normalize, valide dígito verificador, formate na exibição.
 
-Padrão reutilizável (HTML/JS): uma função `mostrarErro(form, campo, mensagem)` / `limparErro(form)` para todos os formulários. Exemplo funcionando em `evals/functional/melhora-ux-geral/referencia/gastos.html`. Variações por framework em `references/frameworks/`.
+Padrão reutilizável (HTML/JS): uma função `mostrarErro(form, campo, mensagem)` / `limparErro(form)` para todos os formulários. Implementação em `references/frameworks/html-vanilla.md`. Variações por framework em `references/frameworks/`.
 
 ## 2. Estados de toda tela e lista
 

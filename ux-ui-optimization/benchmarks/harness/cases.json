@@ -1,0 +1,124 @@
+{
+ "cases": [
+  {
+   "id": "arquitetura-corretora",
+   "origin": "original-1.x",
+   "prompt": "vou construir um sistema de gestão para corretora de seguros (clientes, apólices, sinistros, financeiro). somos 2 devs. como devo estruturar?",
+   "files": [],
+   "max_turns": 40,
+   "allowed_tools": [
+    "Read",
+    "Glob",
+    "Grep",
+    "Skill",
+    "Write",
+    "Edit",
+    "Bash"
+   ]
+  },
+  {
+   "id": "design-tela-nova",
+   "origin": "original-1.x",
+   "prompt": "preciso de uma tela de abertura de sinistro para o segurado preencher pelo celular (dados do segurado, tipo de sinistro, data, descrição e upload de fotos). faz em html e css",
+   "files": [],
+   "max_turns": 40,
+   "allowed_tools": [
+    "Read",
+    "Glob",
+    "Grep",
+    "Skill",
+    "Write",
+    "Edit",
+    "Bash"
+   ]
+  },
+  {
+   "id": "erro-formulario-confuso",
+   "origin": "original-1.x",
+   "prompt": "minha mãe usa esse app de gastos (gastos.html) e reclama que quando erra o valor aparece um 'Erro!' lá no canto que some rapidinho e ela não entende o que fez de errado. dá pra arrumar?\n\nInput files: gastos.html",
+   "files": [
+    "original/extracted/ux-ui-web-completo/evals/erro-formulario-confuso/files/gastos.html"
+   ],
+   "max_turns": 40,
+   "allowed_tools": [
+    "Read",
+    "Glob",
+    "Grep",
+    "Skill",
+    "Write",
+    "Edit",
+    "Bash"
+   ]
+  },
+  {
+   "id": "exclusao-sem-arrependimento",
+   "origin": "original-1.x",
+   "prompt": "No gastos.html, toda vez que apago um gasto aparece aquele 'Tem certeza?' do navegador e mesmo assim já apaguei coisa errada. Quero algo melhor pra exclusão.\n\nInput files: gastos.html",
+   "files": [
+    "original/extracted/ux-ui-web-completo/evals/exclusao-sem-arrependimento/files/gastos.html"
+   ],
+   "max_turns": 40,
+   "allowed_tools": [
+    "Read",
+    "Glob",
+    "Grep",
+    "Skill",
+    "Write",
+    "Edit",
+    "Bash"
+   ]
+  },
+  {
+   "id": "melhora-ux-geral",
+   "origin": "original-1.x",
+   "prompt": "tenho esse app simples de gastos (gastos.html), aplica nele boas práticas de UX e acessibilidade. quero as mudanças feitas no arquivo, não só uma lista de sugestões\n\nInput files: gastos.html",
+   "files": [
+    "original/extracted/ux-ui-web-completo/evals/melhora-ux-geral/files/gastos.html"
+   ],
+   "max_turns": 40,
+   "allowed_tools": [
+    "Read",
+    "Glob",
+    "Grep",
+    "Skill",
+    "Write",
+    "Edit",
+    "Bash"
+   ]
+  },
+  {
+   "id": "misto-painel-e-estrutura",
+   "origin": "original-1.x",
+   "prompt": "quero um painel interno para a equipe acompanhar sinistros abertos (lista com filtros e status). me ajuda a pensar a tela e como organizar o código do front e da API",
+   "files": [],
+   "max_turns": 40,
+   "allowed_tools": [
+    "Read",
+    "Glob",
+    "Grep",
+    "Skill",
+    "Write",
+    "Edit",
+    "Bash"
+   ]
+  },
+  {
+   "id": "react-erro-formulario",
+   "origin": "original-1.x",
+   "prompt": "esse componente de cadastro de cliente (CadastroCliente.tsx) só mostra um alert quando dá erro e o pessoal do atendimento vive reclamando. melhora isso sem trocar a biblioteca que a gente usa\n\nInput files: CadastroCliente.tsx",
+   "files": [
+    "original/extracted/ux-ui-web-completo/evals/react-erro-formulario/files/CadastroCliente.tsx"
+   ],
+   "max_turns": 40,
+   "allowed_tools": [
+    "Read",
+    "Glob",
+    "Grep",
+    "Skill",
+    "Write",
+    "Edit",
+    "Bash"
+   ]
+  }
+ ]
+}
