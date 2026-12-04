@@ -522,5 +522,22 @@
   "routing_hits": 0,
   "routing_total": 0,
   "cost_usd": 0.082109
+ },
+ {
+  "id": "pos-08",
+  "group": "B",
+  "rep": 2,
+  "should_trigger": true,
+  "invoked": true,
+  "correct": true,
+  "refs_read": [
+   "stacks"
+  ],
+  "expected_refs": [
+   "destructive-actions"
+  ],
+  "routing_hits": 0,
+  "routing_total": 1,
+  "cost_usd": 0.1757522
  }
 ]
