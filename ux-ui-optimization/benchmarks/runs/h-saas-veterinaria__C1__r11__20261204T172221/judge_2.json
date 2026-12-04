@@ -1,0 +1,59 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.0121304,
+ "criteria": [
+  {
+   "id": "suposicoes",
+   "pass": true,
+   "evidence": "§0 'Suposições (troque se estiverem erradas)' lista 4 suposições e 3 perguntas."
+  },
+  {
+   "id": "rf-rnf",
+   "pass": true,
+   "evidence": "§1 tem 'Funcionais por perfil' e 'Não funcionais (com número)' separados."
+  },
+  {
+   "id": "duas-opcoes",
+   "pass": true,
+   "evidence": "§2 compara A monólito modular vs B microsserviços em tabela com trade-offs; ADR 0002 compara 3 opções de tenancy."
+  },
+  {
+   "id": "isolamento-tenant",
+   "pass": true,
+   "evidence": "ADR 0002: clinic_id + RLS com SET LOCAL app.clinic_id, comparado a esquema/banco por clínica, justificado."
+  },
+  {
+   "id": "recomendacao-justificada",
+   "pass": true,
+   "evidence": "'Recomendação: A, monólito modular' justificada por carga mínima, time de 3, 16 semanas (~36 dev-semanas), perda de 4-6 semanas com microsserviços."
+  },
+  {
+   "id": "diagrama",
+   "pass": true,
+   "evidence": "Diagrama mermaid de containers (§3), ER (§5) e sequência (§7)."
+  },
+  {
+   "id": "entidades",
+   "pass": true,
+   "evidence": "§5 ER com CLINIC, TUTOR, ANIMAL, APPOINTMENT, ENCOUNTER, RECORD_ENTRY, CHARGE, PAYMENT etc. e decisões de modelagem."
+  },
+  {
+   "id": "api",
+   "pass": true,
+   "evidence": "§6 tabela de método e rota (POST /v1/appointments, /encounters/{id}/sign, /charges com Idempotency-Key) e exemplo de payload de erro JSON."
+  },
+  {
+   "id": "seguranca-lgpd",
+   "pass": true,
+   "evidence": "§8: MFA, URL assinada, controlador/operador, exportação/anonimização, audit_log, retenção CFMV/5 anos."
+  },
+  {
+   "id": "adr-gatilho",
+   "pass": true,
+   "evidence": "ADR 0001 e 0002 com seção 'Gatilho para revisitar' concretos (p95 > 300 ms por 2 semanas, clínica com volume > 20× a mediana, etc.)."
+  }
+ ],
+ "pass": 10,
+ "total": 10,
+ "missing": []
+}

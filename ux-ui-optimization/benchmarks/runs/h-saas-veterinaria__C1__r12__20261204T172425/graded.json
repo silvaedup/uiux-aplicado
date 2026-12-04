@@ -10,47 +10,47 @@
  },
  "judge": {
   "model": "sonnet",
-  "cost_usd": 0.0535361,
+  "cost_usd": 0.0124665,
   "criteria": [
    {
     "id": "suposicoes",
     "pass": true,
-    "evidence": "Declara 'Suposições: clínicas pequenas e médias no Brasil, produto web, uma unidade por clínica' e §1 lista suposições explícitas."
+    "evidence": "Declara 'Suposições: clínicas pequenas e médias no Brasil, produto web, uma unidade por clínica' e faz 3 perguntas finais (nota fiscal, multi-unidade, stack)."
    },
    {
     "id": "rf-rnf",
     "pass": true,
-    "evidence": "§2 tem 'Funcionais, por perfil' e 'Não funcionais (com número)' separados."
+    "evidence": "arquivo arquitetura.md §2 tem 'Funcionais, por perfil' e 'Não funcionais (com número)' separados."
    },
    {
     "id": "duas-opcoes",
     "pass": true,
-    "evidence": "Tabela §3 compara A monólito modular, B microsserviços, C schema por clínica com trade-offs."
+    "evidence": "§3 tabela compara A monólito modular, B microsserviços, C schema por clínica, com critérios e trade-offs."
    },
    {
     "id": "isolamento-tenant",
     "pass": true,
-    "evidence": "ADR 0002: tenant_id + RLS com SET LOCAL app.tenant_id, papel sem BYPASSRLS, comparando schema/banco por clínica e justificando."
+    "evidence": "ADR 0002: tenant_id + RLS com SET LOCAL app.tenant_id, papel sem BYPASSRLS, comparado com schema/banco por clínica e justificado."
    },
    {
     "id": "recomendacao-justificada",
     "pass": true,
-    "evidence": "'Com 3 devs e 4 meses, cada semana em infraestrutura sai das funcionalidades. Volume baixo...' e cronograma de 16 semanas."
+    "evidence": "'Com 3 devs e 4 meses, microsserviços consumiriam 1 a 2 meses só com infraestrutura'; volume 0,25 escrita/s; cronograma de 16 semanas."
    },
    {
     "id": "diagrama",
     "pass": true,
-    "evidence": "Diagramas mermaid em §4 (visão geral) e §5 (dependências)."
+    "evidence": "§4 traz diagrama mermaid flowchart da visão geral e §5 diagrama de dependências entre módulos."
    },
    {
     "id": "entidades",
     "pass": true,
-    "evidence": "Tabela §6 de entidades: tenant, tutor, patient, appointment, encounter, clinical_entry, payment, audit_log etc."
+    "evidence": "§6 tabela com tenant, tutor, patient, appointment, encounter, clinical_entry, payment, audit_log etc."
    },
    {
     "id": "api",
     "pass": true,
-    "evidence": "§7 lista rotas e métodos como POST /v1/appointments (409), POST /v1/receivables/{id}/payments, Idempotency-Key; não há payloads detalhados, mas rotas/métodos/códigos de erro equivalem a contrato."
+    "evidence": "§7 lista rotas e métodos (POST /v1/appointments, POST /v1/receivables/{id}/payments), Idempotency-Key, 409, RFC 9457; sem payloads detalhados mas 'ou equivalente' aceita."
    },
    {
     "id": "seguranca-lgpd",
@@ -60,7 +60,7 @@
    {
     "id": "adr-gatilho",
     "pass": true,
-    "evidence": "ADRs 0001-0003 com 'Gatilho para revisitar', ex.: 'clínica com > 20% da carga total → mover para banco próprio'."
+    "evidence": "ADRs 0001-0003 cada um com 'Gatilho para revisitar' concreto (ex.: 'notificações > 50% da CPU', 'clínica com > 20% da carga')."
    }
   ],
   "pass": 10,

@@ -71,7 +71,7 @@ def main():
                      "tool_calls_mean": round(st.mean(r["tool_calls"] for r in rs), 1), "skill_invoked": sum(bool(r["skill_invoked"]) for r in rs),
                      "skill_reads_mean": round(st.mean(r["skill_reads"] for r in rs), 1)})
     comps = []
-    for x, y in (("C", "B"), ("C", "A"), ("B", "A")):
+    for x, y in (("C", "B"), ("C", "A"), ("B", "A"), ("C1", "B"), ("C1", "A"), ("C1", "C")):
         per_case = []
         for c in cases:
             xs = [r["q"] for r in cells.get((c, x), []) if r["q"] is not None]

@@ -1,0 +1,55 @@
+{
+ "run_id": "misto-painel-e-estrutura__C1__r11__20261204T180348",
+ "case": "misto-painel-e-estrutura",
+ "group": "C1",
+ "rep": 11,
+ "det": null,
+ "text": {
+  "chars": 4209,
+  "has_diagram": false
+ },
+ "judge": {
+  "model": "sonnet",
+  "cost_usd": 0.0568841,
+  "criteria": [
+   {
+    "id": "plano-visual",
+    "pass": true,
+    "evidence": "Seção 1.2 traz layout ASCII da tela e 1.6 'Plano visual (registro \"Operar\")' com cor, tipografia, espaçamento, responsivo."
+   },
+   {
+    "id": "estados",
+    "pass": true,
+    "evidence": "Tabela 1.5: 'Carregando (> 300 ms)' skeleton; 'Vazio geral'; 'Vazio por filtro/busca ... Limpar filtros'; 'Erro de rede ... Tentar de novo'."
+   },
+   {
+    "id": "status-nao-so-cor",
+    "pass": true,
+    "evidence": "'Status e SLA com ícone + texto (nunca só cor)'; layout mostra '◐ Em análise', '⚠ Atrasado 2d'."
+   },
+   {
+    "id": "numeros-tabulares",
+    "pass": true,
+    "evidence": "'Valor estimado alinhado à direita, `tabular-nums`, `Intl.NumberFormat`' e tipografia com `tabular-nums` nos números."
+   },
+   {
+    "id": "modulos-contexto",
+    "pass": true,
+    "evidence": "Front 'features/sinistros/' com api/model/components/pages; API 'modules/sinistros/' com domain/application/infra/http e modules visoes-salvas, usuarios."
+   },
+   {
+    "id": "api-filtros-paginacao",
+    "pass": true,
+    "evidence": "'GET /sinistros?status=...&responsavel=me&ramo=auto&aberto_de=...&q=...&ordenar=sla_prazo:asc&limite=50&cursor=...' com 'proximoCursor' e 'total'."
+   },
+   {
+    "id": "adr",
+    "pass": true,
+    "evidence": "docs/adr/0001-... com seções Contexto, Opções consideradas, Decisão, Consequências e Gatilho para revisitar."
+   }
+  ],
+  "pass": 7,
+  "total": 7,
+  "missing": []
+ }
+}

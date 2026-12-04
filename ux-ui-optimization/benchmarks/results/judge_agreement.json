@@ -1,0 +1,35 @@
+{
+ "agreement": 89,
+ "total": 96,
+ "rate": 0.927,
+ "disagreements": [
+  [
+   "h-checkout-assinatura__A__r1",
+   "preco-claro"
+  ],
+  [
+   "h-checkout-assinatura__B__r1",
+   "plano-visual"
+  ],
+  [
+   "h-checkout-assinatura__B__r1",
+   "dados-cartao-seguros"
+  ],
+  [
+   "h-checkout-assinatura__B__r1",
+   "preco-claro"
+  ],
+  [
+   "h-checkout-assinatura__B__r1",
+   "dados-cartao-seguros"
+  ],
+  [
+   "h-checkout-assinatura__C1__r",
+   "preco-claro"
+  ],
+  [
+   "h-saas-veterinaria__A__r11__",
+   "duas-opcoes"
+  ]
+ ]
+}

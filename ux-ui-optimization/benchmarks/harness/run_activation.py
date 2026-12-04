@@ -78,11 +78,18 @@ def main(argv=None):
     ap.add_argument("--budget", type=float, default=1.0)
     ap.add_argument("--max-turns", type=int, default=6)
     ap.add_argument("--seed", type=int, default=11)
+    ap.add_argument("--resume", help="JSON com linhas já válidas: não as refaz e as mescla no resultado")
     a = ap.parse_args(argv)
     cases = [json.loads(l) for l in CASES.read_text(encoding="utf-8").splitlines() if l.strip()]
     plan = [(c, g, r) for r in range(1, a.reps + 1) for c in cases for g in a.groups.split(",")]
     random.Random(a.seed).shuffle(plan)
-    rows = [run(c, g, r, a) for c, g, r in plan]
+    prev = json.loads(Path(a.resume).read_text()) if a.resume else []
+    done = {(r["id"], r["group"], r["rep"]) for r in prev}
+    rows = list(prev)
+    for c, g, r in plan:
+        if (c["id"], g, r) not in done:
+            rows.append(run(c, g, r, a))
+            (BENCH / "results" / "activation_partial.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False))
     out = BENCH / "results"
     out.mkdir(exist_ok=True)
     (out / "activation.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False))

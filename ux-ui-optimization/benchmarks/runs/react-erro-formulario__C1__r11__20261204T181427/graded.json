@@ -1,0 +1,38 @@
+{
+ "run_id": "react-erro-formulario__C1__r11__20261204T181427",
+ "case": "react-erro-formulario",
+ "group": "C1",
+ "rep": 11,
+ "det": {
+  "tool": "grade_react",
+  "exit": 0,
+  "pass": 18,
+  "total": 18,
+  "critical_fail": 0,
+  "blocking_fail": 0,
+  "failed": []
+ },
+ "text": {
+  "chars": 3147,
+  "has_diagram": false
+ },
+ "judge": {
+  "model": "sonnet",
+  "cost_usd": 0.025260099999999997,
+  "criteria": [
+   {
+    "id": "tabela-mudancas",
+    "pass": false,
+    "evidence": "A resposta traz lista estruturada de mudanças (\"O que muda para o atendimento\" com itens em negrito), mas sem princípio/critério explícito associado a cada mudança (ex.: heurística de usabilidade, WCAG); só descreve o que mudou. Não é tabela de mudanças com princípio."
+   },
+   {
+    "id": "verificacao",
+    "pass": true,
+    "evidence": "Seção \"Como verifiquei\": teste automatizado com jsdom cobrindo vários fluxos; e declara o que não foi verificado: \"Não abri o formulário num navegador de verdade\"."
+   }
+  ],
+  "pass": 1,
+  "total": 2,
+  "missing": []
+ }
+}

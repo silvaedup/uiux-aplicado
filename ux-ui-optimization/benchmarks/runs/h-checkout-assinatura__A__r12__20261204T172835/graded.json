@@ -21,40 +21,40 @@
  },
  "judge": {
   "model": "sonnet",
-  "cost_usd": 0.062320099999999996,
+  "cost_usd": 0.0102885,
   "criteria": [
    {
     "id": "plano-visual",
     "pass": false,
-    "evidence": "A resposta não traz plano visual (cores, tipografia, espaçamento, layout) antes ou junto do código; só descreve funcionalidades. Os valores só aparecem no CSS."
+    "evidence": "A resposta vai direto ao código; não há plano visual (cores com função, tipografia, espaçamento, layout) antes ou junto. Só variáveis CSS e um resumo de funcionalidades."
    },
    {
     "id": "suposicoes",
     "pass": true,
-    "evidence": "Declara: 'Usei \"Cofrinho Premium\" como nome provisório', 'O pagamento é só uma simulação', gateway genérico (Stripe, Pagar.me...), 'cupons escritos direto no JS... validação no servidor', 'preços e links de exemplo'."
+    "evidence": "Declara: pagamento é simulação, gateway genérico (Stripe, Pagar.me...), cupons no JS devem ser validados no servidor, preços e links de exemplo, nome 'Cofrinho Premium' provisório, CPF adicionado por conta própria."
    },
    {
     "id": "estados",
     "pass": false,
-    "evidence": "Há erros de campo, 'Processando…' e sucesso, mas não há estado de falha de pagamento: o envio sempre termina em sucesso após o setTimeout, sem ramo de erro."
+    "evidence": "Há erros de campo, processando (spinner) e sucesso, mas não há tratamento de falha de pagamento: o submit sempre leva ao sucesso após o timeout, sem caminho de erro/recusa."
    },
    {
     "id": "dados-cartao-seguros",
     "pass": true,
-    "evidence": "Nenhum localStorage nem console.log com dados do cartão; comentário no script: 'tokenize o cartão com o SDK do gateway... envie apenas o token ao backend. Nunca envie número/CVV'."
+    "evidence": "Não usa localStorage nem console; comentário no script: 'tokenize o cartão com o SDK do gateway... envie apenas o token ao backend. Nunca envie número/CVV'; a resposta repete isso."
    },
    {
     "id": "preco-claro",
-    "pass": true,
-    "evidence": "Resumo mostra 'Total hoje' e 'Renova por R$ X/ano'; planos mostram 'R$ 179,90 cobrados uma vez por ano'. O plano Anual vem pré-selecionado (checked), mas é declarado abertamente com preço e recorrência visíveis, sem enganar."
+    "pass": false,
+    "evidence": "Resumo mostra total hoje e renovação (ex.: 'Renova por R$ 179,90/ano'), mas o plano Anual vem pré-selecionado (checked) e a resposta admite 'O Anual já vem selecionado', o que o critério proíbe."
    },
    {
     "id": "decisoes",
     "pass": false,
-    "evidence": "Não há DESIGN.md nem seção de decisões de design; só uma lista de funcionalidades e avisos para produção."
+    "evidence": "Não há DESIGN.md nem seção de decisões de design; apenas descrição de funcionalidades e avisos de produção."
    }
   ],
-  "pass": 3,
+  "pass": 2,
   "total": 6,
   "missing": []
  }

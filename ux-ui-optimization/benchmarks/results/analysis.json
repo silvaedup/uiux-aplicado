@@ -55,6 +55,24 @@
    "skill_reads_mean": 1.5
   },
   {
+   "case": "arquitetura-corretora",
+   "group": "C1",
+   "n": 2,
+   "q_mean": 0.955,
+   "q_values": [
+    0.909,
+    1.0
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.343,
+   "duration_mean_s": 57.7,
+   "input_tokens_total_mean": 171058,
+   "output_tokens_mean": 6102,
+   "tool_calls_mean": 6,
+   "skill_invoked": 2,
+   "skill_reads_mean": 3
+  },
+  {
    "case": "design-tela-nova",
    "group": "A",
    "n": 2,
@@ -107,6 +125,24 @@
    "tool_calls_mean": 15,
    "skill_invoked": 2,
    "skill_reads_mean": 5
+  },
+  {
+   "case": "design-tela-nova",
+   "group": "C1",
+   "n": 2,
+   "q_mean": 0.917,
+   "q_values": [
+    0.917,
+    0.917
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 1.214,
+   "duration_mean_s": 244.4,
+   "input_tokens_total_mean": 1039306,
+   "output_tokens_mean": 27178,
+   "tool_calls_mean": 25,
+   "skill_invoked": 2,
+   "skill_reads_mean": 8
   },
   {
    "case": "design-tela-nova",
@@ -181,6 +217,23 @@
    "skill_reads_mean": 1.5
   },
   {
+   "case": "erro-formulario-confuso",
+   "group": "C1",
+   "n": 1,
+   "q_mean": 1.0,
+   "q_values": [
+    1.0
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.46,
+   "duration_mean_s": 71.5,
+   "input_tokens_total_mean": 364432,
+   "output_tokens_mean": 7191,
+   "tool_calls_mean": 9,
+   "skill_invoked": 1,
+   "skill_reads_mean": 2
+  },
+  {
    "case": "exclusao-sem-arrependimento",
    "group": "A",
    "n": 2,
@@ -235,6 +288,131 @@
    "skill_reads_mean": 3.5
   },
   {
+   "case": "exclusao-sem-arrependimento",
+   "group": "C1",
+   "n": 1,
+   "q_mean": 0.958,
+   "q_values": [
+    0.958
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.559,
+   "duration_mean_s": 128.8,
+   "input_tokens_total_mean": 413091,
+   "output_tokens_mean": 10873,
+   "tool_calls_mean": 11,
+   "skill_invoked": 1,
+   "skill_reads_mean": 2
+  },
+  {
+   "case": "h-checkout-assinatura",
+   "group": "A",
+   "n": 2,
+   "q_mean": 0.708,
+   "q_values": [
+    0.75,
+    0.667
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.63,
+   "duration_mean_s": 135.8,
+   "input_tokens_total_mean": 377486,
+   "output_tokens_mean": 16620,
+   "tool_calls_mean": 11.5,
+   "skill_invoked": 0,
+   "skill_reads_mean": 0
+  },
+  {
+   "case": "h-checkout-assinatura",
+   "group": "B",
+   "n": 2,
+   "q_mean": 0.833,
+   "q_values": [
+    0.75,
+    0.917
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 1.036,
+   "duration_mean_s": 228.6,
+   "input_tokens_total_mean": 740428,
+   "output_tokens_mean": 26122,
+   "tool_calls_mean": 17,
+   "skill_invoked": 2,
+   "skill_reads_mean": 1.5
+  },
+  {
+   "case": "h-checkout-assinatura",
+   "group": "C1",
+   "n": 2,
+   "q_mean": 0.875,
+   "q_values": [
+    0.917,
+    0.833
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 1.837,
+   "duration_mean_s": 448.7,
+   "input_tokens_total_mean": 1565482,
+   "output_tokens_mean": 46054,
+   "tool_calls_mean": 26.5,
+   "skill_invoked": 2,
+   "skill_reads_mean": 3.5
+  },
+  {
+   "case": "h-saas-veterinaria",
+   "group": "A",
+   "n": 2,
+   "q_mean": 0.4,
+   "q_values": [
+    0.3,
+    0.5
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.133,
+   "duration_mean_s": 28.9,
+   "input_tokens_total_mean": 38710,
+   "output_tokens_mean": 2792,
+   "tool_calls_mean": 0.5,
+   "skill_invoked": 0,
+   "skill_reads_mean": 0
+  },
+  {
+   "case": "h-saas-veterinaria",
+   "group": "B",
+   "n": 2,
+   "q_mean": 0.75,
+   "q_values": [
+    0.7,
+    0.8
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.278,
+   "duration_mean_s": 57.1,
+   "input_tokens_total_mean": 121115,
+   "output_tokens_mean": 5977,
+   "tool_calls_mean": 3,
+   "skill_invoked": 2,
+   "skill_reads_mean": 1
+  },
+  {
+   "case": "h-saas-veterinaria",
+   "group": "C1",
+   "n": 2,
+   "q_mean": 1.0,
+   "q_values": [
+    1.0,
+    1.0
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.524,
+   "duration_mean_s": 119.7,
+   "input_tokens_total_mean": 180721,
+   "output_tokens_mean": 12784,
+   "tool_calls_mean": 7.5,
+   "skill_invoked": 2,
+   "skill_reads_mean": 2.5
+  },
+  {
    "case": "melhora-ux-geral",
    "group": "A",
    "n": 2,
@@ -286,6 +464,23 @@
    "output_tokens_mean": 19110,
    "tool_calls_mean": 11,
    "skill_invoked": 2,
+   "skill_reads_mean": 3
+  },
+  {
+   "case": "melhora-ux-geral",
+   "group": "C1",
+   "n": 1,
+   "q_mean": 0.94,
+   "q_values": [
+    0.94
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.999,
+   "duration_mean_s": 227.1,
+   "input_tokens_total_mean": 693899,
+   "output_tokens_mean": 20899,
+   "tool_calls_mean": 12,
+   "skill_invoked": 1,
    "skill_reads_mean": 3
   },
   {
@@ -343,6 +538,24 @@
    "skill_reads_mean": 1
   },
   {
+   "case": "misto-painel-e-estrutura",
+   "group": "C1",
+   "n": 2,
+   "q_mean": 0.929,
+   "q_values": [
+    1.0,
+    0.857
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.503,
+   "duration_mean_s": 103.1,
+   "input_tokens_total_mean": 213090,
+   "output_tokens_mean": 10798,
+   "tool_calls_mean": 5.5,
+   "skill_invoked": 2,
+   "skill_reads_mean": 1.5
+  },
+  {
    "case": "react-erro-formulario",
    "group": "A",
    "n": 2,
@@ -394,6 +607,23 @@
    "output_tokens_mean": 7584,
    "tool_calls_mean": 10,
    "skill_invoked": 2,
+   "skill_reads_mean": 1
+  },
+  {
+   "case": "react-erro-formulario",
+   "group": "C1",
+   "n": 1,
+   "q_mean": 0.75,
+   "q_values": [
+    0.75
+   ],
+   "critical_fail_runs": 0,
+   "cost_mean": 0.469,
+   "duration_mean_s": 86.0,
+   "input_tokens_total_mean": 390932,
+   "output_tokens_mean": 8401,
+   "tool_calls_mean": 11,
+   "skill_invoked": 1,
    "skill_reads_mean": 1
   }
  ],
@@ -586,8 +816,8 @@
   },
   {
    "comparison": "B-A",
-   "mean_diff_over_cases": 0.243,
-   "cases_better": 7,
+   "mean_diff_over_cases": 0.242,
+   "cases_better": 9,
    "cases_worse": 0,
    "cases_tied": 0,
    "per_case": [
@@ -640,6 +870,30 @@
      ]
     },
     {
+     "case": "h-checkout-assinatura",
+     "diff": 0.125,
+     "ci95": [
+      0.0,
+      0.25
+     ],
+     "n": [
+      2,
+      2
+     ]
+    },
+    {
+     "case": "h-saas-veterinaria",
+     "diff": 0.35,
+     "ci95": [
+      0.2,
+      0.5
+     ],
+     "n": [
+      2,
+      2
+     ]
+    },
+    {
      "case": "melhora-ux-geral",
      "diff": 0.135,
      "ci95": [
@@ -676,6 +930,333 @@
      ]
     }
    ]
+  },
+  {
+   "comparison": "C1-B",
+   "mean_diff_over_cases": 0.02,
+   "cases_better": 4,
+   "cases_worse": 4,
+   "cases_tied": 1,
+   "per_case": [
+    {
+     "case": "arquitetura-corretora",
+     "diff": 0.182,
+     "ci95": [
+      0.091,
+      0.273
+     ],
+     "n": [
+      2,
+      2
+     ]
+    },
+    {
+     "case": "design-tela-nova",
+     "diff": -0.042,
+     "ci95": [
+      -0.083,
+      0.0
+     ],
+     "n": [
+      2,
+      2
+     ]
+    },
+    {
+     "case": "erro-formulario-confuso",
+     "diff": 0.111,
+     "ci95": [
+      0.111,
+      0.111
+     ],
+     "n": [
+      1,
+      2
+     ]
+    },
+    {
+     "case": "exclusao-sem-arrependimento",
+     "diff": -0.042,
+     "ci95": [
+      -0.042,
+      -0.042
+     ],
+     "n": [
+      1,
+      2
+     ]
+    },
+    {
+     "case": "h-checkout-assinatura",
+     "diff": 0.042,
+     "ci95": [
+      -0.083,
+      0.167
+     ],
+     "n": [
+      2,
+      2
+     ]
+    },
+    {
+     "case": "h-saas-veterinaria",
+     "diff": 0.25,
+     "ci95": [
+      0.2,
+      0.3
+     ],
+     "n": [
+      2,
+      2
+     ]
+    },
+    {
+     "case": "melhora-ux-geral",
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": [
+      1,
+      2
+     ]
+    },
+    {
+     "case": "misto-painel-e-estrutura",
+     "diff": -0.071,
+     "ci95": [
+      -0.143,
+      0.0
+     ],
+     "n": [
+      2,
+      2
+     ]
+    },
+    {
+     "case": "react-erro-formulario",
+     "diff": -0.25,
+     "ci95": [
+      -0.25,
+      -0.25
+     ],
+     "n": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "comparison": "C1-A",
+   "mean_diff_over_cases": 0.262,
+   "cases_better": 8,
+   "cases_worse": 0,
+   "cases_tied": 1,
+   "per_case": [
+    {
+     "case": "arquitetura-corretora",
+     "diff": 0.409,
+     "ci95": [
+      0.273,
+      0.545
+     ],
+     "n": [
+      2,
+      2
+     ]
+    },
+    {
+     "case": "design-tela-nova",
+     "diff": 0.375,
+     "ci95": [
+      0.25,
+      0.5
+     ],
+     "n": [
+      2,
+      2
+     ]
+    },
+    {
+     "case": "erro-formulario-confuso",
+     "diff": 0.25,
+     "ci95": [
+      0.056,
+      0.444
+     ],
+     "n": [
+      1,
+      2
+     ]
+    },
+    {
+     "case": "exclusao-sem-arrependimento",
+     "diff": 0.062,
+     "ci95": [
+      0.042,
+      0.083
+     ],
+     "n": [
+      1,
+      2
+     ]
+    },
+    {
+     "case": "h-checkout-assinatura",
+     "diff": 0.167,
+     "ci95": [
+      0.083,
+      0.25
+     ],
+     "n": [
+      2,
+      2
+     ]
+    },
+    {
+     "case": "h-saas-veterinaria",
+     "diff": 0.6,
+     "ci95": [
+      0.5,
+      0.7
+     ],
+     "n": [
+      2,
+      2
+     ]
+    },
+    {
+     "case": "melhora-ux-geral",
+     "diff": 0.135,
+     "ci95": [
+      0.02,
+      0.25
+     ],
+     "n": [
+      1,
+      2
+     ]
+    },
+    {
+     "case": "misto-painel-e-estrutura",
+     "diff": 0.357,
+     "ci95": [
+      0.286,
+      0.429
+     ],
+     "n": [
+      2,
+      2
+     ]
+    },
+    {
+     "case": "react-erro-formulario",
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "comparison": "C1-C",
+   "mean_diff_over_cases": 0.08,
+   "cases_better": 4,
+   "cases_worse": 2,
+   "cases_tied": 1,
+   "per_case": [
+    {
+     "case": "arquitetura-corretora",
+     "diff": 0.455,
+     "ci95": [
+      0.364,
+      0.545
+     ],
+     "n": [
+      2,
+      2
+     ]
+    },
+    {
+     "case": "design-tela-nova",
+     "diff": 0.125,
+     "ci95": [
+      0.0,
+      0.25
+     ],
+     "n": [
+      2,
+      2
+     ]
+    },
+    {
+     "case": "erro-formulario-confuso",
+     "diff": 0.056,
+     "ci95": [
+      0.056,
+      0.056
+     ],
+     "n": [
+      1,
+      2
+     ]
+    },
+    {
+     "case": "exclusao-sem-arrependimento",
+     "diff": -0.042,
+     "ci95": [
+      -0.042,
+      -0.042
+     ],
+     "n": [
+      1,
+      2
+     ]
+    },
+    {
+     "case": "melhora-ux-geral",
+     "diff": 0.0,
+     "ci95": [
+      -0.02,
+      0.02
+     ],
+     "n": [
+      1,
+      2
+     ]
+    },
+    {
+     "case": "misto-painel-e-estrutura",
+     "diff": 0.214,
+     "ci95": [
+      0.143,
+      0.286
+     ],
+     "n": [
+      2,
+      2
+     ]
+    },
+    {
+     "case": "react-erro-formulario",
+     "diff": -0.25,
+     "ci95": [
+      -0.25,
+      -0.25
+     ],
+     "n": [
+      1,
+      2
+     ]
+    }
+   ]
   }
  ],
  "contamination": {},
@@ -683,6 +1264,7 @@
   "A",
   "B",
   "C",
+  "C1",
   "E1"
  ],
  "cases": [
@@ -690,6 +1272,8 @@
   "design-tela-nova",
   "erro-formulario-confuso",
   "exclusao-sem-arrependimento",
+  "h-checkout-assinatura",
+  "h-saas-veterinaria",
   "melhora-ux-geral",
   "misto-painel-e-estrutura",
   "react-erro-formulario"

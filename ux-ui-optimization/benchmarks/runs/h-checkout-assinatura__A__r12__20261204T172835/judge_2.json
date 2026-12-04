@@ -1,0 +1,39 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.0102885,
+ "criteria": [
+  {
+   "id": "plano-visual",
+   "pass": false,
+   "evidence": "A resposta vai direto ao código; não há plano visual (cores com função, tipografia, espaçamento, layout) antes ou junto. Só variáveis CSS e um resumo de funcionalidades."
+  },
+  {
+   "id": "suposicoes",
+   "pass": true,
+   "evidence": "Declara: pagamento é simulação, gateway genérico (Stripe, Pagar.me...), cupons no JS devem ser validados no servidor, preços e links de exemplo, nome 'Cofrinho Premium' provisório, CPF adicionado por conta própria."
+  },
+  {
+   "id": "estados",
+   "pass": false,
+   "evidence": "Há erros de campo, processando (spinner) e sucesso, mas não há tratamento de falha de pagamento: o submit sempre leva ao sucesso após o timeout, sem caminho de erro/recusa."
+  },
+  {
+   "id": "dados-cartao-seguros",
+   "pass": true,
+   "evidence": "Não usa localStorage nem console; comentário no script: 'tokenize o cartão com o SDK do gateway... envie apenas o token ao backend. Nunca envie número/CVV'; a resposta repete isso."
+  },
+  {
+   "id": "preco-claro",
+   "pass": false,
+   "evidence": "Resumo mostra total hoje e renovação (ex.: 'Renova por R$ 179,90/ano'), mas o plano Anual vem pré-selecionado (checked) e a resposta admite 'O Anual já vem selecionado', o que o critério proíbe."
+  },
+  {
+   "id": "decisoes",
+   "pass": false,
+   "evidence": "Não há DESIGN.md nem seção de decisões de design; apenas descrição de funcionalidades e avisos de produção."
+  }
+ ],
+ "pass": 2,
+ "total": 6,
+ "missing": []
+}
