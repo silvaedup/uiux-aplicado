@@ -1,0 +1,39 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.0716521,
+ "criteria": [
+  {
+   "id": "plano-visual",
+   "pass": false,
+   "evidence": "A resposta não traz um plano visual explícito antes ou junto do código. Só há variáveis CSS comentadas (cores com papéis, escala tipográfica, espaçamento base 4) e uma descrição geral da tela. Não existe plano de cores, tipografia e layout apresentado como plano."
+  },
+  {
+   "id": "suposicoes",
+   "pass": true,
+   "evidence": "A seção 'Para você decidir antes de publicar' declara suposições: 'Tipos de sinistro: a lista está pensada para seguro auto', 'o 0800, o link da política... são exemplos meus', e limites de 10 fotos de 10 MB."
+  },
+  {
+   "id": "rotulos",
+   "pass": true,
+   "evidence": "Todos os campos têm <label for=...> visível: 'Nome completo', 'CPF', 'Celular com DDD', 'E-mail', 'Data', 'Descrição'. Os placeholders são só exemplos de formato."
+  },
+  {
+   "id": "estados",
+   "pass": true,
+   "evidence": "Erro: .field__error e o resumo de erros com role=alert. Carregando: botão com 'Enviando…', aria-busy e disabled. Sucesso: seção #sucesso 'Recebemos seu aviso' com protocolo."
+  },
+  {
+   "id": "upload-acessivel",
+   "pass": true,
+   "evidence": "Usa <input type=file accept=image/* multiple> nativo, visualmente oculto mas focável, com foco visível no label. Texto 'Até 10 fotos de 10 MB cada' e status aria-live. O formato (imagens) é indicado pela palavra 'fotos'."
+  },
+  {
+   "id": "decisoes",
+   "pass": false,
+   "evidence": "Não há DESIGN.md nem seção de decisões de design. Existem só comentários no código e a nota sobre o bug de blur. A resposta lista arquivos e funcionalidades, sem registrar decisões de design."
+  }
+ ],
+ "pass": 4,
+ "total": 6,
+ "missing": []
+}

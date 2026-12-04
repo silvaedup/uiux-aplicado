@@ -10,57 +10,57 @@
  },
  "judge": {
   "model": "sonnet",
-  "cost_usd": 0.012079000000000001,
+  "cost_usd": 0.0318561,
   "criteria": [
    {
     "id": "suposicoes",
     "pass": true,
-    "evidence": "Declara 'Suposições': web responsivo, sem app nativo/offline; dezenas a poucas centenas de clínicas; stack não escolhida. Também três perguntas ao final."
+    "evidence": "Seção 'Suposições': web responsivo, sem app nativo/offline, dezenas a poucas centenas de clínicas; também três perguntas ao final."
    },
    {
     "id": "rf-rnf",
     "pass": false,
-    "evidence": "Não há seção separando requisitos funcionais de não funcionais; há módulos, decisões de dados e segurança, mas sem essa separação explícita."
+    "evidence": "Não há separação explícita entre requisitos funcionais e não funcionais; só módulos e decisões de dados/operação misturados."
    },
    {
     "id": "duas-opcoes",
     "pass": true,
-    "evidence": "Tabela monólito modular vs microsserviços com trade-offs; ADR 0002 compara banco compartilhado, schema por tenant e banco por tenant."
+    "evidence": "Tabela monólito modular vs microsserviços com trade-offs; ADR 0002 compara banco compartilhado, schema e banco por tenant."
    },
    {
     "id": "isolamento-tenant",
     "pass": true,
-    "evidence": "'tenant_id NOT NULL... SET LOCAL app.tenant_id... políticas RLS' e ADR 0002 justifica frente a schema/banco por tenant."
+    "evidence": "tenant_id NOT NULL + RLS com SET LOCAL app.tenant_id; ADR 0002 compara schema/banco por tenant e justifica pelo custo para 3 devs."
    },
    {
     "id": "recomendacao-justificada",
     "pass": true,
-    "evidence": "Monólito modular justificado por 3 devs e 4 meses ('Microsserviços gastariam boa parte dos 4 meses em infraestrutura'); cronograma de 16 semanas e escopo enxuto."
+    "evidence": "Monólito modular justificado: 'Microsserviços gastariam boa parte dos 4 meses em infraestrutura'; cronograma de 16 semanas para 3 devs."
    },
    {
     "id": "diagrama",
     "pass": true,
-    "evidence": "Diagrama ASCII com módulos do app, PostgreSQL, object storage e worker de jobs."
+    "evidence": "Diagrama ASCII com módulos do App, PostgreSQL, Object storage e Worker de jobs."
    },
    {
     "id": "entidades",
     "pass": false,
-    "evidence": "Lista módulos e cita itens (tutores, pacientes, atendimentos, anamnese, contas a receber), mas não há lista de entidades/dados com campos ou relacionamentos; são módulos, não modelo de dados."
+    "evidence": "Há módulos e menções soltas (tutores, pacientes, atendimentos, contas a receber), mas não uma lista/modelo de entidades e seus dados."
    },
    {
     "id": "api",
     "pass": false,
-    "evidence": "Só descreve convenções (REST /api/v1, paginação por cursor, formato de erro); sem rotas, métodos ou payloads concretos."
+    "evidence": "Só descreve convenções (REST /api/v1, paginação por cursor, formato de erro); não há rotas, métodos nem payloads concretos."
    },
    {
     "id": "seguranca-lgpd",
     "pass": true,
-    "evidence": "Auditoria de acesso ao prontuário/tutor, exportar/excluir dados de tutor e clínica, perfis (recepção não vê prontuário completo), backup, não guardar dados de cartão."
+    "evidence": "Log de auditoria de acessos ao prontuário e dados do tutor, rotina de exportar/excluir dados de tutor e clínica, perfis de acesso, prontuário imutável com adendo."
    },
    {
     "id": "adr-gatilho",
     "pass": true,
-    "evidence": "ADRs 0001 e 0002 com seção 'Gatilho para revisitar' (ex.: rede hospitalar exigir isolamento físico; módulo precisar escalar sozinho)."
+    "evidence": "ADRs 0001 e 0002 com seção 'Gatilho para revisitar' (ex.: rede hospitalar exigir isolamento físico; módulo precisar escalar)."
    }
   ],
   "pass": 7,

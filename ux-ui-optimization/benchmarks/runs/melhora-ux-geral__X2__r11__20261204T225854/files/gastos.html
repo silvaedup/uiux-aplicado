@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meus gastos</title>
+<style>
+  :root {
+    --texto: #1f1f1f;
+    --texto-suave: #575757;   /* 7.0:1 sobre branco */
+    --borda: #767676;         /* 4.5:1: borda de campo visível (1.4.11) */
+    --divisor: #e3e3e3;
+    --primaria: #1d4ed8;      /* 6.7:1 com texto branco */
+    --erro: #b3261e;          /* 6.5:1 sobre branco */
+    --foco: #1d4ed8;
+    --rodape: #2b2b2b;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-bottom: 96px; } /* foco não fica escondido sob o rodapé (2.4.11) */
+  body { font-family: system-ui, sans-serif; font-size: 1rem; line-height: 1.5; margin: 0; background: #fff; color: var(--texto); }
+  body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+  main { flex: 1; width: 100%; max-width: 640px; margin: 0 auto; padding: 16px 16px 32px; }
+  h1 { font-size: 1.5rem; margin: 8px 0 16px; }
+  h2 { font-size: 1.125rem; margin: 24px 0 8px; }
+
+  form { display: grid; gap: 12px; }
+  .campo { display: grid; gap: 4px; }
+  label { font-weight: 600; }
+  input { font: inherit; padding: 10px 12px; min-height: 44px; border: 1px solid var(--borda); border-radius: 6px; color: inherit; }
+  input[aria-invalid="true"] { border: 2px solid var(--erro); }
+  .dica { font-size: 0.875rem; color: var(--texto-suave); margin: 0; }
+  .erro { font-size: 0.875rem; color: var(--erro); font-weight: 600; margin: 0; }
+  .erro:empty { display: none; }
+  .erro::before { content: "⚠ "; } /* não depender só da cor (1.4.1) */
+
+  button { font: inherit; min-height: 44px; padding: 8px 16px; border-radius: 6px; cursor: pointer; }
+  .primario { background: var(--primaria); color: #fff; border: 0; font-weight: 600; justify-self: start; }
+  .secundario { background: #fff; color: var(--texto); border: 1px solid var(--borda); }
+  :focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--divisor); }
+  .desc { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .valor { font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+  .neg { color: var(--erro); }
+  .vazio { color: var(--texto-suave); padding: 16px 0; margin: 0; }
+
+  footer { position: sticky; bottom: 0; background: var(--rodape); color: #fff; padding: 12px 16px; }
+  footer p { max-width: 640px; margin: 0 auto; display: flex; justify-content: space-between; font-size: 1.125rem; }
+  footer strong { font-variant-numeric: tabular-nums; }
+
+  .aviso { position: fixed; left: 50%; transform: translateX(-50%); bottom: 72px; width: min(calc(100% - 32px), 480px);
+           background: #1f1f1f; color: #fff; border-radius: 8px; padding: 8px 8px 8px 16px;
+           display: flex; gap: 12px; align-items: center; justify-content: space-between; box-shadow: 0 4px 16px rgb(0 0 0 / .25); }
+  .aviso[hidden] { display: none; }
+  .aviso button { background: transparent; color: #fff; border: 2px solid #fff; font-weight: 600; }
+  .aviso :focus-visible { outline-color: #fff; }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Meus gastos</h1>
+
+  <form id="novo" novalidate>
+    <div class="campo">
+      <label for="desc">Descrição</label>
+      <input id="desc" name="desc" required maxlength="80" autocomplete="off"
+             aria-describedby="desc-erro">
+      <p id="desc-erro" class="erro"></p>
+    </div>
+    <div class="campo">
+      <label for="valor">Valor (R$)</label>
+      <input id="valor" name="valor" required inputmode="decimal" autocomplete="off"
+             aria-describedby="valor-dica valor-erro">
+      <p id="valor-dica" class="dica">Ex.: 45,90. Para estorno, use o sinal de menos: -20,00</p>
+      <p id="valor-erro" class="erro"></p>
+    </div>
+    <button type="submit" class="primario">Adicionar gasto</button>
+  </form>
+
+  <h2 id="lista-titulo">Lançamentos</h2>
+  <ul id="lista" aria-labelledby="lista-titulo"></ul>
+  <p id="vazio" class="vazio" hidden>Nenhum gasto ainda. Preencha a descrição e o valor acima para adicionar o primeiro.</p>
+</main>
+
+<footer>
+  <p>Total <strong id="total">R$ 0,00</strong></p>
+</footer>
+
+<!-- Região viva sempre presente: mensagens de sucesso e o "Desfazer" (4.1.3) -->
+<div id="aviso" class="aviso" role="status" aria-live="polite" hidden>
+  <span id="aviso-texto"></span>
+  <button type="button" id="desfazer" class="secundario" hidden>Desfazer</button>
+</div>
+
+<script>
+  "use strict";
+  const CHAVE = "gastos";
+  const PRAZO_DESFAZER_MS = 8000;
+
+  // ---------- Dinheiro: sempre em centavos inteiros (sem erro de ponto flutuante) ----------
+  const moeda = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+  const fmt = (cents) => moeda.format(cents / 100).replace("-", "−");
+
+  // Aceita "45,90", "1.234,56", "1234.56", "R$ 10", "-20,00". Devolve { ok, cents } ou { ok:false, message }.
+  function lerValor(texto) {
+    const erro = (message) => ({ ok: false, message });
+    let s = String(texto).replace(/[\s ]/g, "").replace(/^R\$/i, "");
+    let negativo = false;
+    if (/^[-−]/.test(s)) { negativo = true; s = s.slice(1).replace(/^R\$/i, ""); }
+    if (s === "") return erro("Informe o valor. Ex.: 45,90");
+    if (!/^[0-9.,]+$/.test(s)) return erro("Use só números, vírgula e ponto. Ex.: 1.234,56");
+    let inteira = s, frac = "";
+    const virgulas = s.split(",").length - 1;
+    if (virgulas > 1) return erro("Formato não reconhecido. Ex.: 1.234,56 ou 45,90");
+    if (virgulas === 1) {
+      [inteira, frac] = s.split(",");
+      if (frac.includes(".")) return erro("Formato não reconhecido. Ex.: 1.234,56 ou 45,90");
+    } else if (s.split(".").length - 1 === 1) {
+      const [a, b] = s.split(".");
+      if (b.length === 1 || b.length === 2) { inteira = a; frac = b; } // "12.5" é decimal; "1.500" é milhar
+    }
+    if (inteira.includes(".")) {
+      if (!/^\d{1,3}(\.\d{3})+$/.test(inteira)) return erro("Formato não reconhecido. Ex.: 1.234,56 ou 45,90");
+      inteira = inteira.split(".").join("");
+    }
+    if ((inteira === "" && frac === "") || !/^\d*$/.test(inteira) || !/^\d*$/.test(frac)) {
+      return erro("Formato não reconhecido. Ex.: 1.234,56 ou 45,90");
+    }
+    if (frac.length > 2) return erro("Use no máximo 2 casas decimais. Ex.: 1,50");
+    const reais = inteira === "" ? 0 : Number(inteira);
+    if (reais > 999999999) return erro("Valor acima do limite de R$ 999.999.999,99.");
+    let cents = reais * 100 + Number((frac + "00").slice(0, 2));
+    if (cents === 0) return erro("Informe um valor diferente de zero.");
+    return { ok: true, cents: negativo ? -cents : cents };
+  }
+
+  // ---------- Armazenamento: id estável + exclusão lógica (deletedAt) ----------
+  const novoId = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+
+  function carregar() {
+    let bruto;
+    try { bruto = JSON.parse(localStorage.getItem(CHAVE) || "[]"); }
+    catch { bruto = []; }
+    if (!Array.isArray(bruto)) bruto = [];
+    return bruto
+      // Exclusões que já estavam marcadas em sessão anterior: o prazo de desfazer acabou.
+      .filter((g) => g && !g.deletedAt)
+      // Migra o formato antigo { desc, valor (float) } para { id, desc, cents }.
+      .map((g) => ({
+        id: g.id || novoId(),
+        desc: String(g.desc ?? ""),
+        cents: Number.isSafeInteger(g.cents) ? g.cents : Math.round(Number(g.valor) * 100) || 0,
+      }));
+  }
+
+  let gastos = carregar();
+
+  function salvar() {
+    try { localStorage.setItem(CHAVE, JSON.stringify(gastos)); return true; }
+    catch {
+      avisar("Não foi possível salvar no navegador. Libere espaço ou saia da janela anônima e tente de novo.");
+      return false;
+    }
+  }
+  salvar(); // persiste a migração e a limpeza de excluídos
+
+  // ---------- Renderização (sem innerHTML com dados do usuário) ----------
+  const lista = document.getElementById("lista");
+  const vazio = document.getElementById("vazio");
+
+  function render() {
+    const visiveis = gastos.filter((g) => !g.deletedAt);
+    lista.replaceChildren(...visiveis.map((g) => {
+      const li = document.createElement("li");
+      li.dataset.id = g.id;
+
+      const desc = document.createElement("span");
+      desc.className = "desc";
+      desc.textContent = g.desc;
+
+      const valor = document.createElement("span");
+      valor.className = "valor" + (g.cents < 0 ? " neg" : "");
+      valor.textContent = fmt(g.cents);
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "secundario";
+      btn.dataset.excluir = g.id;
+      btn.append("Excluir");
+      const sr = document.createElement("span");
+      sr.className = "sr-only";
+      sr.textContent = ` ${g.desc}, ${fmt(g.cents)}`;
+      btn.append(sr);
+
+      li.append(desc, valor, btn);
+      return li;
+    }));
+    lista.hidden = visiveis.length === 0;
+    vazio.hidden = visiveis.length > 0;
+    document.getElementById("total").textContent = fmt(totalCents());
+  }
+
+  const totalCents = () => gastos.filter((g) => !g.deletedAt).reduce((s, g) => s + g.cents, 0);
+
+  // ---------- Aviso (região viva) com Desfazer, prazo pausável (2.2.1) ----------
+  const aviso = document.getElementById("aviso");
+  const avisoTexto = document.getElementById("aviso-texto");
+  const btnDesfazer = document.getElementById("desfazer");
+  let timer = null, prazoFim = 0, restante = 0, pausado = false;
+  let lote = null; // ids excluídos aguardando o prazo de desfazer
+
+  function agendar(ms) {
+    clearTimeout(timer);
+    restante = ms;
+    prazoFim = Date.now() + ms;
+    if (!pausado) timer = setTimeout(fecharAviso, ms);
+  }
+
+  function finalizarLote() {
+    if (!lote) return;
+    const ids = lote; lote = null;
+    gastos = gastos.filter((g) => !ids.has(g.id));
+    salvar();
+  }
+
+  function avisar(texto, comDesfazer = false) {
+    if (!comDesfazer) finalizarLote(); // a mensagem nova substitui o "Desfazer"; a exclusão vira definitiva
+    avisoTexto.textContent = texto;
+    btnDesfazer.hidden = !comDesfazer;
+    aviso.hidden = false;
+    agendar(comDesfazer ? PRAZO_DESFAZER_MS : 5000);
+  }
+
+  function fecharAviso() {
+    clearTimeout(timer);
+    const focoNoAviso = aviso.contains(document.activeElement);
+    aviso.hidden = true;
+    pausado = false;
+    finalizarLote(); // prazo acabou: remove de vez
+    if (focoNoAviso) document.getElementById("desc").focus();
+  }
+
+  function pausar() {
+    if (aviso.hidden || pausado) return;
+    pausado = true;
+    clearTimeout(timer);
+    restante = Math.max(0, prazoFim - Date.now());
+  }
+  function retomar() {
+    if (aviso.hidden || !pausado) return;
+    pausado = false;
+    agendar(Math.max(restante, 3000));
+  }
+  aviso.addEventListener("mouseenter", pausar);
+  aviso.addEventListener("mouseleave", retomar);
+  aviso.addEventListener("focusin", pausar);
+  aviso.addEventListener("focusout", (e) => { if (!aviso.contains(e.relatedTarget)) retomar(); });
+  aviso.addEventListener("keydown", (e) => { if (e.key === "Escape") fecharAviso(); });
+
+  // ---------- Excluir com desfazer (sem confirm) ----------
+  lista.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-excluir]");
+    if (!btn) return;
+    const id = btn.dataset.excluir;
+    const g = gastos.find((x) => x.id === id);
+    if (!g || g.deletedAt) return;
+
+    // Para onde vai o foco: próximo item, senão o anterior, senão o campo Descrição.
+    const li = btn.closest("li");
+    const vizinho = (li.nextElementSibling || li.previousElementSibling)?.dataset.id;
+
+    g.deletedAt = Date.now(); // exclusão lógica persistida já: fechar a aba não "ressuscita" o item
+    if (!salvar()) { delete g.deletedAt; return; }
+    lote = lote || new Set();
+    lote.add(id);
+    render();
+
+    const qtd = lote.size;
+    avisar(qtd === 1 ? `“${g.desc}” excluído. Total: ${fmt(totalCents())}.`
+                     : `${qtd} gastos excluídos. Total: ${fmt(totalCents())}.`, true);
+
+    const alvo = vizinho && lista.querySelector(`li[data-id="${CSS.escape(vizinho)}"] button`);
+    (alvo || document.getElementById("desc")).focus();
+  });
+
+  btnDesfazer.addEventListener("click", () => {
+    if (!lote) return;
+    const ids = lote; lote = null;
+    gastos.forEach((g) => { if (ids.has(g.id)) delete g.deletedAt; });
+    salvar();
+    render();
+    const primeiro = lista.querySelector(`li[data-id="${CSS.escape([...ids][0])}"] button`);
+    clearTimeout(timer);
+    aviso.hidden = true;
+    pausado = false;
+    (primeiro || document.getElementById("desc")).focus();
+    avisar(ids.size === 1 ? "Exclusão desfeita." : `${ids.size} exclusões desfeitas.`);
+  });
+
+  // ---------- Formulário: erros no campo, ligados por aria-describedby ----------
+  const form = document.getElementById("novo");
+  const campoDesc = form.elements.desc;
+  const campoValor = form.elements.valor;
+
+  function marcar(campo, mensagem) {
+    document.getElementById(campo.id + "-erro").textContent = mensagem || "";
+    if (mensagem) campo.setAttribute("aria-invalid", "true");
+    else campo.removeAttribute("aria-invalid");
+  }
+  const validarDesc = () => (campoDesc.value.trim() ? "" : "Informe uma descrição. Ex.: Mercado");
+  const validarValor = () => { const r = lerValor(campoValor.value); return r.ok ? "" : r.message; };
+
+  // Revalida enquanto digita só depois que o campo já mostrou erro (não acusa antes da hora).
+  campoDesc.addEventListener("input", () => { if (campoDesc.hasAttribute("aria-invalid")) marcar(campoDesc, validarDesc()); });
+  campoValor.addEventListener("input", () => { if (campoValor.hasAttribute("aria-invalid")) marcar(campoValor, validarValor()); });
+  // Ao sair do campo, mostra o valor normalizado para desfazer ambiguidade ("1.500" -> "1.500,00").
+  campoValor.addEventListener("blur", () => {
+    const r = lerValor(campoValor.value);
+    if (r.ok) campoValor.value = (r.cents < 0 ? "-" : "") + moeda.format(Math.abs(r.cents) / 100).replace(/^R\$\s?/, "");
+  });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const eDesc = validarDesc();
+    const eValor = validarValor();
+    marcar(campoDesc, eDesc);
+    marcar(campoValor, eValor);
+    if (eDesc || eValor) { (eDesc ? campoDesc : campoValor).focus(); return; }
+
+    const desc = campoDesc.value.trim();
+    gastos.push({ id: novoId(), desc, cents: lerValor(campoValor.value).cents });
+    if (!salvar()) { gastos.pop(); return; }
+    form.reset();
+    render();
+    avisar(`“${desc}” adicionado. Total: ${fmt(totalCents())}.`);
+    campoDesc.focus(); // pronto para o próximo lançamento
+  });
+
+  render();
+</script>
+</body>
+</html>

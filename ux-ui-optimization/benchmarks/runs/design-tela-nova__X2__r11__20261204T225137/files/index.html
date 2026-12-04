@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b4f6c">
+  <title>Abrir sinistro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="topbar__back" href="#" aria-label="Voltar">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <span class="topbar__title">Abrir sinistro</span>
+    </div>
+  </header>
+
+  <main class="page" id="conteudo">
+    <section class="intro">
+      <h1>Conte o que aconteceu</h1>
+      <p>Leva cerca de 5 minutos. Se alguém se feriu, ligue antes para o <a href="tel:192">SAMU (192)</a>.</p>
+      <p class="intro__help">Precisa de ajuda? <a href="tel:08000000000">0800 000 0000</a>, 24 horas.</p>
+    </section>
+
+    <!-- Resumo de erros: aparece só quando o envio falha -->
+    <div class="error-summary" id="resumo-erros" role="alert" tabindex="-1" hidden>
+      <h2>Corrija os campos abaixo para enviar</h2>
+      <ul></ul>
+    </div>
+
+    <form id="form-sinistro" class="form" action="#" method="post" enctype="multipart/form-data" novalidate>
+
+      <!-- 1. Dados do segurado -->
+      <fieldset class="card">
+        <legend class="card__title"><span class="step" aria-hidden="true">1</span> Seus dados</legend>
+
+        <div class="field">
+          <label for="nome">Nome completo</label>
+          <input id="nome" name="nome" type="text" autocomplete="name" required aria-describedby="nome-erro">
+          <p class="field__error" id="nome-erro"></p>
+        </div>
+
+        <div class="field">
+          <label for="cpf">CPF</label>
+          <input id="cpf" name="cpf" type="text" inputmode="numeric" autocomplete="off"
+                 placeholder="000.000.000-00" maxlength="14" required
+                 aria-describedby="cpf-erro">
+          <p class="field__error" id="cpf-erro"></p>
+        </div>
+
+        <div class="field">
+          <label for="apolice">Número da apólice ou placa do veículo</label>
+          <input id="apolice" name="apolice" type="text" autocapitalize="characters" required
+                 aria-describedby="apolice-dica apolice-erro">
+          <p class="field__hint" id="apolice-dica">Está no seu cartão do seguro ou no app.</p>
+          <p class="field__error" id="apolice-erro"></p>
+        </div>
+
+        <div class="field">
+          <label for="telefone">Celular com DDD</label>
+          <input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national"
+                 placeholder="(11) 90000-0000" maxlength="15" required
+                 aria-describedby="telefone-dica telefone-erro">
+          <p class="field__hint" id="telefone-dica">Vamos usar para falar com você sobre o sinistro.</p>
+          <p class="field__error" id="telefone-erro"></p>
+        </div>
+
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email"
+                 autocapitalize="off" spellcheck="false" required aria-describedby="email-erro">
+          <p class="field__error" id="email-erro"></p>
+        </div>
+      </fieldset>
+
+      <!-- 2. Tipo de sinistro -->
+      <fieldset class="card" id="grupo-tipo" aria-describedby="tipo-erro">
+        <legend class="card__title"><span class="step" aria-hidden="true">2</span> O que aconteceu?</legend>
+
+        <div class="choices">
+          <label class="choice">
+            <input type="radio" name="tipo" value="colisao" required>
+            <span class="choice__body">
+              <span class="choice__label">Colisão ou batida</span>
+              <span class="choice__desc">Com outro veículo, poste, muro…</span>
+            </span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="tipo" value="roubo-furto">
+            <span class="choice__body">
+              <span class="choice__label">Roubo ou furto</span>
+              <span class="choice__desc">Do veículo inteiro ou de peças</span>
+            </span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="tipo" value="vidros">
+            <span class="choice__body">
+              <span class="choice__label">Vidros, faróis ou retrovisores</span>
+            </span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="tipo" value="fenomeno-natural">
+            <span class="choice__body">
+              <span class="choice__label">Alagamento, granizo ou queda de árvore</span>
+            </span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="tipo" value="incendio">
+            <span class="choice__body">
+              <span class="choice__label">Incêndio</span>
+            </span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="tipo" value="outro">
+            <span class="choice__body">
+              <span class="choice__label">Outro</span>
+              <span class="choice__desc">Explique na descrição</span>
+            </span>
+          </label>
+        </div>
+        <p class="field__error" id="tipo-erro"></p>
+      </fieldset>
+
+      <!-- 3. Quando -->
+      <fieldset class="card">
+        <legend class="card__title"><span class="step" aria-hidden="true">3</span> Quando aconteceu?</legend>
+
+        <div class="row">
+          <div class="field">
+            <label for="data">Data</label>
+            <input id="data" name="data" type="date" required aria-describedby="data-erro">
+            <p class="field__error" id="data-erro"></p>
+          </div>
+          <div class="field">
+            <label for="hora">Hora <span class="optional">(opcional)</span></label>
+            <input id="hora" name="hora" type="time" aria-describedby="hora-dica">
+            <p class="field__hint" id="hora-dica">Aproximada serve.</p>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 4. Descrição -->
+      <fieldset class="card">
+        <legend class="card__title"><span class="step" aria-hidden="true">4</span> Descreva o ocorrido</legend>
+
+        <div class="field">
+          <label for="descricao">Como aconteceu</label>
+          <textarea id="descricao" name="descricao" rows="6" minlength="20" maxlength="2000" required
+                    aria-describedby="descricao-dica descricao-contador descricao-erro"></textarea>
+          <p class="field__hint" id="descricao-dica">Onde você estava, o que houve e quais partes foram danificadas. Se houve outro envolvido, inclua o nome e a placa.</p>
+          <p class="field__counter" id="descricao-contador">0 de 2000 caracteres</p>
+          <p class="field__error" id="descricao-erro"></p>
+        </div>
+      </fieldset>
+
+      <!-- 5. Fotos -->
+      <fieldset class="card">
+        <legend class="card__title"><span class="step" aria-hidden="true">5</span> Fotos dos danos</legend>
+        <p class="card__text">Fotografe de perto e de longe, com boa luz. Se tiver, inclua o boletim de ocorrência. Até 10 fotos de 10 MB cada.</p>
+
+        <div class="upload">
+          <input id="fotos" name="fotos" type="file" accept="image/*" multiple class="upload__input"
+                 aria-describedby="fotos-status fotos-erro">
+          <label for="fotos" class="upload__button">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path d="M4 8h3l2-3h6l2 3h3v11H4z M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            Tirar foto ou escolher da galeria
+          </label>
+        </div>
+
+        <p class="upload__status" id="fotos-status" aria-live="polite">Nenhuma foto adicionada.</p>
+        <p class="field__error" id="fotos-erro"></p>
+        <ul class="thumbs" id="lista-fotos"></ul>
+      </fieldset>
+
+      <!-- 6. Declaração -->
+      <div class="card">
+        <div class="check">
+          <input id="declaracao" name="declaracao" type="checkbox" required aria-describedby="declaracao-erro">
+          <label for="declaracao">Declaro que as informações são verdadeiras.</label>
+        </div>
+        <p class="field__error" id="declaracao-erro"></p>
+        <p class="legal">Usamos seus dados apenas para analisar este sinistro, conforme a LGPD. <a href="#">Política de privacidade</a>.</p>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn--primary" id="enviar">Enviar aviso de sinistro</button>
+      </div>
+    </form>
+
+    <!-- Estado de sucesso -->
+    <section class="success" id="sucesso" tabindex="-1" hidden>
+      <div class="success__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="32" height="32"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h2>Recebemos seu aviso</h2>
+      <p>Protocolo <strong id="protocolo"></strong></p>
+      <p>Enviamos uma cópia para <strong id="email-confirmacao"></strong>. Um analista vai entrar em contato em até 1 dia útil.</p>
+      <a class="btn btn--secondary" href="#">Acompanhar sinistro</a>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

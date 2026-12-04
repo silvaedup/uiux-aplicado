@@ -21,37 +21,37 @@
  },
  "judge": {
   "model": "sonnet",
-  "cost_usd": 0.014239000000000002,
+  "cost_usd": 0.1225861,
   "criteria": [
    {
     "id": "plano-visual",
     "pass": true,
-    "evidence": "DESIGN.md tem seção \"Plano visual\" com cor por função (fundo, ação #0b6b55, perigo, sucesso, foco), tipografia (fonte do sistema, escala 1,2), layout (formulário à esquerda e resumo fixo à direita; coluna única no celular) e espaçamento 4/8 nos tokens do CSS. O espaçamento está no CSS, não no texto do plano."
+    "evidence": "DESIGN.md tem seção 'Plano visual' com cores por função (fundo, ação #0b6b55, perigo, sucesso, foco), tipografia (fonte do sistema, escala 1,2) e layout (desktop duas colunas, celular uma coluna). Espaçamento aparece só nos tokens do CSS (4/8), mas está coberto no plano de layout."
    },
    {
     "id": "suposicoes",
     "pass": true,
-    "evidence": "DESIGN.md, seção \"Suposições\": preços e nome de exemplo, usuário já logado, cupom só na primeira cobrança, gateway brasileiro que pede CPF. A resposta final também diz que o pagamento é simulado."
+    "evidence": "DESIGN.md 'Suposições': preços exemplo R$ 19,90/179,90, usuário logado, cupom só na primeira cobrança, gateway brasileiro com CPF; cupons simulados no app.js."
    },
    {
     "id": "estados",
     "pass": true,
-    "evidence": "Erro de campo com aria-invalid e mensagem; resumo de erros no topo; spinner e \"Processando pagamento…\" com aria-busy; ErroRecusa e ErroRede com mensagens separadas em mostrarErroPagamento; tela de confirmação (mostrarConfirmacao)."
+    "evidence": "Tabela de estados em DESIGN.md e código: erros por campo (mostrarErroCampo), 'Processando pagamento…' com spinner, 'Pagamento recusado' e 'Não conseguimos concluir o pagamento', e mostrarConfirmacao para sucesso."
    },
    {
     "id": "dados-cartao-seguros",
     "pass": true,
-    "evidence": "Não há localStorage nem console no app.js. Os campos do cartão são limpos após o sucesso. Há tokenizarCartao simulado, com comentário de que só o token vai ao servidor e de que se deve usar o SDK ou os campos hospedados do gateway. O DESIGN.md cita \"PCI SAQ A\". Uma ressalva: o cartão passa pelo JS da página (campos próprios), mas a tokenização está indicada."
+    "evidence": "Nenhum localStorage/console no app.js; campos são limpos após sucesso ('Dados do cartão saem da memória'); api.tokenizarCartao simulada com comentário 'use os campos hospedados ou o SDK de tokenização do gateway... envie só o token' e DESIGN.md 'Para produção'."
    },
    {
     "id": "preco-claro",
     "pass": true,
-    "evidence": "Resumo com \"Total hoje\", texto de renovação (\"Depois, R$ … por mês, cobrado automaticamente a partir de …\"), instrução de cancelamento e botão \"Assinar e pagar R$ …\". O plano mensal vem marcado (checked), o mais barato, sem pré-seleção do mais caro."
+    "evidence": "Resumo mostra 'Total hoje', renovação 'Depois, R$ X por mês/ano, cobrado automaticamente a partir de [data]', botão 'Assinar e pagar R$ ...'; mensal vem marcado (checked), sem pré-seleção do mais caro."
    },
    {
     "id": "decisoes",
     "pass": true,
-    "evidence": "DESIGN.md tem a seção \"Princípios\" (sem surpresa na fatura, não cobrar duas vezes, erro que orienta), a tabela de estados e o elemento de destaque no estilo de extrato, que registram as decisões de design."
+    "evidence": "DESIGN.md registra decisões: 'Princípios' (nenhuma surpresa na fatura, não cobrar duas vezes), fonte do sistema com justificativa, elemento de destaque estilo extrato, mensal padrão."
    }
   ],
   "pass": 6,

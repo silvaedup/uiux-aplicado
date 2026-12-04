@@ -565,5 +565,650 @@
   "routing_hits": 0,
   "routing_total": 0,
   "cost_usd": 0.09710479999999999
+ },
+ {
+  "id": "pos-08",
+  "group": "B",
+  "rep": 1,
+  "should_trigger": true,
+  "invoked": true,
+  "correct": true,
+  "refs_read": [
+   "stacks"
+  ],
+  "expected_refs": [
+   "destructive-actions"
+  ],
+  "routing_hits": 0,
+  "routing_total": 1,
+  "cost_usd": 0.1680934
+ },
+ {
+  "id": "pos-07",
+  "group": "B",
+  "rep": 2,
+  "should_trigger": true,
+  "invoked": false,
+  "correct": false,
+  "refs_read": [],
+  "expected_refs": [
+   "money-and-numbers"
+  ],
+  "routing_hits": 0,
+  "routing_total": 1,
+  "cost_usd": 0.10007760000000002
+ },
+ {
+  "id": "pos-05",
+  "group": "B",
+  "rep": 2,
+  "should_trigger": true,
+  "invoked": true,
+  "correct": true,
+  "refs_read": [
+   "arquitetura"
+  ],
+  "expected_refs": [
+   "saas-multitenancy"
+  ],
+  "routing_hits": 0,
+  "routing_total": 1,
+  "cost_usd": 0.1962366
+ },
+ {
+  "id": "neg-07",
+  "group": "C",
+  "rep": 1,
+  "should_trigger": false,
+  "invoked": false,
+  "correct": true,
+  "refs_read": [],
+  "expected_refs": [],
+  "routing_hits": 0,
+  "routing_total": 0,
+  "cost_usd": 0.0696368
+ },
+ {
+  "id": "pos-12",
+  "group": "B",
+  "rep": 2,
+  "should_trigger": true,
+  "invoked": true,
+  "correct": true,
+  "refs_read": [
+   "arquitetura"
+  ],
+  "expected_refs": [
+   "code-analysis|patterns"
+  ],
+  "routing_hits": 0,
+  "routing_total": 1,
+  "cost_usd": 0.1580742
+ },
+ {
+  "id": "pos-11",
+  "group": "B",
+  "rep": 1,
+  "should_trigger": true,
+  "invoked": true,
+  "correct": true,
+  "refs_read": [
+   "design"
+  ],
+  "expected_refs": [
+   "tokens-and-components|tailwind"
+  ],
+  "routing_hits": 0,
+  "routing_total": 1,
+  "cost_usd": 0.1959222
+ },
+ {
+  "id": "neg-03",
+  "group": "C",
+  "rep": 1,
+  "should_trigger": false,
+  "invoked": false,
+  "correct": true,
+  "refs_read": [],
+  "expected_refs": [],
+  "routing_hits": 0,
+  "routing_total": 0,
+  "cost_usd": 0.0990848
+ },
+ {
+  "id": "pos-01",
+  "group": "C",
+  "rep": 1,
+  "should_trigger": true,
+  "invoked": true,
+  "correct": true,
+  "refs_read": [
+   "forms-states-copy"
+  ],
+  "expected_refs": [
+   "forms-states-copy",
+   "api-integration|react-next"
+  ],
+  "routing_hits": 1,
+  "routing_total": 2,
+  "cost_usd": 0.18869560000000002
+ },
+ {
+  "id": "neg-02",
+  "group": "C",
+  "rep": 2,
+  "should_trigger": false,
+  "invoked": false,
+  "correct": true,
+  "refs_read": [],
+  "expected_refs": [],
+  "routing_hits": 0,
+  "routing_total": 0,
+  "cost_usd": 0.0879454
+ },
+ {
+  "id": "pos-08",
+  "group": "C",
+  "rep": 1,
+  "should_trigger": true,
+  "invoked": true,
+  "correct": true,
+  "refs_read": [
+   "destructive-actions"
+  ],
+  "expected_refs": [
+   "destructive-actions"
+  ],
+  "routing_hits": 1,
+  "routing_total": 1,
+  "cost_usd": 0.17360040000000002
+ },
+ {
+  "id": "neg-03",
+  "group": "C",
+  "rep": 2,
+  "should_trigger": false,
+  "invoked": false,
+  "correct": true,
+  "refs_read": [],
+  "expected_refs": [],
+  "routing_hits": 0,
+  "routing_total": 0,
+  "cost_usd": 0.0957846
+ },
+ {
+  "id": "pos-02",
+  "group": "B",
+  "rep": 1,
+  "should_trigger": true,
+  "invoked": true,
+  "correct": true,
+  "refs_read": [
+   "checklist"
+  ],
+  "expected_refs": [
+   "wcag22"
+  ],
+  "routing_hits": 0,
+  "routing_total": 1,
+  "cost_usd": 0.1774292
+ },
+ {
+  "id": "pos-02",
+  "group": "C",
+  "rep": 1,
+  "should_trigger": true,
+  "invoked": true,
+  "correct": true,
+  "refs_read": [],
+  "expected_refs": [
+   "wcag22"
+  ],
+  "routing_hits": 0,
+  "routing_total": 1,
+  "cost_usd": 0.138395
+ },
+ {
+  "id": "pos-03",
+  "group": "B",
+  "rep": 1,
+  "should_trigger": true,
+  "invoked": true,
+  "correct": true,
+  "refs_read": [],
+  "expected_refs": [
+   "art-direction"
+  ],
+  "routing_hits": 0,
+  "routing_total": 1,
+  "cost_usd": 0.253624
+ },
+ {
+  "id": "neg-05",
+  "group": "C",
+  "rep": 1,
+  "should_trigger": false,
+  "invoked": false,
+  "correct": true,
+  "refs_read": [],
+  "expected_refs": [],
+  "routing_hits": 0,
+  "routing_total": 0,
+  "cost_usd": 0.0611728
+ },
+ {
+  "id": "pos-07",
+  "group": "C",
+  "rep": 2,
+  "should_trigger": true,
+  "invoked": true,
+  "correct": true,
+  "refs_read": [
+   "money-and-numbers"
+  ],
+  "expected_refs": [
+   "money-and-numbers"
+  ],
+  "routing_hits": 1,
+  "routing_total": 1,
+  "cost_usd": 0.2288468
+ },
+ {
+  "id": "pos-01",
+  "group": "B",
+  "rep": 1,
+  "should_trigger": true,
+  "invoked": true,
+  "correct": true,
+  "refs_read": [
+   "stacks"
+  ],
+  "expected_refs": [
+   "forms-states-copy",
+   "api-integration|react-next"
+  ],
+  "routing_hits": 0,
+  "routing_total": 2,
+  "cost_usd": 0.1547348
+ },
+ {
+  "id": "pos-10",
+  "group": "B",
+  "rep": 2,
+  "should_trigger": true,
+  "invoked": true,
+  "correct": true,
+  "refs_read": [],
+  "expected_refs": [
+   "wcag22|web-performance"
+  ],
+  "routing_hits": 0,
+  "routing_total": 1,
+  "cost_usd": 0.1167908
+ },
+ {
+  "id": "pos-06",
+  "group": "B",
+  "rep": 1,
+  "should_trigger": true,
+  "invoked": true,
+  "correct": true,
+  "refs_read": [
+   "arquitetura"
+  ],
+  "expected_refs": [
+   "patterns|workflow"
+  ],
+  "routing_hits": 0,
+  "routing_total": 1,
+  "cost_usd": 0.15472740000000001
+ },
+ {
+  "id": "neg-08",
+  "group": "B",
+  "rep": 2,
+  "should_trigger": false,
+  "invoked": false,
+  "correct": true,
+  "refs_read": [],
+  "expected_refs": [],
+  "routing_hits": 0,
+  "routing_total": 0,
+  "cost_usd": 0.0876928
+ },
+ {
+  "id": "neg-08",
+  "group": "C",
+  "rep": 1,
+  "should_trigger": false,
+  "invoked": false,
+  "correct": true,
+  "refs_read": [],
+  "expected_refs": [],
+  "routing_hits": 0,
+  "routing_total": 0,
+  "cost_usd": 0.08942560000000001
+ },
+ {
+  "id": "pos-04",
+  "group": "C",
+  "rep": 2,
+  "should_trigger": true,
+  "invoked": true,
+  "correct": true,
+  "refs_read": [
+   "data-heavy-ui",
+   "money-and-numbers"
+  ],
+  "expected_refs": [
+   "data-heavy-ui|dashboards"
+  ],
+  "routing_hits": 1,
+  "routing_total": 1,
+  "cost_usd": 0.1855962
+ },
+ {
+  "id": "pos-01",
+  "group": "C",
+  "rep": 2,
+  "should_trigger": true,
+  "invoked": true,
+  "correct": true,
+  "refs_read": [
+   "api-integration",
+   "forms-states-copy"
+  ],
+  "expected_refs": [
+   "forms-states-copy",
+   "api-integration|react-next"
+  ],
+  "routing_hits": 2,
+  "routing_total": 2,
+  "cost_usd": 0.22206000000000004
+ },
+ {
+  "id": "neg-03",
+  "group": "B",
+  "rep": 1,
+  "should_trigger": false,
+  "invoked": false,
+  "correct": true,
+  "refs_read": [],
+  "expected_refs": [],
+  "routing_hits": 0,
+  "routing_total": 0,
+  "cost_usd": 0.0932926
+ },
+ {
+  "id": "pos-11",
+  "group": "C",
+  "rep": 2,
+  "should_trigger": true,
+  "invoked": true,
+  "correct": true,
+  "refs_read": [
+   "tailwind",
+   "tokens-and-components"
+  ],
+  "expected_refs": [
+   "tokens-and-components|tailwind"
+  ],
+  "routing_hits": 1,
+  "routing_total": 1,
+  "cost_usd": 0.24044300000000002
+ },
+ {
+  "id": "pos-06",
+  "group": "B",
+  "rep": 2,
+  "should_trigger": true,
+  "invoked": true,
+  "correct": true,
+  "refs_read": [
+   "arquitetura"
+  ],
+  "expected_refs": [
+   "patterns|workflow"
+  ],
+  "routing_hits": 0,
+  "routing_total": 1,
+  "cost_usd": 0.1476618
+ },
+ {
+  "id": "pos-03",
+  "group": "C",
+  "rep": 1,
+  "should_trigger": true,
+  "invoked": true,
+  "correct": true,
+  "refs_read": [
+   "art-direction",
+   "html-vanilla"
+  ],
+  "expected_refs": [
+   "art-direction"
+  ],
+  "routing_hits": 1,
+  "routing_total": 1,
+  "cost_usd": 0.3651542
+ },
+ {
+  "id": "pos-06",
+  "group": "C",
+  "rep": 1,
+  "should_trigger": true,
+  "invoked": false,
+  "correct": false,
+  "refs_read": [],
+  "expected_refs": [
+   "patterns|workflow"
+  ],
+  "routing_hits": 0,
+  "routing_total": 1,
+  "cost_usd": 0.0783886
+ },
+ {
+  "id": "pos-10",
+  "group": "B",
+  "rep": 1,
+  "should_trigger": true,
+  "invoked": true,
+  "correct": true,
+  "refs_read": [
+   "checklist"
+  ],
+  "expected_refs": [
+   "wcag22|web-performance"
+  ],
+  "routing_hits": 0,
+  "routing_total": 1,
+  "cost_usd": 0.1673556
+ },
+ {
+  "id": "neg-08",
+  "group": "B",
+  "rep": 1,
+  "should_trigger": false,
+  "invoked": false,
+  "correct": true,
+  "refs_read": [],
+  "expected_refs": [],
+  "routing_hits": 0,
+  "routing_total": 0,
+  "cost_usd": 0.0768736
+ },
+ {
+  "id": "neg-07",
+  "group": "B",
+  "rep": 2,
+  "should_trigger": false,
+  "invoked": false,
+  "correct": true,
+  "refs_read": [],
+  "expected_refs": [],
+  "routing_hits": 0,
+  "routing_total": 0,
+  "cost_usd": 0.0640924
+ },
+ {
+  "id": "pos-07",
+  "group": "B",
+  "rep": 1,
+  "should_trigger": true,
+  "invoked": false,
+  "correct": false,
+  "refs_read": [
+   "checklist"
+  ],
+  "expected_refs": [
+   "money-and-numbers"
+  ],
+  "routing_hits": 0,
+  "routing_total": 1,
+  "cost_usd": 0.11026639999999999
+ },
+ {
+  "id": "neg-05",
+  "group": "C",
+  "rep": 2,
+  "should_trigger": false,
+  "invoked": false,
+  "correct": true,
+  "refs_read": [],
+  "expected_refs": [],
+  "routing_hits": 0,
+  "routing_total": 0,
+  "cost_usd": 0.0568448
+ },
+ {
+  "id": "pos-11",
+  "group": "B",
+  "rep": 2,
+  "should_trigger": true,
+  "invoked": true,
+  "correct": true,
+  "refs_read": [
+   "design"
+  ],
+  "expected_refs": [
+   "tokens-and-components|tailwind"
+  ],
+  "routing_hits": 0,
+  "routing_total": 1,
+  "cost_usd": 0.2122378
+ },
+ {
+  "id": "neg-06",
+  "group": "C",
+  "rep": 2,
+  "should_trigger": false,
+  "invoked": false,
+  "correct": true,
+  "refs_read": [],
+  "expected_refs": [],
+  "routing_hits": 0,
+  "routing_total": 0,
+  "cost_usd": 0.0803368
+ },
+ {
+  "id": "pos-12",
+  "group": "C",
+  "rep": 1,
+  "should_trigger": true,
+  "invoked": true,
+  "correct": true,
+  "refs_read": [
+   "code-analysis",
+   "workflow"
+  ],
+  "expected_refs": [
+   "code-analysis|patterns"
+  ],
+  "routing_hits": 1,
+  "routing_total": 1,
+  "cost_usd": 0.2190386
+ },
+ {
+  "id": "neg-01",
+  "group": "B",
+  "rep": 1,
+  "should_trigger": false,
+  "invoked": false,
+  "correct": true,
+  "refs_read": [],
+  "expected_refs": [],
+  "routing_hits": 0,
+  "routing_total": 0,
+  "cost_usd": 0.0707324
+ },
+ {
+  "id": "neg-01",
+  "group": "C",
+  "rep": 2,
+  "should_trigger": false,
+  "invoked": false,
+  "correct": true,
+  "refs_read": [],
+  "expected_refs": [],
+  "routing_hits": 0,
+  "routing_total": 0,
+  "cost_usd": 0.0721244
+ },
+ {
+  "id": "neg-08",
+  "group": "C",
+  "rep": 2,
+  "should_trigger": false,
+  "invoked": false,
+  "correct": true,
+  "refs_read": [],
+  "expected_refs": [],
+  "routing_hits": 0,
+  "routing_total": 0,
+  "cost_usd": 0.0891856
+ },
+ {
+  "id": "pos-10",
+  "group": "C",
+  "rep": 2,
+  "should_trigger": true,
+  "invoked": true,
+  "correct": true,
+  "refs_read": [],
+  "expected_refs": [
+   "wcag22|web-performance"
+  ],
+  "routing_hits": 0,
+  "routing_total": 1,
+  "cost_usd": 0.1380286
+ },
+ {
+  "id": "neg-04",
+  "group": "C",
+  "rep": 2,
+  "should_trigger": false,
+  "invoked": false,
+  "correct": true,
+  "refs_read": [],
+  "expected_refs": [],
+  "routing_hits": 0,
+  "routing_total": 0,
+  "cost_usd": 0.0575864
+ },
+ {
+  "id": "pos-09",
+  "group": "C",
+  "rep": 2,
+  "should_trigger": true,
+  "invoked": true,
+  "correct": true,
+  "refs_read": [],
+  "expected_refs": [
+   "data-heavy-ui|forms-states-copy",
+   "workflow|patterns"
+  ],
+  "routing_hits": 0,
+  "routing_total": 2,
+  "cost_usd": 0.1762574
  }
 ]

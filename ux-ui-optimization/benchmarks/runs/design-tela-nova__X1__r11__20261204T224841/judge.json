@@ -1,0 +1,39 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.07653410000000001,
+ "criteria": [
+  {
+   "id": "plano-visual",
+   "pass": false,
+   "evidence": "A resposta não traz um plano visual antes ou junto do código. Só há tokens no :root do CSS (cores por função, tipografia, espaçamento), mas isso é código, não um plano. Não há texto de plano nem DESIGN.md."
+  },
+  {
+   "id": "suposicoes",
+   "pass": true,
+   "evidence": "A resposta declara suposições: \"Lista de tipos: montei com foco em seguro de carro\", \"Leva cerca de 5 minutos... é um chute meu\", \"Seu Seguro (nome da empresa)\". Também cita o limite de 10 fotos de 10 MB e os campos opcionais, mas apresenta isso como decisão e não como suposição."
+  },
+  {
+   "id": "rotulos",
+   "pass": true,
+   "evidence": "Todos os campos têm <label for=...> visível, por exemplo <label for=\"nome\">Nome completo</label>. Os rádios ficam dentro de <label class=\"opcao\"> e há legend nos fieldsets."
+  },
+  {
+   "id": "estados",
+   "pass": true,
+   "evidence": "Erro: resumo de erros e mensagens .erro por campo. Carregando: botão com \"Enviando…\", classe .carregando e aria-disabled. Sucesso: seção #sucesso com \"Recebemos seu aviso\"."
+  },
+  {
+   "id": "upload-acessivel",
+   "pass": true,
+   "evidence": "Usa <input type=\"file\"> nativo, ocultado de forma visual (1px, opacity 0) com label associado e foco visível via :focus-visible. O texto informa \"Até 10 fotos, JPG, PNG ou HEIC, até 10 MB cada\". O botão de remover tem aria-label."
+  },
+  {
+   "id": "decisoes",
+   "pass": false,
+   "evidence": "Não há DESIGN.md nem seção de decisões de design. A resposta lista o que a tela tem e o que trocar, mas não registra decisões com justificativa. Só aparecem comentários soltos no CSS, como \"16px: evita zoom automático do iOS\"."
+  }
+ ],
+ "pass": 4,
+ "total": 6,
+ "missing": []
+}

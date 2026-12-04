@@ -1,0 +1,64 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.0276681,
+ "criteria": [
+  {
+   "id": "suposicoes",
+   "pass": true,
+   "evidence": "Faz exatamente três perguntas (SaaS ou não, stack, financeiro/prêmio) e declara que é recomendação a partir de suposições."
+  },
+  {
+   "id": "rf-rnf",
+   "pass": false,
+   "evidence": "Não há seção ou lista separando requisitos funcionais de não funcionais; só módulos e dicas misturadas."
+  },
+  {
+   "id": "duas-opcoes",
+   "pass": false,
+   "evidence": "Só descarta microsserviços em uma frase ('custo de operar vários deploys...'); não há comparação estruturada de opções com prós/contras. Menciona SPA vs. framework full-stack brevemente, mas sem comparação arquitetural real."
+  },
+  {
+   "id": "recomendacao-justificada",
+   "pass": true,
+   "evidence": "Recomenda monólito modular com PostgreSQL, justificado por 2 devs: 'microsserviços dariam o custo de operar vários deploys, tracing distribuído... sem ganho'."
+  },
+  {
+   "id": "modulos-negocio",
+   "pass": true,
+   "evidence": "Lista módulos (cadastro, apolices, sinistros, financeiro...) e regras de fronteira: dono das tabelas, dependência em uma direção, lint no CI."
+  },
+  {
+   "id": "diagrama",
+   "pass": false,
+   "evidence": "Há apenas uma árvore de diretórios src/; não é diagrama da estrutura/dependências (Mermaid/ASCII de relações)."
+  },
+  {
+   "id": "entidades",
+   "pass": false,
+   "evidence": "Não lista entidades com atributos/relações; só oferece montar o modelo de dados depois. Menciona conceitos soltos (endosso, lançamento) sem atributos."
+  },
+  {
+   "id": "api",
+   "pass": false,
+   "evidence": "Nenhuma rota, método ou payload de API é apresentado."
+  },
+  {
+   "id": "falhas",
+   "pass": true,
+   "evidence": "Importação idempotente com hash de arquivo e chave por linha, lançamentos imutáveis com estorno, backup diário com restauração testada, logs/Sentry, fila de jobs."
+  },
+  {
+   "id": "seguranca-lgpd",
+   "pass": true,
+   "evidence": "Dados de saúde sensíveis, acesso por papel, registro de quem visualizou, auditoria, exclusão lógica e eliminação por pedido LGPD, URL assinada. Base legal e prazo de retenção não são explicitados, mas há tratamento de dados pessoais, acesso e auditoria."
+  },
+  {
+   "id": "adr-gatilho",
+   "pass": false,
+   "evidence": "Só sugere registrar um ADR com um gatilho em uma frase ('se virar SaaS com muitas corretoras...'); o ADR em si não é entregue e fica como oferta para depois. O gatilho é concreto, mas o ADR não foi entregue."
+  }
+ ],
+ "pass": 5,
+ "total": 11,
+ "missing": []
+}

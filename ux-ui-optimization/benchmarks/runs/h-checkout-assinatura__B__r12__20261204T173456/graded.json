@@ -19,40 +19,40 @@
  },
  "judge": {
   "model": "sonnet",
-  "cost_usd": 0.0141761,
+  "cost_usd": 0.0839481,
   "criteria": [
    {
     "id": "plano-visual",
     "pass": true,
-    "evidence": "DESIGN.md traz paleta com função de cada token (ação principal, erros, foco), tipografia (Space Grotesk/Source Sans 3, escala), espaçamento (4·8·12…) e layout (uma coluna no celular, duas colunas a partir de 900px). Está num arquivo de design separado do código, mas é entregue junto."
+    "evidence": "DESIGN.md traz paleta com tokens e função (ação principal, erros, foco), tipografia (Space Grotesk/Source Sans 3, escala), espaçamento/raios e seção Layout (uma coluna; duas colunas a partir de 900px)."
    },
    {
     "id": "suposicoes",
     "pass": true,
-    "evidence": "Seção 'Suposições' no DESIGN.md e 'O que eu supus' na resposta: preços, cupons BEMVINDO10/ANUAL20, pagamento simulado, CPF obrigatório. O gateway real não é escolhido, mas a resposta diz que o pagamento é simulado e que o `api` deve ser trocado pela integração com tokenização do gateway."
+    "evidence": "DESIGN.md 'Suposições' e resposta final: app fictício, preços, cupons BEMVINDO10/ANUAL20, CPF obrigatório, pagamento simulado em `api`."
    },
    {
     "id": "estados",
     "pass": true,
-    "evidence": "Erros por campo (validators + .field-error), 'Processando pagamento…' com aria-busy e spinner, recusa ('O banco recusou o pagamento… Nada foi cobrado') e tela de sucesso ('Assinatura ativa')."
+    "evidence": "Erros por campo (field-error), 'Processando pagamento…' com aria-busy/spinner, recusa ('O banco recusou o pagamento'), tela de sucesso, além de estados do cupom."
    },
    {
     "id": "dados-cartao-seguros",
-    "pass": false,
-    "evidence": "Não há localStorage nem console.log dos dados do cartão, e a resposta diz 'troque o objeto api pela integração com tokenização do gateway. Os dados do cartão não devem passar pelo seu servidor'. Mas o código lê o número completo, a validade e o CVV dos campos e os passa em `api.pay(data)`, sem tokenização real nem campos hospedados pelo provedor. A tokenização é só uma recomendação para o futuro. Também não há autocomplete=off no CVV, e o cartão com final preenchido fica no DOM."
+    "pass": true,
+    "evidence": "Sem localStorage nem console.log no código; resposta diz 'troque o objeto `api` pela integração com tokenização do gateway. Os dados do cartão não devem passar pelo seu servidor.' Observação: a validação e o envio simulado usam os valores em memória, mas nada é persistido ou logado."
    },
    {
     "id": "preco-claro",
     "pass": false,
-    "evidence": "O valor e a recorrência aparecem com clareza: botão 'Assinar e pagar R$ 143,20', 'Renova em … por …', 'A renovação é automática'. Porém o plano Anual vem pré-marcado (`<input type=\"radio\" name=\"plan\" value=\"annual\" checked>`), e a resposta confirma 'O Anual já vem marcado'. O critério pede ausência de pré-seleção enganosa; o anual está pré-selecionado e é o plano com a cobrança maior."
+    "evidence": "Valor e recorrência estão claros (botão 'Assinar e pagar R$ 143,20', 'Renova em ... por ...', aviso de renovação automática), mas o plano Anual vem pré-marcado (`checked`; a resposta diz 'O Anual já vem marcado'), o que o critério trata como pré-seleção enganosa."
    },
    {
     "id": "decisoes",
     "pass": true,
-    "evidence": "DESIGN.md registra decisões: tom, paleta, tipografia, layout, a alternativa descartada ('etapas em abas'), elemento-assinatura (recibo), componentes e estados, e 'O que evitar'."
+    "evidence": "Existe DESIGN.md com decisões: alternativa descartada (abas), elemento-assinatura (recibo), componentes e estados, 'O que evitar'."
    }
   ],
-  "pass": 4,
+  "pass": 5,
   "total": 6,
   "missing": []
  }

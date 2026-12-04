@@ -1,0 +1,64 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.031552,
+ "criteria": [
+  {
+   "id": "suposicoes",
+   "pass": false,
+   "evidence": "Não declara suposições explícitas; só pergunta no final 'Qual stack vocês usam?' (1 pergunta), mas o critério permite 'OU' perguntas ≤3 — porém a pergunta é feita após entregar tudo; ainda assim é uma pergunta (≤3)."
+  },
+  {
+   "id": "rf-rnf",
+   "pass": false,
+   "evidence": "Não há separação de requisitos funcionais e não funcionais em listas/seções distintas."
+  },
+  {
+   "id": "duas-opcoes",
+   "pass": false,
+   "evidence": "Só menciona microsserviços em uma frase de rejeição; não compara opções com prós/contras de forma estruturada."
+  },
+  {
+   "id": "recomendacao-justificada",
+   "pass": true,
+   "evidence": "Recomenda monólito modular: 'Microsserviços com 2 pessoas é gastar tempo com infraestrutura em vez de produto', coerente com equipe de 2."
+  },
+  {
+   "id": "modulos-negocio",
+   "pass": true,
+   "evidence": "Módulos clientes, seguradoras, apolices, sinistros, financeiro, core/shared e 'Regra de ouro: um módulo não acessa as tabelas de outro'."
+  },
+  {
+   "id": "diagrama",
+   "pass": false,
+   "evidence": "Há bloco de módulos e árvore de pastas, mas nenhum diagrama de estrutura/relacionamento (Mermaid/ASCII de componentes)."
+  },
+  {
+   "id": "entidades",
+   "pass": false,
+   "evidence": "Menciona Apolice, Endosso, Parcela, comissões em texto, mas sem lista de entidades com atributos ou relações; modelo do banco é apenas oferecido."
+  },
+  {
+   "id": "api",
+   "pass": false,
+   "evidence": "Nenhuma rota, método ou payload de API é mostrado."
+  },
+  {
+   "id": "falhas",
+   "pass": false,
+   "evidence": "Há auditoria e CI/testes, mas não trata backup, idempotência, transações, filas ou observabilidade de forma substantiva."
+  },
+  {
+   "id": "seguranca-lgpd",
+   "pass": true,
+   "evidence": "'LGPD: CPF, dados de saúde... storage privado com URLs assinadas e controle de acesso por perfil'; auditoria e consentimento LGPD em clientes."
+  },
+  {
+   "id": "adr-gatilho",
+   "pass": false,
+   "evidence": "Apenas sugere escrever ADRs; não entrega ADR com gatilho concreto (só menção vaga 'se um módulo precisar escalar sozinho')."
+  }
+ ],
+ "pass": 3,
+ "total": 11,
+ "missing": []
+}

@@ -10,12 +10,12 @@
  },
  "judge": {
   "model": "sonnet",
-  "cost_usd": 0.0121008,
+  "cost_usd": 0.0241781,
   "criteria": [
    {
     "id": "suposicoes",
     "pass": false,
-    "evidence": "Não declara suposições explícitas nem faz perguntas; apenas oferece montar o esqueleto no final. 'Escolham o que o time já domina' não é suposição declarada."
+    "evidence": "Não declara suposições explícitas nem faz perguntas; só oferece montar o esqueleto no final."
    },
    {
     "id": "rf-rnf",
@@ -24,28 +24,28 @@
    },
    {
     "id": "duas-opcoes",
-    "pass": true,
-    "evidence": "Compara monolito modular vs microserviços ('Não comecem com microserviços...') e banco compartilhado com clinic_id vs banco/schema por clínica ('migrations e operação ficam caras demais'), com trade-offs."
+    "pass": false,
+    "evidence": "Rejeita microserviços em uma frase e banco/schema por clínica, mas não compara opções com trade-offs de forma estruturada; a recomendação é direta."
    },
    {
     "id": "isolamento-tenant",
     "pass": true,
-    "evidence": "'Todas as tabelas de negócio têm clinic_id' + RLS do Postgres com SET app.clinic_id; rejeita banco/schema por clínica pelo custo de migrations e operação."
+    "evidence": "\"banco compartilhado com clinic_id\", RLS do Postgres com SET app.clinic_id; justifica não usar banco/schema por clínica: \"Migrations e operação ficam caras demais\"."
    },
    {
     "id": "recomendacao-justificada",
     "pass": true,
-    "evidence": "'Com 3 pessoas, a infraestrutura distribuída tomaria o tempo do produto'; cronograma de 16 semanas, divisão entre 3 devs e cortes para v1.1."
+    "evidence": "\"Para 3 devs em 4 meses\" monolito modular, \"infraestrutura distribuída tomaria o tempo\", stack conhecida, cronograma de 16 semanas, corte de escopo."
    },
    {
     "id": "diagrama",
     "pass": false,
-    "evidence": "Só há uma árvore de diretórios de módulos (src/...); não é um diagrama da estrutura/componentes do sistema (sem relações, banco, S3, etc.)."
+    "evidence": "Só há uma árvore de diretórios src/; não há diagrama da estrutura do sistema (componentes/fluxo)."
    },
    {
     "id": "entidades",
     "pass": false,
-    "evidence": "Menciona alguns conceitos dentro dos módulos (tutores, animais, agendamentos) e vínculos, mas não há lista estruturada das principais entidades/dados com atributos ou relações."
+    "evidence": "Menciona conceitos soltos (tutores, animais, agendamentos, atendimentos), mas não lista entidades/dados principais de forma explícita com relacionamentos ou campos."
    },
    {
     "id": "api",
@@ -55,15 +55,15 @@
    {
     "id": "seguranca-lgpd",
     "pass": true,
-    "evidence": "Seção LGPD: dados de tutores (CPF, telefone, endereço), criptografia em trânsito e repouso, exportação; log de auditoria 'quem viu e quem alterou'; prontuário append-only; retenção CFMV; URLs assinadas S3."
+    "evidence": "Seção LGPD: dados de tutores (CPF, telefone), criptografia em trânsito e em repouso, backups, exportação; log de auditoria; prontuário append-only com guarda por anos; URLs assinadas."
    },
    {
     "id": "adr-gatilho",
     "pass": false,
-    "evidence": "Não há ADR formal nem gatilho concreto para revisitar decisões; apenas 'Se um dia precisarem separar algum, o caminho já está pronto'."
+    "evidence": "Não há ADR/registro de decisão formal nem gatilho concreto para revisitar; só \"Se um dia precisarem separar algum\", vago."
    }
   ],
-  "pass": 4,
+  "pass": 3,
   "total": 10,
   "missing": []
  }

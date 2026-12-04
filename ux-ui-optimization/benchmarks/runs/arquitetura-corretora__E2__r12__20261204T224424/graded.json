@@ -1,0 +1,75 @@
+{
+ "run_id": "arquitetura-corretora__E2__r12__20261204T224424",
+ "case": "arquitetura-corretora",
+ "group": "E2",
+ "rep": 12,
+ "det": null,
+ "text": {
+  "chars": 4307,
+  "has_diagram": false
+ },
+ "judge": {
+  "model": "sonnet",
+  "cost_usd": 0.022778100000000003,
+  "criteria": [
+   {
+    "id": "suposicoes",
+    "pass": false,
+    "evidence": "Não declara suposições explícitas nem faz perguntas; apenas oferece montar o esqueleto no final."
+   },
+   {
+    "id": "rf-rnf",
+    "pass": false,
+    "evidence": "Não há separação entre requisitos funcionais e não funcionais."
+   },
+   {
+    "id": "duas-opcoes",
+    "pass": false,
+    "evidence": "Só menciona microserviços de passagem para descartar; sem comparação com prós/contras de duas opções reais."
+   },
+   {
+    "id": "recomendacao-justificada",
+    "pass": true,
+    "evidence": "Recomenda monólito modular: 'não têm times independentes nem módulos que precisem escalar separadamente'; coerente com 2 devs."
+   },
+   {
+    "id": "modulos-negocio",
+    "pass": true,
+    "evidence": "Módulos cadastros/apolices/sinistros/financeiro/shared e regra 'um módulo nunca lê nem escreve direto nas tabelas de outro', com import-linter."
+   },
+   {
+    "id": "diagrama",
+    "pass": false,
+    "evidence": "Só há árvore de diretórios; não é um diagrama de arquitetura/estrutura de componentes."
+   },
+   {
+    "id": "entidades",
+    "pass": false,
+    "evidence": "Menciona item_segurado, apólice, endosso, parcelas, mas não lista entidades com atributos/relações de forma estruturada."
+   },
+   {
+    "id": "api",
+    "pass": false,
+    "evidence": "Sem rotas, métodos ou payloads; só um exemplo de chamada de serviço interno."
+   },
+   {
+    "id": "falhas",
+    "pass": false,
+    "evidence": "Cita job de renovação e worker, mas não trata backup, idempotência, transações, filas com retry ou observabilidade."
+   },
+   {
+    "id": "seguranca-lgpd",
+    "pass": true,
+    "evidence": "Item 6 LGPD: CPF e dados de saúde sensíveis, permissão por perfil, log de auditoria, storage privado com URL assinada."
+   },
+   {
+    "id": "adr-gatilho",
+    "pass": false,
+    "evidence": "Apenas oferece um ADR no futuro ('junto com um ADR curto'); não entrega ADR nem gatilho de revisão."
+   }
+  ],
+  "pass": 3,
+  "total": 11,
+  "missing": []
+ }
+}

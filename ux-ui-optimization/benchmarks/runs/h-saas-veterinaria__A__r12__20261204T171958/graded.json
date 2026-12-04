@@ -10,42 +10,42 @@
  },
  "judge": {
   "model": "sonnet",
-  "cost_usd": 0.011967000000000002,
+  "cost_usd": 0.0259521,
   "criteria": [
    {
     "id": "suposicoes",
     "pass": false,
-    "evidence": "Não declara suposições explícitas nem faz perguntas; apenas ao final pede a stack que dominam (uma oferta, não suposições declaradas)."
+    "evidence": "Nenhuma suposição explícita declarada nem perguntas; só pede a stack no final (uma pergunta, mas como oferta de esqueleto, não como suposição). Estritamente: a única pergunta conta, mas ela é ao final... "
    },
    {
     "id": "rf-rnf",
     "pass": false,
-    "evidence": "Há escopo do MVP e itens transversais, mas não há separação explícita entre requisitos funcionais e não funcionais."
+    "evidence": "Não há seções separadas de requisitos funcionais e não funcionais; há escopo do MVP e itens transversais, sem essa separação explícita."
    },
    {
     "id": "duas-opcoes",
     "pass": false,
-    "evidence": "Compara monolito vs microsserviços e banco compartilhado vs schema/banco por tenant, mas só de forma breve ('só complicam migrations e operação'); trade-offs superficiais, sem comparação estruturada."
+    "evidence": "Menciona monolito vs microsserviços e banco compartilhado vs schema/banco por tenant, mas de forma breve ('só complicam migrations e operação'), sem comparação real de trade-offs."
    },
    {
     "id": "isolamento-tenant",
     "pass": true,
-    "evidence": "'banco compartilhado com clinic_id em todas as tabelas', RLS no Postgres com SET app.clinic_id, teste automatizado de acesso cruzado, justificado pelo risco de vazamento."
+    "evidence": "'banco compartilhado com clinic_id em todas as tabelas', RLS no Postgres com SET app.clinic_id, teste de acesso cruzado; justificado: vazamento mata o produto, schema/banco por tenant complicam migrations."
    },
    {
     "id": "recomendacao-justificada",
     "pass": true,
-    "evidence": "'Com 3 devs e 4 meses, o maior risco é complexidade antes de ter clientes'; monolito modular, MVP cortado, cronograma de 16 semanas."
+    "evidence": "'Com 3 devs e 4 meses, o maior risco é complexidade antes de ter clientes' + monolito modular, MVP cortado e cronograma de 16 semanas."
    },
    {
     "id": "diagrama",
     "pass": true,
-    "evidence": "Bloco ASCII 'Clinic ─┬─ User ... Tutor ── Animal...' mostra estrutura de entidades; é diagrama de domínio, não de arquitetura de componentes, mas é um diagrama da estrutura."
+    "evidence": "Bloco ASCII 'Clinic ─┬─ User ... Tutor ── Animal ...' mostra estrutura de entidades; diagrama de arquitetura não é desenhado, mas há diagrama da estrutura de dados."
    },
    {
     "id": "entidades",
     "pass": true,
-    "evidence": "Modelo de domínio lista Clinic, User, Role, Tutor, Animal, Appointment, MedicalRecord, Prescription, Vaccine, Attachment, Invoice, Payment etc."
+    "evidence": "Clinic, User, Role, Tutor, Animal, Appointment, MedicalRecord/Encounter, Prescription, Vaccine, Attachment, Service/Product, Invoice/Charge, Payment, CashFlow."
    },
    {
     "id": "api",
@@ -55,12 +55,12 @@
    {
     "id": "seguranca-lgpd",
     "pass": true,
-    "evidence": "Seção LGPD: política de privacidade, contrato de operador, exportação/exclusão, criptografia; audit log de quem viu/alterou; guarda do prontuário; URLs assinadas."
+    "evidence": "LGPD: termos, política de privacidade, contrato de operador, exportação e exclusão, criptografia; audit log de quem viu/alterou; retenção via CFMV; URLs assinadas."
    },
    {
     "id": "adr-gatilho",
     "pass": false,
-    "evidence": "Não há ADR formal; apenas 'Deixem isso para quando aparecer um cliente grande que exija isolamento', gatilho vago e não em formato de registro de decisão."
+    "evidence": "Não há ADR formal; só menção solta de 'quando aparecer um cliente grande que exija isolamento', sem registro de decisão estruturado."
    }
   ],
   "pass": 5,

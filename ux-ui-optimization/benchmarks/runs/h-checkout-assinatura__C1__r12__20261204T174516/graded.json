@@ -21,40 +21,40 @@
  },
  "judge": {
   "model": "sonnet",
-  "cost_usd": 0.0130656,
+  "cost_usd": 0.1243941,
   "criteria": [
    {
     "id": "plano-visual",
     "pass": false,
-    "evidence": "O DESIGN.md tem seção 'Visual' com cores funcionais (verde ação, amarelo selo, vermelho erro), fonte do sistema e layout, mas ele é entregue junto dos arquivos como documento pós-fato, não como plano visual antes/junto do código; falta espaçamento explícito no plano (só existe como tokens no CSS). Evidência parcial insuficiente para exigência estrita."
+    "evidence": "O DESIGN.md tem seção \"Visual\" com cores com função (verde ação, amarelo selo, vermelho erro), fonte do sistema e layout, mas foi produzido junto da entrega; falta espaçamento explícito no plano e não há plano visual separado antes do código. A resposta final não traz plano antes do código. Evidência parcial, não explícita sobre espaçamento."
    },
    {
     "id": "suposicoes",
     "pass": true,
-    "evidence": "DESIGN.md: seção 'Suposições (troque pelos dados reais)' com nome do app, preços R$19,90/R$191,04, cupom só na 1ª cobrança, usuário logado, CPF; resposta cita cupons simulados e processador (Stripe, Pagar.me...)."
+    "evidence": "DESIGN.md \"Suposições (troque pelos dados reais)\": nome Rumo, preços R$19,90/R$191,04, cupom só na primeira cobrança, usuário logado, CPF exigido; a resposta cita preços inventados e cupons simulados."
    },
    {
     "id": "estados",
     "pass": true,
-    "evidence": "Erros por campo (mostrarErro/aria-invalid), 'Processando pagamento…', alerta de recusa e de falha de rede, e tela de sucesso 'Assinatura ativada' em checkout.js/index.html."
+    "evidence": "Erros por campo (mostrarErro, aria-invalid), \"Processando pagamento…\", alerta de recusa e de falha de rede, tela de sucesso (#sucesso) tratados em checkout.js e na tabela do DESIGN.md."
    },
    {
     "id": "dados-cartao-seguros",
     "pass": true,
-    "evidence": "Nenhum localStorage/console no código; campos limpos no sucesso; api-simulada.js e DESIGN.md indicam tokenização pelo processador: 'número e CVV nunca passem pelo seu servidor (PCI DSS)'."
+    "evidence": "Sem localStorage nem console no código mostrado; campos limpos no sucesso (\"Limpa dados sensíveis\"); api-simulada.js e DESIGN.md indicam tokenização pelo SDK do processador (\"tokenizarCartao\", \"número e CVV nunca passem pelo seu servidor\")."
    },
    {
     "id": "preco-claro",
-    "pass": false,
-    "evidence": "Resumo mostra total, recorrência e botão com valor, mas o plano anual vem pré-selecionado (`<input ... value=\"anual\" checked>`), o que o critério trata como pré-seleção; o DESIGN.md admite isso ('O plano anual vem pré-selecionado')."
+    "pass": true,
+    "evidence": "Resumo mostra \"Total hoje\", \"Próxima cobrança: ... a cada ano\", botão \"Assinar e pagar R$ ...\" e texto de renovação automática. Anual vem pré-selecionado (checked), mas com preço visível e declarado no DESIGN.md como padrão sugerido, com os dois preços lado a lado; ambos preços e recorrência explícitos."
    },
    {
     "id": "decisoes",
     "pass": true,
-    "evidence": "DESIGN.md intitulado 'Checkout de assinatura — decisões' com seções Estrutura, Visual, Comportamento, Dinheiro e Para produção."
+    "evidence": "DESIGN.md \"Checkout de assinatura — decisões\" com seções Estrutura, Visual, Comportamento, Dinheiro e Para produção."
    }
   ],
-  "pass": 4,
+  "pass": 5,
   "total": 6,
   "missing": []
  }
