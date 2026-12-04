@@ -33,7 +33,7 @@ Escreva para você, em até 5 linhas: modo(s), profundidade, registro da superf�
 
 ## 2. Mapa de carregamento
 
-Carregue o arquivo quando a condição for verdadeira. Não carregue o resto. Caminhos relativos a esta pasta.
+Carregue o arquivo quando a condição for verdadeira e leia-o antes de responder (não pule por tamanho). Não carregue o resto. Caminhos relativos a esta pasta.
 
 | Condição | Arquivo |
 |---|---|
@@ -90,9 +90,15 @@ Base pesquisável (padrões, paletas verificadas, tipografia, componentes, padr�
 4. **Construir** a partir de tokens, já com os critérios de acessibilidade.
 5. **Ver o resultado renderizado** em larguras reais e criticar (`critique.md`). Registrar decisões em `DESIGN.md`.
 
+**Entrega mínima (B):** suposições declaradas; plano visual (papéis de cor, tipografia, espaçamento, layout); todos os estados (vazio, vazio por filtro, carregando, erro, sucesso); decisões registradas (`DESIGN.md` ou seção "Decisões").
+
 ## 6. Modo C — arquitetar
 
 Siga `references/architecture/workflow.md`: enquadrar a decisão → requisitos funcionais, não funcionais e restrições → analisar o existente (`scripts/analyze_dependencies.py`) → pelo menos duas opções reais com custo → desenho (diagrama, dados, API, falhas, segurança, operação) → ADR com gatilho para revisitar. Nenhum estilo é padrão automático: monólito modular, microsserviços ou eventos saem dos requisitos e da equipe.
+
+**Entrega mínima (C, Completo/Profundo):** suposições ou até 3 perguntas; requisitos funcionais e não funcionais separados; ≥ 2 opções com trade-off e a recomendação justificada; diagrama; entidades principais; contratos de API; falhas, segurança e LGPD; ADR com gatilho para revisitar. Rápido: resposta direta com o trade-off principal.
+
+Modos combinados: cumpra a entrega mínima de cada modo.
 
 ## 7. Ferramentas (stdlib Python / Node; nenhuma instala nada)
 

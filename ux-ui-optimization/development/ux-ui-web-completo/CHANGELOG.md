@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.1 — 2026-12-04
+### Corrigido (encontrado no benchmark)
+- A 2.0.0 ficou abaixo da 1.x em 3 de 7 casos porque os entregáveis obrigatórios (ADR, suposições, estados,
+  registro de decisões) estavam só nas referências, e o modelo às vezes não as lia (traces: `wc -l` e nenhuma
+  leitura). Adicionada "Entrega mínima" por modo no SKILL.md e instrução para ler a referência mapeada.
+
 ## 2.0.0 — 2026-12-04
 Reestruturação completa a partir da 1.x (preservada em `ux-ui-optimization/original/`).
 
