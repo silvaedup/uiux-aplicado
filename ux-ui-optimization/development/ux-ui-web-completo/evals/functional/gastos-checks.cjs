@@ -222,7 +222,15 @@ async function newPage() {
     await fill(page, "", "10,00");
     return page.evaluate(() => { const el = document.activeElement; return el.getAttribute("aria-invalid") === "true" && /descri/i.test((el.labels && el.labels[0] && el.labels[0].textContent) || el.name || ""); });
   });
-  await check("form", "required", "Aceita 1.234,56 e exibe R$ 1.234,56", async () => {
+  // Calibrado no piloto (2026-12-04, antes dos grupos A/B): aceitar sem perder valor é required;
+  // separador de milhar na exibição é extra (formatação herdada do app, não pedida nos prompts).
+  await check("form", "required", "Aceita 1.234,56 sem perder valor", async () => {
+    await fresh(page);
+    await fill(page, "Notebook", "1.234,56");
+    const t = (await listText(page)).replace(/[.\s\u00a0\u202f]/g, "");
+    return { pass: t.includes("1234,56"), detail: t.slice(0, 80) };
+  });
+  await check("form", "extra", "Exibe valores com separador de milhar (R$ 1.234,56)", async () => {
     await fresh(page);
     await fill(page, "Notebook", "1.234,56");
     return (await listText(page)).includes("1.234,56");

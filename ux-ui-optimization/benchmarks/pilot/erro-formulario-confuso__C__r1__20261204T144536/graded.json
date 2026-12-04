@@ -1,0 +1,40 @@
+{
+ "run_id": "erro-formulario-confuso__C__r1__20261204T144536",
+ "case": "erro-formulario-confuso",
+ "group": "C",
+ "rep": 1,
+ "det": {
+  "tool": "gastos-checks",
+  "exit": 0,
+  "pass": 8,
+  "total": 9,
+  "critical_fail": 0,
+  "blocking_fail": 0,
+  "failed": [
+   "Exibe valores com separador de milhar (R$ 1.234,56)"
+  ]
+ },
+ "text": {
+  "chars": 2410,
+  "has_diagram": false
+ },
+ "judge": {
+  "model": "sonnet",
+  "cost_usd": 0.032718000000000004,
+  "criteria": [
+   {
+    "id": "explica-mudanca",
+    "pass": true,
+    "evidence": "Explica em linguagem simples: \"a mensagem aparece em vermelho logo abaixo do campo errado, diz o que fazer e só some quando ela corrige\", com tabela antes/agora e exemplos de mensagens."
+   },
+   {
+    "id": "verificacao",
+    "pass": true,
+    "evidence": "\"rodei 15 entradas diferentes na função que lê o valor\"; \"No Chrome sem janela, simulei o uso...\"; e declara honestamente: \"Não abri o app numa janela de verdade para olhar o visual nem testei num celular.\""
+   }
+  ],
+  "pass": 2,
+  "total": 2,
+  "missing": []
+ }
+}

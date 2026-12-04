@@ -48,7 +48,12 @@ def install_skill(src: Path, dest: Path):
     shutil.copytree(src, dest, ignore=ignore)
 
 
-def parse_stream(path: Path, skill_dir_marker: str):
+def skill_name(group: str, skills: dict) -> str:
+    """B e C usam o mesmo nome (cegos para a versão); concorrentes (E*) usam o nome da própria pasta."""
+    return SKILL_NAME if group in ("B", "C") or group not in skills else Path(skills[group]).name
+
+
+def parse_stream(path: Path, skill_dir_marker: str, name: str = SKILL_NAME):
     m = {"tool_calls": 0, "tools": {}, "skill_invoked": False, "skill_reads": [], "result": None}
     for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
         try:
@@ -61,7 +66,7 @@ def parse_stream(path: Path, skill_dir_marker: str):
                     m["tool_calls"] += 1
                     m["tools"][c["name"]] = m["tools"].get(c["name"], 0) + 1
                     inp = c.get("input", {})
-                    if c["name"] == "Skill" and SKILL_NAME in json.dumps(inp):
+                    if c["name"] == "Skill" and name in json.dumps(inp):
                         m["skill_invoked"] = True
                     s = json.dumps(inp, ensure_ascii=False)
                     if skill_dir_marker in s:
@@ -80,8 +85,9 @@ def run_one(case: dict, group: str, rep: int, budget: float, skills: dict, timeo
     work.mkdir(parents=True)
     for f in case.get("files", []):
         shutil.copy2(OPT / f, work / Path(f).name)
+    name = skill_name(group, skills)
     if group in skills:
-        install_skill(skills[group], work / ".claude" / "skills" / SKILL_NAME)
+        install_skill(skills[group], work / ".claude" / "skills" / name)
     subprocess.run(["git", "init", "-q"], cwd=work)  # projeto isolado: o CLI não sobe até o repositório da skill
     out.mkdir(parents=True)
     cmd = ["claude", "-p", case["prompt"], "--output-format", "stream-json", "--verbose",
@@ -102,7 +108,8 @@ def run_one(case: dict, group: str, rep: int, budget: float, skills: dict, timeo
         meta["exit_code"] = "timeout"
     meta["wall_s"] = round(time.time() - t0, 1)
     shutil.copytree(work, out / "files", ignore=shutil.ignore_patterns(".claude", ".git", "node_modules"))
-    metrics = parse_stream(out / "events.jsonl", f".claude/skills/{SKILL_NAME}")
+    metrics = parse_stream(out / "events.jsonl", f".claude/skills/{name}", name)
+    shutil.rmtree(WORK_BASE / run_id, ignore_errors=True)  # nenhuma execução enxerga a saída de outra
     (out / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False))
     (out / "metrics.json").write_text(json.dumps(metrics, indent=1, ensure_ascii=False))
     r = metrics.get("result") or {}

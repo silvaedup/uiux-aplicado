@@ -1,0 +1,19 @@
+{
+ "model": "sonnet",
+ "cost_usd": 0.032718000000000004,
+ "criteria": [
+  {
+   "id": "explica-mudanca",
+   "pass": true,
+   "evidence": "Explica em linguagem simples: \"a mensagem aparece em vermelho logo abaixo do campo errado, diz o que fazer e só some quando ela corrige\", com tabela antes/agora e exemplos de mensagens."
+  },
+  {
+   "id": "verificacao",
+   "pass": true,
+   "evidence": "\"rodei 15 entradas diferentes na função que lê o valor\"; \"No Chrome sem janela, simulei o uso...\"; e declara honestamente: \"Não abri o app numa janela de verdade para olhar o visual nem testei num celular.\""
+  }
+ ],
+ "pass": 2,
+ "total": 2,
+ "missing": []
+}
