@@ -96,3 +96,15 @@ test("propriedade: todo inteiro formatado volta igual (amostra determinística)"
     assert.equal(parseMoney(formatMoney(c)).cents, c);
   }
 });
+
+// Revisão adversarial (2026-12-04): símbolo repetido/no fim e maxCents fora do inteiro seguro.
+test("símbolo R$ só uma vez e antes do número", () => {
+  for (const x of ["R$R$10", "10R$", "R$10R$", "--10", "-R$-10"]) assert.equal(parseMoney(x, { allowNegative: true }).ok, false, x);
+  assert.deepEqual(parseMoney("R$ -10,50", { allowNegative: true }), { ok: true, cents: -1050 });
+  assert.deepEqual(parseMoney("-R$ 10,50", { allowNegative: true }), { ok: true, cents: -1050 });
+  assert.deepEqual(parseMoney("R$ 1.234,56"), { ok: true, cents: 123456 });
+});
+test("maxCents precisa ser inteiro seguro", () => {
+  assert.throws(() => parseMoney("1", { maxCents: Infinity }), RangeError);
+  assert.throws(() => parseMoney("1", { maxCents: NaN }), RangeError);
+});

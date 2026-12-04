@@ -17,8 +17,10 @@
 //
 // ADAPTADOR (store) — você implementa conforme o armazenamento:
 //   softDelete(ids)  -> Promise|void   marca como excluído (ex.: deletedAt = agora)
-//   restore(ids)     -> Promise|void   desmarca
-//   purge(ids)       -> Promise|void   remove definitivamente (opcional; servidor pode reter)
+//   restore(ids)     -> Promise|void|number  desmarca; se devolver número, 0 = nada restaurado (undo falha)
+//   purge(ids)       -> Promise|void   remove definitivamente (opcional; servidor pode reter).
+//                       Só é chamado com ids cujo softDelete foi CONFIRMADO; o adaptador deve, além
+//                       disso, só remover o que estiver marcado como excluído.
 // Erros do adaptador são repassados a onError e o estado visual é revertido.
 
 export function createDeferredDelete({
@@ -35,6 +37,7 @@ export function createDeferredDelete({
   let queue = Promise.resolve();
   const enqueue = (fn) => { const p = queue.then(fn); queue = p.catch(() => {}); return p; };
   const pending = new Set(); // ids escondidos aguardando prazo ou operação em curso
+  const persisted = new Set(); // ids cujo softDelete foi confirmado (únicos que podem ser expurgados)
 
   const snapshot = () => ({
     pendingIds: new Set(pending),
@@ -60,8 +63,17 @@ export function createDeferredDelete({
     ids.forEach((id) => pending.delete(id));
     emit();
     if (store.purge) {
-      try { await enqueue(() => store.purge(ids)); }
-      catch (e) { onError(e, { op: "purge", ids }); } // continua excluído logicamente: nada se perde
+      // A fila é serial: quando esta função roda, todo softDelete anterior já terminou.
+      // Expurga só o que foi confirmado (revisão adversarial #1: softDelete lento que falha
+      // depois do prazo não pode virar exclusão definitiva).
+      let ok = [];
+      try {
+        await enqueue(() => {
+          ok = ids.filter((id) => persisted.has(id));
+          return ok.length ? store.purge(ok) : undefined;
+        });
+        ok.forEach((id) => persisted.delete(id));
+      } catch (e) { onError(e, { op: "purge", ids: ok }); } // continua excluído logicamente: nada se perde
     }
   }
 
@@ -82,6 +94,7 @@ export function createDeferredDelete({
     emit();
     try {
       await enqueue(() => store.softDelete(ids));
+      ids.forEach((id) => persisted.add(id));
     } catch (e) {
       // falhou ao persistir: o item volta a aparecer e a pessoa é avisada
       ids.forEach((id) => { pending.delete(id); batch && batch.ids.delete(id); });
@@ -98,8 +111,9 @@ export function createDeferredDelete({
     clock.clearTimeout(batch.timer);
     batch = null;
     try {
-      await enqueue(() => store.restore(ids));
-      ids.forEach((id) => pending.delete(id));
+      const n = await enqueue(() => store.restore(ids));
+      if (typeof n === "number" && n === 0) throw new Error("nada foi restaurado (item já removido definitivamente?)");
+      ids.forEach((id) => { pending.delete(id); persisted.delete(id); });
       emit();
       return true;
     } catch (e) {
@@ -132,18 +146,22 @@ export function createDeferredDelete({
 }
 
 // Adaptador para localStorage com tombstones. A lista visível filtra deletedAt.
-// Na carga da página, purgeExpired() remove tombstones cujo prazo terminou: como o aviso
-// de "Desfazer" não sobrevive ao recarregamento, o que a pessoa viu ("excluído") é o que fica.
-export function localStorageStore(key, { storage = globalThis.localStorage, now = () => Date.now() } = {}) {
+// purgeExpired() (ex.: na carga da página) remove só lápides mais antigas que retentionMs.
+// Remover todas apagaria o que outra aba aberta ainda pode desfazer (revisão adversarial #2).
+export function localStorageStore(key, { storage = globalThis.localStorage, now = () => Date.now(), retentionMs = 7 * 24 * 3600 * 1000 } = {}) {
   const read = () => JSON.parse(storage.getItem(key) || "[]");
   const write = (items) => storage.setItem(key, JSON.stringify(items));
-  const mark = (ids, value) => write(read().map((it) => (ids.includes(it.id) ? { ...it, deletedAt: value } : it)));
+  const mark = (ids, value) => {
+    let n = 0;
+    write(read().map((it) => (ids.includes(it.id) && (value == null ? it.deletedAt != null : true) ? (n++, { ...it, deletedAt: value }) : it)));
+    return n; // quantos registros foram afetados
+  };
   return {
     all: read,
     visible: () => read().filter((it) => it.deletedAt == null),
     softDelete: (ids) => mark(ids, now()),
     restore: (ids) => mark(ids, null),
     purge: (ids) => write(read().filter((it) => !(ids.includes(it.id) && it.deletedAt != null))),
-    purgeExpired: () => write(read().filter((it) => it.deletedAt == null)),
+    purgeExpired: () => write(read().filter((it) => it.deletedAt == null || it.deletedAt > now() - retentionMs)),
   };
 }

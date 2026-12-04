@@ -255,3 +255,10 @@ def test_validate_missing_frontmatter(tmp_path):
 def test_validate_alternation_expansion():
     assert vs.expand("references/frameworks/<a|b>.md") == ["references/frameworks/a.md", "references/frameworks/b.md"]
     assert vs.expand("templates/<nome>.md") == []
+
+
+def test_a11y_review_additions():
+    base = '<html lang="pt"><head><title>x</title></head><body><h1>a</h1>%s</body></html>'
+    assert ("error", "1.1.1") in levels(base % '<input type="image" src="ok.png">')
+    assert ("warning", "2.1.1") in levels(base % '<div role="button">Salvar</div>')
+    assert ("warning", "2.1.1") not in levels(base % '<div role="button" tabindex="0">Salvar</div>')

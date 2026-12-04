@@ -54,14 +54,16 @@ export function parseMoney(texto, opcoes = {}) {
   } = opcoes;
   const L = LOCALES[locale];
   if (!L) throw new RangeError(`locale não suportado: ${locale}`);
+  if (!Number.isSafeInteger(maxCents) || maxCents < 0) throw new RangeError("maxCents precisa ser inteiro seguro >= 0");
   if (texto === null || texto === undefined) return fail("empty");
 
-  // 1. Normaliza espaços, símbolo e sinal
+  // 1. Normaliza espaços, símbolo e sinal. Formas aceitas: [-]R$valor, R$-valor, [-]valor.
+  //    O símbolo aparece no máximo uma vez e só antes do número ("R$R$10" e "10R$" são rejeitados).
   let s = String(texto).replace(/[\s  ]/g, "");
-  s = s.replace(/^R\$/i, "").replace(/R\$$/i, "");
-  let negativo = false;
-  if (/^[-−]/.test(s)) { negativo = true; s = s.slice(1); }
-  s = s.replace(/^R\$/i, ""); // "-R$ 10,00"
+  const m = s.match(/^([-−]?)(R\$)?([-−]?)(.*)$/i);
+  if (m[1] && m[3]) return fail("chars"); // dois sinais
+  const negativo = Boolean(m[1] || m[3]);
+  s = m[4];
   if (s === "") return fail("empty");
 
   // 2. Lista branca de caracteres (bloqueia 1e3, 0xFF, NaN, Infinity, sinais extras)

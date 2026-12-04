@@ -174,3 +174,51 @@ test("commitNow (logout, fechar o aviso) conclui sem depender de pagehide", asyn
   assert.equal(srv.rows.get("A").purged, true);
   assert.equal(srv.rows.get("B").purged, false);
 });
+
+// --- Regressões encontradas na revisão adversarial (2026-12-04) ---
+
+test("softDelete lento que falha depois do prazo NÃO é expurgado (revisão #1)", async () => {
+  const log = []; const db = new Map([[1, { id: 1 }]]);
+  const store = {
+    softDelete: (ids) => new Promise((_, rej) => setTimeout(() => { log.push("soft-falhou"); rej(new Error("rede")); }, 80)),
+    restore: async () => {},
+    purge: async (ids) => { log.push("purge:" + ids.join(",")); ids.forEach((i) => db.delete(i)); },
+  };
+  const errors = [];
+  const dd = createDeferredDelete({ store, windowMs: 30, onError: (e, ctx) => errors.push(ctx.op) });
+  dd.remove([1]);
+  await new Promise((r) => setTimeout(r, 200));
+  assert.ok(errors.includes("softDelete"));
+  assert.equal(db.has(1), true, "item cuja exclusão lógica falhou não pode ser apagado de vez: " + log.join(" "));
+  assert.ok(!log.some((l) => l.startsWith("purge:1")));
+});
+
+test("purgeExpired respeita a retenção: outra aba ainda consegue desfazer (revisão #2)", async () => {
+  const mem = new Map(); const storage = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v) };
+  let t = 1_000_000;
+  const aba1 = localStorageStore("g", { storage, now: () => t });
+  storage.setItem("g", JSON.stringify([{ id: 1 }, { id: 2 }]));
+  const dd = createDeferredDelete({ store: { ...aba1, purge: undefined }, windowMs: 6000 });
+  await dd.remove([1]);
+  const aba2 = localStorageStore("g", { storage, now: () => t + 1000, retentionMs: 7 * 864e5 });
+  aba2.purgeExpired(); // carga da segunda aba
+  assert.equal(await dd.undo(), true);
+  assert.deepEqual(aba1.visible().map((i) => i.id), [1, 2], "o item desfeito precisa voltar");
+  // depois da retenção, a lápide sai
+  await dd.remove([2]);
+  const aba3 = localStorageStore("g", { storage, now: () => t + 8 * 864e5, retentionMs: 7 * 864e5 });
+  aba3.purgeExpired();
+  assert.deepEqual(aba3.all().map((i) => i.id), [1]);
+});
+
+test("undo devolve false se o restore não encontrou nada (item já expurgado)", async () => {
+  const mem = new Map(); const storage = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v) };
+  const s = localStorageStore("g", { storage, now: () => 1 });
+  storage.setItem("g", JSON.stringify([{ id: 1 }]));
+  const errors = [];
+  const dd = createDeferredDelete({ store: { ...s, purge: undefined }, windowMs: 6000, onError: (e, c) => errors.push(c.op) });
+  await dd.remove([1]);
+  storage.setItem("g", "[]"); // expurgado por fora
+  assert.equal(await dd.undo(), false);
+  assert.deepEqual(errors, ["restore"]);
+});

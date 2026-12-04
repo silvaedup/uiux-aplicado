@@ -133,6 +133,10 @@ def audit(html: str, name: str = "<html>"):
                 add("error", "1.4.4", n.line, "Zoom bloqueado no meta viewport.", a.get("content", ""))
         if tag == "img" and "alt" not in a and a.get("role") != "presentation" and a.get("aria-hidden") != "true":
             add("error", "1.1.1", n.line, "<img> sem alt (use alt=\"\" se for decorativa).", snippet(n))
+        if tag == "input" and a.get("type", "").lower() == "image" and not (a.get("alt", "").strip() or a.get("aria-label", "").strip()):
+            add("error", "1.1.1", n.line, "<input type=image> sem alt.", snippet(n))
+        if a.get("role") in ("button", "link", "checkbox", "tab", "menuitem", "switch") and tag not in INTERACTIVE and "tabindex" not in a:
+            add("warning", "2.1.1", n.line, f'role="{a["role"]}" em <{tag}> sem tabindex (não recebe foco pelo teclado).', snippet(n))
         if tag in ("input", "select", "textarea") and a.get("type", "text").lower() not in FORM_INPUT_SKIP:
             labelled = (a.get("id") and a["id"] in label_for) or a.get("aria-label", "").strip() or a.get("aria-labelledby") or a.get("title", "").strip()
             p = n.parent

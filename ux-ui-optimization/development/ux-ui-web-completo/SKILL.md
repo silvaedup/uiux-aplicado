@@ -33,7 +33,7 @@ Escreva para você, em até 5 linhas: modo(s), profundidade, registro da superf�
 
 ## 2. Mapa de carregamento
 
-Carregue o arquivo quando a condição for verdadeira e leia-o antes de responder (não pule por tamanho). Não carregue o resto. Caminhos relativos a esta pasta.
+Em **Completo** e **Profundo**, carregue o arquivo quando a condição for verdadeira e leia-o antes de responder (não pule por tamanho). Em **Rápido**, só se a resposta depender dele. Não carregue o resto. Caminhos relativos a esta pasta.
 
 | Condição | Arquivo |
 |---|---|
