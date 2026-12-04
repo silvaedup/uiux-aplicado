@@ -521,7 +521,7 @@
   "expected_refs": [],
   "routing_hits": 0,
   "routing_total": 0,
-  "cost_usd": 0.082109
+  "cost_usd": 0.083129
  },
  {
   "id": "pos-08",
@@ -538,6 +538,32 @@
   ],
   "routing_hits": 0,
   "routing_total": 1,
-  "cost_usd": 0.1757522
+  "cost_usd": 0.184458
+ },
+ {
+  "id": "neg-04",
+  "group": "C",
+  "rep": 1,
+  "should_trigger": false,
+  "invoked": false,
+  "correct": true,
+  "refs_read": [],
+  "expected_refs": [],
+  "routing_hits": 0,
+  "routing_total": 0,
+  "cost_usd": 0.0620368
+ },
+ {
+  "id": "neg-02",
+  "group": "B",
+  "rep": 2,
+  "should_trigger": false,
+  "invoked": false,
+  "correct": true,
+  "refs_read": [],
+  "expected_refs": [],
+  "routing_hits": 0,
+  "routing_total": 0,
+  "cost_usd": 0.09710479999999999
  }
 ]
