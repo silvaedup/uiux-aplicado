@@ -126,7 +126,8 @@
   "E2": "upstream/alirezarezvani_claude-skills/engineering-team/skills/senior-architect",
   "E3": "upstream/wondelai_skills/ux-heuristics",
   "X1": "benchmarks/ablations/no-tools/ux-ui-web-completo",
-  "X2": "benchmarks/ablations/no-refs/ux-ui-web-completo"
+  "X2": "benchmarks/ablations/no-refs/ux-ui-web-completo",
+  "C1": "development/ux-ui-web-completo"
  },
  "_doc": "Mesmos casos e prompts de cases.json. E* = concorrentes (instaladas com o próprio nome), X* = ablações da 2.0 (nome ux-ui-web-completo)."
 }

@@ -33,5 +33,8 @@
    ],
    "prompt": "preciso da página de checkout de assinatura de um app de finanças pessoais: escolha do plano (mensal/anual), dados do cartão e campo de cupom. faz em html, css e js"
   }
- ]
+ ],
+ "groups": {
+  "C1": "development/ux-ui-web-completo"
+ }
 }
