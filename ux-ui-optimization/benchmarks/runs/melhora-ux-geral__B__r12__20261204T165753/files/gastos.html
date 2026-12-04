@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gastos</title>
+<style>
+  :root {
+    --texto: #222; --texto-2: #595959; --borda: #767676; --linha: #e5e5e5;
+    --perigo: #b3261e; --foco: #1a5fd0; --rodape: #333;
+    --rodape-alt: 72px;
+  }
+  html { scroll-padding-bottom: calc(var(--rodape-alt) + 24px + env(safe-area-inset-bottom)); }
+  body { font-family: system-ui, sans-serif; margin: 0; background: #fff; color: var(--texto); line-height: 1.4; }
+  main { max-width: 640px; margin: 0 auto; padding: 16px 16px calc(var(--rodape-alt) + 48px); }
+  form { display: grid; gap: 12px; }
+  .campo { display: grid; gap: 4px; }
+  label { font-weight: 600; }
+  input { font: inherit; padding: 10px; min-height: 44px; box-sizing: border-box; border: 1px solid var(--borda); border-radius: 6px; }
+  button { font: inherit; cursor: pointer; }
+  .primario { min-height: 44px; padding: 10px 16px; border: 0; border-radius: 6px; background: var(--foco); color: #fff; font-weight: 600; }
+  .dica { margin: 0; font-size: 14px; color: var(--texto-2); }
+  [aria-invalid="true"] { border-color: var(--perigo); box-shadow: 0 0 0 1px var(--perigo); }
+  .form-err { margin: 0; color: var(--perigo); font-weight: 600; }
+  .form-err::before { content: "⚠ "; }
+  :focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+
+  ul { list-style: none; padding: 0; }
+  li { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--linha); }
+  .desc { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .valor { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .neg { color: var(--perigo); }
+  .vazio { color: var(--texto-2); border-bottom: 0; }
+  .del { min-width: 44px; min-height: 44px; border: 1px solid var(--borda); border-radius: 6px; background: #fff; color: var(--texto); font-size: 20px; line-height: 1; }
+  .del:hover { background: #f2f2f2; }
+
+  footer { position: fixed; bottom: 0; left: 0; right: 0; min-height: var(--rodape-alt); box-sizing: border-box;
+           display: flex; align-items: center; justify-content: center; gap: 8px;
+           background: var(--rodape); color: #fff; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); font-size: 18px; }
+  #total { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  #msg { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--rodape-alt) + 16px);
+         max-width: calc(100% - 32px); box-sizing: border-box; }
+  .toast { display: flex; align-items: center; gap: 12px; background: #222; color: #fff; padding: 8px 8px 8px 16px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+  .toast button { min-height: 44px; padding: 0 12px; border: 0; border-radius: 6px; background: transparent; color: #9cc3ff; font-weight: 700; text-decoration: underline; }
+  .toast button:focus-visible { outline-color: #9cc3ff; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="titulo" tabindex="-1">Meus gastos</h1>
+  <form id="novo" novalidate>
+    <div class="campo">
+      <label for="desc">Descrição</label>
+      <input id="desc" name="desc" autocomplete="off" maxlength="80" aria-describedby="desc-dica">
+      <p id="desc-dica" class="dica">Ex.: Mercado</p>
+    </div>
+    <div class="campo">
+      <label for="valor">Valor (R$)</label>
+      <input id="valor" name="valor" inputmode="decimal" autocomplete="off" aria-describedby="valor-dica">
+      <p id="valor-dica" class="dica">Ex.: 45,90. Use sinal de menos para estornos.</p>
+    </div>
+    <button type="submit" class="primario">Salvar gasto</button>
+  </form>
+  <h2>Lançamentos</h2>
+  <ul id="lista"></ul>
+</main>
+<footer>Total: <span id="total"></span></footer>
+<div id="msg" role="status" aria-live="polite"></div>
+<script>
+  const DURACAO_DESFAZER = 6000;
+
+  function carregar() {
+    try {
+      const dados = JSON.parse(localStorage.getItem("gastos") || "[]");
+      return Array.isArray(dados) ? dados : [];
+    } catch { return []; }
+  }
+  let proximoId = 1;
+  let gastos = carregar().map((g) => ({ ...g, id: proximoId++ }));
+  const pendentes = new Map(); // id -> timer da exclusão adiada
+
+  function salvar() {
+    // Persiste sem o id interno. Itens com exclusão pendente continuam gravados até o prazo acabar.
+    localStorage.setItem("gastos", JSON.stringify(gastos.map(({ desc, valor }) => ({ desc, valor }))));
+  }
+
+  const moeda = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+  const fmt = (v) => moeda.format(v).replace("-", "−");
+
+  function parseValor(texto) {
+    let s = String(texto).trim().replace(/\s|R\$/g, "").replace("−", "-");
+    if (!s) return NaN;
+    if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
+    const n = Number(s);
+    return Number.isFinite(n) ? Math.round(n * 100) / 100 : NaN;
+  }
+
+  // ---- Toast acessível (contêiner sempre no DOM, pausa com mouse/foco) ----
+  const msg = document.getElementById("msg");
+  let toastTimer = null, toastRestante = 0, toastInicio = 0, toastAoFechar = null;
+  function fecharToast() {
+    clearTimeout(toastTimer);
+    const tinhaFoco = msg.contains(document.activeElement);
+    msg.innerHTML = "";
+    const cb = toastAoFechar; toastAoFechar = null;
+    if (cb) cb();
+    if (tinhaFoco) document.getElementById("titulo").focus();
+  }
+  function iniciarTimer() { toastInicio = Date.now(); toastTimer = setTimeout(fecharToast, toastRestante); }
+  function aviso(texto, { acao, aoAgir, aoFechar, duracao = 3500 } = {}) {
+    if (msg.firstChild) fecharToast();
+    const box = document.createElement("div");
+    box.className = "toast";
+    const p = document.createElement("span");
+    p.textContent = texto;
+    box.append(p);
+    if (acao) {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = acao;
+      b.onclick = () => { toastAoFechar = null; aoAgir(); fecharToast(); };
+      box.append(b);
+    }
+    msg.append(box);
+    toastAoFechar = aoFechar || null;
+    toastRestante = duracao; iniciarTimer();
+  }
+  const pausar = () => { if (!msg.firstChild) return; clearTimeout(toastTimer); toastRestante -= Date.now() - toastInicio; };
+  // Pausa com mouse em cima ou foco de teclado; o foco automático em "Desfazer" após um clique não pausa.
+  const focoTeclado = () => !!msg.querySelector(":focus-visible");
+  const retomar = () => { if (msg.firstChild && !msg.matches(":hover") && !focoTeclado()) iniciarTimer(); };
+  msg.addEventListener("mouseenter", pausar);
+  msg.addEventListener("focusin", () => { if (focoTeclado()) pausar(); });
+  msg.addEventListener("mouseleave", retomar);
+  msg.addEventListener("focusout", () => setTimeout(retomar));
+
+  // ---- Lista ----
+  function render() {
+    const ul = document.getElementById("lista");
+    ul.innerHTML = "";
+    const visiveis = gastos.filter((g) => !pendentes.has(g.id));
+    if (!visiveis.length) {
+      const li = document.createElement("li");
+      li.className = "vazio";
+      li.textContent = "Nenhum gasto ainda. Cadastre o primeiro acima.";
+      ul.append(li);
+    }
+    visiveis.forEach((g) => {
+      const li = document.createElement("li");
+      const d = document.createElement("span");
+      d.className = "desc"; d.textContent = g.desc;
+      const v = document.createElement("span");
+      v.className = "valor" + (g.valor < 0 ? " neg" : "");
+      v.textContent = fmt(g.valor);
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "del"; b.textContent = "×";
+      b.setAttribute("aria-label", `Excluir gasto: ${g.desc}, ${fmt(g.valor)}`);
+      b.onclick = () => apagar(g.id);
+      li.append(d, v, b);
+      ul.append(li);
+    });
+    document.getElementById("total").textContent = fmt(visiveis.reduce((s, g) => s + g.valor, 0));
+  }
+
+  // Exclusão adiada: some na hora, "Desfazer" por 6 s, só então grava.
+  function confirmarExclusao(id) {
+    clearTimeout(pendentes.get(id));
+    pendentes.delete(id);
+    gastos = gastos.filter((g) => g.id !== id);
+    salvar();
+  }
+  function apagar(id) {
+    const g = gastos.find((x) => x.id === id);
+    pendentes.set(id, null);
+    render();
+    aviso(`“${g.desc}” excluído.`, {
+      acao: "Desfazer", duracao: DURACAO_DESFAZER,
+      aoAgir: () => { pendentes.delete(id); render(); document.getElementById("desc").focus(); },
+      aoFechar: () => confirmarExclusao(id),
+    });
+    msg.querySelector("button").focus(); // o botão clicado sumiu; foco vai para "Desfazer"
+  }
+  window.addEventListener("pagehide", () => { [...pendentes.keys()].forEach(confirmarExclusao); });
+
+  // ---- Formulário com erro inline ----
+  function clearFormError(form) {
+    form.querySelector(".form-err")?.remove();
+    form.querySelectorAll("[aria-invalid]").forEach((el) => {
+      el.removeAttribute("aria-invalid"); el.removeAttribute("aria-errormessage");
+    });
+  }
+  function showFormError(form, field, message) {
+    clearFormError(form);
+    const p = document.createElement("p");
+    p.className = "form-err"; p.id = form.id + "-err"; p.setAttribute("role", "alert");
+    p.textContent = message;
+    field.closest(".campo").append(p);
+    field.setAttribute("aria-invalid", "true");
+    field.setAttribute("aria-errormessage", p.id);
+    field.focus();
+    field.addEventListener("input", () => clearFormError(form), { once: true });
+  }
+
+  document.getElementById("novo").onsubmit = (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const desc = f.desc.value.trim();
+    const v = parseValor(f.valor.value);
+    if (!desc) return showFormError(f, f.desc, "Informe uma descrição. Ex.: Mercado");
+    if (isNaN(v)) return showFormError(f, f.valor, "Informe o valor em reais. Ex.: 45,90");
+    if (v === 0) return showFormError(f, f.valor, "Informe um valor diferente de zero. Ex.: 45,90");
+    clearFormError(f);
+    gastos.push({ desc, valor: v, id: proximoId++ });
+    salvar();
+    f.reset(); render();
+    f.desc.focus();
+    aviso(`Gasto salvo: ${desc}, ${fmt(v)}.`);
+  };
+
+  render();
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+{
+ "tool_calls": 12,
+ "tools": {
+  "Skill": 1,
+  "Bash": 7,
+  "Read": 1,
+  "Grep": 1,
+  "Write": 1,
+  "Edit": 1
+ },
+ "skill_invoked": true,
+ "skill_reads": [
+  "0/s/008254479843/scratchpad/bench/react-erro-formulario__B__r12__20261204T170155/proj/.claude/skills/ux-ui-web-completo/references/stacks.md"
+ ],
+ "result": {
+  "subtype": "success",
+  "is_error": false,
+  "duration_ms": 89721,
+  "duration_api_ms": 74656,
+  "num_turns": 14,
+  "total_cost_usd": 0.4474706,
+  "usage": {
+   "input_tokens": 22,
+   "cache_creation_input_tokens": 24688,
+   "cache_read_input_tokens": 366693,
+   "output_tokens": 8827,
+   "output_tokens_details": {
+    "thinking_tokens": 607
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 24688,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1422,
+     "cache_read_input_tokens": 40508,
+     "cache_creation_input_tokens": 1470,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 1470
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 22,
+    "outputTokens": 8827,
+    "cacheReadInputTokens": 366693,
+    "cacheCreationInputTokens": 24688,
+    "webSearchRequests": 0,
+    "costUSD": 0.4474706,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 607,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 24688,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "api_error_status": null
+ },
+ "final_text": "Reescrevi o `CadastroCliente.tsx` e ele não usa mais `alert`. Agora cada erro aparece abaixo do campo que precisa ser corrigido. Continua com React puro e `useState`, sem nenhuma biblioteca nova, e a assinatura `onSalvar` é a mesma, então quem já usa o componente não precisa mudar nada. O TypeScript em modo estrito passou, e um teste temporário com 15 verificações rodou numa pasta descartável (já apagada) e passou inteiro.\n\n| O que mudou | Por quê | Como verifiquei |\n|---|---|---|\n| O \"Dados inválidos\" virou uma mensagem por campo, abaixo dele, dizendo o que fazer. Ex.: \"O CPF tem 11 números; foram digitados 3.\" | Antes o atendente não sabia qual campo estava errado | Teste: o erro do CPF e o do e-mail aparecem juntos |\n| O cursor vai para o primeiro campo com erro, e o erro some quando a pessoa começa a corrigir | Não precisa procurar onde está o problema | Teste: o campo com foco é o CPF |\n| O CPF agora é conferido pelos dígitos verificadores, e não só pela contagem de 11 números. \"111.111.111-11\" é recusado | Evita cadastrar CPF que não existe | Teste com CPF válido, CPF repetido e dígito errado |\n| \"Erro 500: …\" foi trocado por mensagens que dizem o que fazer, e o erro técnico vai só para o `console.error`. Sem conexão, sessão expirada (401) e erro genérico têm cada um sua mensagem, e todas dizem que os dados digitados foram mantidos | O atendente não tem o que fazer com um código HTTP | Teste: a mensagem genérica aparece e recebe o foco |\n| O CPF já cadastrado (409) aparece como erro no próprio campo CPF | Esse costuma ser o erro mais comum no atendimento | Teste com erro simulado de status 409 |\n| Os campos ganharam rótulo visível no lugar do placeholder. Para leitor de tela, o campo é marcado como inválido e a mensagem fica ligada a ele. O CPF tem dica de formato e abre o teclado numérico | Antes, ao digitar, sumia o nome do campo | Teste checa a marcação de campo inválido |\n| O botão passou de \"OK\" para \"Salvar cliente\" e mostra \"Salvando…\" enquanto envia, sem aceitar outro clique. Ao salvar, aparece a confirmação \"Cliente Maria cadastrado.\" e o formulário é limpo | Evita cadastro duplicado por clique duplo | Teste: salvou uma vez, mostrou o aviso e limpou |\n\n**Pontos para conferir no seu projeto:**\n- **Formato do erro da sua API.** O componente procura o código HTTP em `err.status` ou `err.response.status`. Se o erro trouxer `campo` (ou `field`) e `message`, a mensagem do servidor aparece no campo certo. Se a sua API devolve os erros em outro formato, é só ajustar a função `mensagemDoServidor`.\n- **Estilo.** Usei as classes `campo`, `form-err`, `form-err-geral`, `dica` e `form-ok`, mas não havia CSS no repositório. Elas precisam ser estilizadas com as cores do projeto.\n- **Navegador.** Não abri o formulário num navegador de verdade; o teste rodou num navegador simulado (jsdom). O visual e o leitor de tela ainda não foram vistos.\n- **Teste.** O repositório não tem suíte de testes, então não deixei o teste salvo. Se quiser, adiciono com Vitest ou Jest. As funções `validar` e `cpfValido` estão exportadas para isso.\n\nPróximo passo: peça para algumas pessoas do atendimento (umas 5 já bastam) cadastrar clientes de verdade com a versão nova. Vale reparar onde elas ainda travam."
+}
