@@ -58,7 +58,7 @@ Todas recalculadas por `python3 benchmarks/evidence/derive_claims.py` (saída em
 | Skill original | EXISTENTE | `original/`; integridade 38/38 e zip OK em 2026-12-04 |
 | Versões 2.0.0, 2.0.1, 2.0.2 | EXISTENTE | `versions/` |
 | Inventários e SHA-256 | EXISTENTE | `original/inventory.tsv`, `SHA256SUMS.txt` (workspace), `.sha256` dos zips |
-| Histórico de alterações e commits | EXISTENTE | `CHANGELOG.md` da skill, `docs/HISTORICO-COMMITS*.txt`, `historico-git.bundle` (no zip) |
+| Histórico de alterações e commits | EXISTENTE | `CHANGELOG.md` da skill, `docs/HISTORICO-COMMITS*.txt`, `historico-git.bundle` (no zip; `git clone historico-git.bundle repo`) |
 | PROGRESS.md | EXISTENTE | raiz |
 | Registro do ambiente | PARCIALMENTE CONCLUÍDO | `docs/AMBIENTE.md`: escrito na montagem, não no início; versão do CLI no benchmark vem dos eventos. Hash da skill por execução não foi registrado |
 
