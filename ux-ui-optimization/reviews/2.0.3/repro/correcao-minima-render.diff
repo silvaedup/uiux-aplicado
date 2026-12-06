@@ -1,0 +1,12 @@
+--- evals/functional/melhora-ux-geral/referencia/gastos.html	2026-12-06 22:06:14.000000000 +0000
++++ /tmp/claude-0/s/008254479843/scratchpad/v203/patched/evals/functional/melhora-ux-geral/referencia/gastos.html	2026-12-06 23:06:05.221797058 +0000
+@@ -453,6 +453,9 @@
+ function render() {
+   const ul = document.getElementById("lista");
+   const visiveis = store.visible().filter(g => !dd.isPending(g.id));
++  const chave = JSON.stringify(visiveis.map(g => [g.id, g.desc, g.cents]));
++  if (chave === render.ultima) return;
++  render.ultima = chave;
+   ul.replaceChildren();
+   if (!visiveis.length) {
+     const li = document.createElement("li"); li.className = "vazio"; li.textContent = "Nenhum gasto ainda. Cadastre o primeiro acima."; ul.append(li);

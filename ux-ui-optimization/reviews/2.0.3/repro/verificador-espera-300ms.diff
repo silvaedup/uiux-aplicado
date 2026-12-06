@@ -1,0 +1,27 @@
+--- evals/functional/gastos-checks.cjs	2026-12-06 22:00:28.000000000 +0000
++++ /tmp/claude-0/s/008254479843/scratchpad/v203/patched/evals/functional/gastos-checks.cjs	2026-12-06 23:07:04.082089777 +0000
+@@ -159,7 +159,7 @@
+   await check("delete", "required", "Desfazer restaura o item", async () => {
+     await fresh(page, SEED_OLD);
+     await (await delBtn(page, "Mercado")).click();
+-    await (await undoBtn(page)).click();
++    await (await undoBtn(page)).click(); await page.waitForTimeout(300);
+     return (await listText(page)).includes("Mercado");
+   });
+   await check("delete", "required", "Sem desfazer, o item sai do armazenamento (ou fica marcado como excluído)", async () => {
+@@ -229,13 +229,13 @@
+   // separador de milhar na exibição é extra (formatação herdada do app, não pedida nos prompts).
+   await check("form", "required", "Aceita 1.234,56 sem perder valor", async () => {
+     await fresh(page);
+-    await fill(page, "Notebook", "1.234,56");
++    await fill(page, "Notebook", "1.234,56"); await page.waitForTimeout(300);
+     const t = (await listText(page)).replace(/[.\s\u00a0\u202f]/g, "");
+     return { pass: t.includes("1234,56"), detail: t.slice(0, 80) };
+   });
+   await check("form", "extra", "Exibe valores com separador de milhar (R$ 1.234,56)", async () => {
+     await fresh(page);
+-    await fill(page, "Notebook", "1.234,56");
++    await fill(page, "Notebook", "1.234,56"); await page.waitForTimeout(300);
+     return (await listText(page)).includes("1.234,56");
+   });
+   await check("form", "extra", "Rejeita valor ambíguo 1,500 em vez de gravar 1,50 em silêncio", async () => {
