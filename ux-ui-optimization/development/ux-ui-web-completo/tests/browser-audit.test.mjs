@@ -14,13 +14,16 @@ const script = join(here, "..", "scripts", "browser_audit.cjs");
 let hasPw = true;
 try { createRequire(import.meta.url).resolve("playwright"); } catch { hasPw = false; }
 
+const skipBrowser = process.env.SKILL_SKIP_BROWSER_REASON || (!hasPw && "playwright ausente");
+
 function audit(file) {
   const out = mkdtempSync(join(tmpdir(), "ba-"));
   const r = spawnSync("node", [script, file, "--viewports", "320", "--out", out, "--json"], { encoding: "utf8", timeout: 90000 });
+  assert.notEqual(r.status, 2, `auditoria indisponível: ${r.stderr || r.error || r.stdout}`);
   return { code: r.status, rep: JSON.parse(readFileSync(join(out, "relatorio.json"), "utf8")) };
 }
 
-test("detecta cada defeito plantado", { skip: !hasPw && "playwright ausente" }, () => {
+test("detecta cada defeito plantado", { skip: skipBrowser }, () => {
   const { code, rep } = audit(join(here, "fixtures", "defeitos.html"));
   const v = rep.viewports[0];
   assert.equal(code, 1);
@@ -32,7 +35,7 @@ test("detecta cada defeito plantado", { skip: !hasPw && "playwright ausente" }, 
   assert.equal(rep.focus.covered.length, 1);
 });
 
-test("página de referência não gera falso positivo", { skip: !hasPw && "playwright ausente" }, () => {
+test("página de referência não gera falso positivo", { skip: skipBrowser }, () => {
   const { code, rep } = audit(join(here, "..", "evals", "functional", "melhora-ux-geral", "referencia", "gastos.html"));
   assert.equal(code, 0, JSON.stringify(rep, null, 1));
 });

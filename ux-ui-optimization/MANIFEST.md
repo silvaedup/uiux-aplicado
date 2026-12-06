@@ -1,3 +1,24 @@
+# MANIFEST — workspace atualizado para 2.0.3 (candidata)
+
+Atualização de 2026-12-06, sobre o workspace recebido. Os dados antigos abaixo são históricos e não devem ser atribuídos à 2.0.3. Manifesto e SHA recebidos preservados em `docs/historico-recebido/`. Novo SHA256SUMS.txt abrange os arquivos da árvore atual, exceto ele próprio. O bundle Git recebido, no nível externo ao workspace, permanece inalterado.
+
+| Novo conteúdo | Localização |
+|---|---|
+| Skill candidata instalável | `releases/ux-ui-web-completo-2.0.3.zip` e SHA |
+| Snapshot candidata | `versions/2.0.3/ux-ui-web-completo/` |
+| Árvore de desenvolvimento atualizada | `development/ux-ui-web-completo/` |
+| Auditoria e resultado | `reports/14-release-2.0.3.md` |
+| Harness novo e protocolo | `benchmarks/v203/` |
+| Logs locais (testes, bloqueio, regressão, busca, planos) | `benchmarks/v203/local/` |
+| Revisão humana pendente | `benchmarks/v203/REVISAO-HUMANA.md` |
+| Diff 2.0.2 → 2.0.3 | `docs/historico-recebido/2.0.2-2.0.3.diff` |
+
+Não houve benchmark Claude novo. Os 82 testes locais aprovados e 2 bloqueados não homologam a skill. Consulte o relatório 14 antes de instalar. O bundle histórico não contém commit 2.0.3.
+
+---
+
+## Manifesto histórico recebido (2.0.2)
+
 # MANIFEST — workspace `ux-ui-optimization`
 
 Montado em 2026-12-06 só com o que já existia, sem benchmark novo. Duas coisas foram geradas na montagem a

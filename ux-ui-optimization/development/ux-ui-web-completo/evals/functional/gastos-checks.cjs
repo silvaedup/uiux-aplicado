@@ -106,7 +106,7 @@ async function newPage() {
 (async () => {
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   url = `http://127.0.0.1:${server.address().port}/${encodeURIComponent(path.basename(file))}`;
-  browser = await chromium.launch();
+  browser = await chromium.launch(process.env.CHROMIUM_EXECUTABLE ? { executablePath: process.env.CHROMIUM_EXECUTABLE } : {});
   // "page" é um proxy para a página atual (cada fresh() cria contexto novo)
   const page = new Proxy({}, { get: (_, k) => { const v = PAGE[k]; return typeof v === "function" ? v.bind(PAGE) : v; } });
 

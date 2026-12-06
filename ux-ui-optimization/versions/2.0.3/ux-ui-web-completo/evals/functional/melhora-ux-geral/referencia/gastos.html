@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gastos</title>
+<style>
+  :root { --texto: #222; --suave: #555; --danger: #b3261e; --focus: #1a5fd0; --borda: #767676; --barra: 72px; }
+  html { scroll-padding-bottom: calc(var(--barra) + 24px + env(safe-area-inset-bottom)); }
+  body { font-family: system-ui, sans-serif; margin: 0; background: #fff; color: var(--texto); }
+  main { max-width: 640px; margin: 0 auto; padding: 16px 16px calc(var(--barra) + 48px); }
+  form { display: grid; gap: 4px; }
+  label { font-weight: 600; margin-top: 8px; }
+  input { padding: 10px; border: 1px solid var(--borda); border-radius: 6px; font: inherit; }
+  .dica { margin: 0; font-size: 14px; color: var(--suave); }
+  button { font: inherit; cursor: pointer; }
+  .salvar { margin-top: 12px; padding: 10px 16px; min-height: 44px; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  [aria-invalid="true"] { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
+  .form-err { margin: 4px 0 0; color: var(--danger); font-weight: 600; }
+  .form-err::before { content: "⚠ "; }
+  ul { list-style: none; padding: 0; }
+  li { display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid #ddd; }
+  li .desc { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .valor { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .neg { color: var(--danger); }
+  .del { position: relative; min-width: 24px; min-height: 24px; padding: 0 4px; border: 1px solid var(--borda); border-radius: 4px; background: #f3f3f3; color: var(--texto); }
+  .del::after { content: ""; position: absolute; inset: -6px; }
+  .vazio { color: var(--suave); }
+  footer { position: fixed; bottom: 0; left: 0; right: 0; min-height: var(--barra); box-sizing: border-box; background: #333; color: #fff; padding: 24px 16px; font-variant-numeric: tabular-nums; }
+  #toast { position: fixed; left: 50%; bottom: calc(var(--barra) + 16px); transform: translateX(-50%); max-width: calc(100% - 32px); }
+  #toast > div { display: flex; gap: 12px; align-items: center; background: #222; color: #fff; padding: 8px 12px; border-radius: 8px; }
+  #toast button { min-height: 44px; padding: 0 12px; background: #fff; color: #222; border: 0; border-radius: 6px; font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="titulo" tabindex="-1">Meus gastos</h1>
+  <form id="novo" novalidate>
+    <label for="desc">Descrição</label>
+    <input id="desc" name="desc" autocomplete="off">
+    <label for="valor">Valor (R$)</label>
+    <input id="valor" name="valor" inputmode="decimal" autocomplete="off" aria-describedby="valor-dica">
+    <p id="valor-dica" class="dica">Ex.: 45,90. Para estorno, use sinal de menos: −20,00</p>
+    <button class="salvar">Salvar gasto</button>
+  </form>
+  <ul id="lista" aria-label="Gastos"></ul>
+</main>
+<footer>Total: <span id="total"></span></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+// ---------- Padrões compartilhados (inline para manter o fixture autocontido) ----------
+// Gerado a partir dos módulos da skill; não mantenha um parser paralelo.
+// money.mjs — parser e formatador monetário com contrato explícito.
+// Sem dependências. Copie para o projeto e adapte mensagens e limites.
+//
+// CONTRATO
+//   parseMoney(texto, opcoes?) -> { ok: true, cents: inteiro } | { ok: false, code, message }
+//   - Nunca devolve NaN, Infinity, float ou valor "adivinhado" em silêncio.
+//   - Resultado em CENTAVOS INTEIROS (Number seguro até MAX_SAFE_INTEGER).
+//     Some e compare centavos; converta para reais só na exibição.
+//   - Entrada aceita: dígitos, separadores do locale, sinal (- ou − U+2212) quando
+//     permitido, símbolo local (R$ ou $), espaços apenas ao redor do prefixo/valor.
+//   - Rejeita: notação científica (1e3), hexadecimal (0xFF), "NaN", "Infinity",
+//     agrupamento inválido (12.34,56), mais de 2 casas decimais (1,500), vazio.
+//   opcoes:
+//     locale        "pt-BR" (padrão) | "en-US"  — define separador decimal e de milhar
+//     allowNegative false (padrão)               — estorno/ajuste precisa ser explícito
+//     allowZero     false (padrão)
+//     maxCents      99_999_999_999 (padrão: R$ 999.999.999,99)
+//     acceptOtherDecimal true (padrão)          — em pt-BR aceita "1234.56" (ponto
+//                   seguido de 1 ou 2 dígitos não pode ser milhar); nunca aceita
+//                   ponto seguido de 3 dígitos como decimal.
+//
+// O que fica AMBÍGUO e como tratamos (pt-BR):
+//   "1.500"  -> 150000 centavos (R$ 1.500,00). Em pt-BR o ponto com 3 dígitos é milhar.
+//             Mitigação de UX: formate o campo no blur ("1.500,00") para a pessoa ver.
+//   "1,500"  -> erro "decimais": 3 casas não existem em BRL; pode ser 1,50 ou 1.500.
+//   Validação no servidor é obrigatória: este parser é conveniência de interface.
+
+const LOCALES = {
+  "pt-BR": { decimal: ",", group: "." },
+  "en-US": { decimal: ".", group: "," },
+};
+
+const MSG = {
+  empty: "Informe um valor. Ex.: 45,90",
+  chars: "Use só números, vírgula e ponto. Ex.: 1.234,56",
+  format: "Formato não reconhecido. Ex.: 1.234,56 ou 45,90",
+  decimals: "Use no máximo 2 casas decimais. Ex.: 1,50 ou 1.500,00",
+  negative: "O valor não pode ser negativo.",
+  zero: "Informe um valor maior que zero.",
+  max: "Valor acima do limite permitido.",
+};
+
+function fail(code) {
+  return { ok: false, code, message: MSG[code] };
+}
+
+function parseMoney(texto, opcoes = {}) {
+  const {
+    locale = "pt-BR",
+    allowNegative = false,
+    allowZero = false,
+    maxCents = 99_999_999_999,
+    acceptOtherDecimal = true,
+  } = opcoes;
+  const L = LOCALES[locale];
+  if (!L) throw new RangeError(`locale não suportado: ${locale}`);
+  if (!Number.isSafeInteger(maxCents) || maxCents < 0) throw new RangeError("maxCents precisa ser inteiro seguro >= 0");
+  if (texto === null || texto === undefined) return fail("empty");
+
+  // 1. Normaliza espaços, símbolo e sinal. Formas aceitas: [-]R$valor, R$-valor, [-]valor.
+  //    O símbolo aparece no máximo uma vez e só antes do número ("R$R$10" e "10R$" são rejeitados).
+  let s = String(texto).trim();
+  const symbol = locale === "pt-BR" ? "R\\$" : "\\$";
+  const m = s.match(new RegExp(`^([-−]?)[ \u00a0\u202f]*(${symbol})?[ \u00a0\u202f]*([-−]?)[ \u00a0\u202f]*(.*)$`, "i"));
+  if (!m) return fail("chars");
+  if (m[1] && m[3]) return fail("chars"); // dois sinais
+  const negativo = Boolean(m[1] || m[3]);
+  s = m[4];
+  if (s === "") return fail("empty");
+
+  // 2. Lista branca de caracteres (bloqueia 1e3, 0xFF, NaN, Infinity, sinais extras)
+  if (!/^[0-9.,]+$/.test(s)) return fail("chars");
+
+  // 3. Separa parte inteira e decimal pelo separador decimal do locale
+  const { decimal: D, group: G } = L;
+  let inteira = s, frac = "";
+  const nDec = s.split(D).length - 1;
+  if (nDec > 1) return fail("format");
+  if (nDec === 1) {
+    [inteira, frac] = s.split(D);
+    if (frac === "" || frac.includes(G)) return fail("format");
+  } else if (acceptOtherDecimal && s.split(G).length - 1 === 1) {
+    // Só um separador "de milhar": é decimal se seguido de 1 ou 2 dígitos
+    const [a, b] = s.split(G);
+    if (b.length === 1 || b.length === 2) { inteira = a; frac = b; }
+  }
+
+  // 4. Agrupamento de milhar: se existe, precisa ser 1-3 dígitos e grupos de 3
+  if (inteira.includes(G)) {
+    if (!new RegExp(`^\\d{1,3}(\\${G}\\d{3})+$`).test(inteira)) return fail("format");
+    inteira = inteira.split(G).join("");
+  }
+  if (inteira === "" && frac === "") return fail("format");
+  if (!/^\d*$/.test(inteira) || !/^\d*$/.test(frac)) return fail("format");
+  if (frac.length > 2) return fail("decimals");
+
+  // 5. Converte para centavos com aritmética inteira (sem float)
+  const reais = inteira === "" ? 0 : Number(inteira);
+  const centavos = Number((frac + "00").slice(0, 2));
+  if (!Number.isSafeInteger(reais) || reais > Math.floor(maxCents / 100)) return fail("max");
+  let cents = reais * 100 + centavos;
+  if (!Number.isSafeInteger(cents) || cents > maxCents) return fail("max");
+  if (negativo) {
+    if (!allowNegative) return fail("negative");
+    cents = -cents;
+  }
+  if (cents === 0) {
+    if (!allowZero) return fail("zero");
+    cents = 0; // evita -0
+  }
+  return { ok: true, cents };
+}
+
+// Formata centavos para exibição. Usa o sinal de menos tipográfico (U+2212),
+// e parseMoney aceita esse sinal de volta.
+function formatMoney(cents, { locale = "pt-BR", currency = locale === "en-US" ? "USD" : "BRL" } = {}) {
+  if (!Number.isSafeInteger(cents)) throw new TypeError("cents deve ser inteiro seguro");
+  if (!LOCALES[locale]) throw new RangeError(`locale não suportado: ${locale}`);
+  const fmt = new Intl.NumberFormat(locale, { style: "currency", currency });
+  if (fmt.resolvedOptions().maximumFractionDigits !== 2 || fmt.resolvedOptions().minimumFractionDigits !== 2)
+    throw new RangeError("formatMoney exige moeda com duas casas decimais");
+  // Formata a parte inteira como BigInt e substitui os centavos sem divisão em float.
+  const abs = BigInt(Math.abs(cents));
+  const whole = abs / 100n;
+  const parts = fmt.formatToParts(cents < 0 ? -(whole || 1n) : whole);
+  return parts.map(p => p.type === "fraction" ? String(abs % 100n).padStart(2, "0") :
+    p.type === "integer" && whole === 0n ? "0" : p.type === "minusSign" ? "−" : p.value).join("");
+}
+
+// Soma sem erro de ponto flutuante (0,1 + 0,2 = 0,30 exato).
+function sumCents(lista) {
+  return lista.reduce((s, c) => {
+    if (!Number.isSafeInteger(c)) throw new TypeError("cada valor deve ser inteiro seguro");
+    const r = s + c;
+    if (!Number.isSafeInteger(r)) throw new RangeError("soma excede o limite seguro");
+    return r;
+  }, 0);
+}
+
+// Exclusão lógica com desfazer. Adaptador atômico ou resultado por ID.
+// void = sucesso integral (somente adaptador com contrato atômico); número = contagem integral;
+// { confirmedIds: [...] } = confirmação por item. Erro/contagem parcial exige reconciliação.
+// O servidor deve validar operationId/versão, permissão, tenant e idempotência.
+// Expurgo não é acionado pelo relógio por padrão; retenção é política separada.
+function createDeferredDelete({
+  store, windowMs = 6000, allowImmediatePurge = false,
+  onChange = () => {}, onError = () => {},
+  clock = { now: () => Date.now(), setTimeout: (f, ms) => setTimeout(f, ms), clearTimeout: t => clearTimeout(t) },
+  newOperationId = () => globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+}) {
+  if (!Number.isFinite(windowMs) || windowMs <= 0) throw new RangeError("windowMs inválido");
+  let seq = 0, batch = null, queue = Promise.resolve();
+  const pending = new Set();
+  const enqueue = fn => { const p = queue.then(fn); queue = p.catch(() => {}); return p; };
+  const remaining = () => !batch ? 0 : batch.paused ? batch.remainingMs : Math.max(0, batch.deadline - clock.now());
+  const snapshot = () => ({ pendingIds: new Set(pending), batch: batch && {
+    id: batch.id, ids: [...batch.ids], remainingMs: remaining(), paused: batch.paused,
+  }});
+  const emit = () => onChange(snapshot());
+  const error = (e, op, ids, confirmedIds = []) => onError(e, {op, ids, confirmedIds, requiresReconcile: true});
+  const context = b => ({operationId: b.operationId});
+  function confirmed(result, ids) {
+    if (result === undefined || result === ids.length) return [...ids];
+    if (result && Array.isArray(result.confirmedIds)) {
+      const got = result.confirmedIds;
+      if (new Set(got).size !== got.length || got.some(id => !ids.includes(id))) throw new Error("confirmação por ID inválida");
+      return got;
+    }
+    throw new Error("confirmação parcial ou desconhecida; reconcilie no armazenamento");
+  }
+  function arm(b) {
+    clock.clearTimeout(b.timer);
+    const generation = ++b.generation;
+    b.timer = clock.setTimeout(() => {
+      if (batch === b && !b.paused && generation === b.generation) void closeBatch(b.id);
+    }, Math.max(0, b.deadline - clock.now()));
+  }
+  function detach(b) {
+    clock.clearTimeout(b.timer); ++b.generation;
+    if (batch === b) batch = null;
+    emit();
+  }
+  function release(b) { for (const id of b.ids) pending.delete(id); b.confirmed.clear(); emit(); }
+  async function closeBatch(batchId) {
+    const b = batch;
+    if (!b || b.id !== batchId) return;
+    detach(b);
+    // Mesmo após vencer o prazo, mantenha IDs reservados até as operações em voo terminarem.
+    return enqueue(async () => {
+      const ids = [...b.confirmed];
+      try {
+        // Somente adaptador explicitamente autorizado, com versão/operationId e purga atômica.
+        if (allowImmediatePurge && store.purge && ids.length && !b.uncertain) await store.purge(ids, context(b));
+      } catch (e) { error(e, "purge", ids); }
+      finally { release(b); }
+    });
+  }
+  async function remove(ids) {
+    ids = [...new Set(ids)].filter(id => !pending.has(id));
+    if (!ids.length) return batch && batch.id;
+    if (batch && !batch.paused && remaining() === 0) void closeBatch(batch.id);
+    if (!batch) batch = {id: ++seq, operationId: newOperationId(), ids: new Set(), confirmed: new Set(), uncertain: false,
+      deadline: 0, remainingMs: windowMs, paused: false, timer: null, generation: 0};
+    const b = batch;
+    for (const id of ids) { pending.add(id); b.ids.add(id); }
+    b.deadline = clock.now() + windowMs; b.remainingMs = windowMs;
+    if (!b.paused) arm(b);
+    // Enfileire antes de notificar observadores: undo síncrono também respeita a ordem.
+    const task = enqueue(async () => {
+      let got = [];
+      try {
+        got = confirmed(await store.softDelete(ids, context(b)), ids);
+        for (const id of got) b.confirmed.add(id);
+        if (got.length !== ids.length) throw new Error("exclusão parcial");
+      } catch (e) {
+        b.uncertain = true;
+        // Não restaure/expurgue IDs sem confirmação. Consulte o estado real (pode ter aplicado antes da falha de rede).
+        for (const id of ids) if (!b.confirmed.has(id)) { b.ids.delete(id); pending.delete(id); }
+        if (batch === b && b.ids.size === 0) detach(b);
+        emit(); error(e, "softDelete", ids, got);
+      }
+    });
+    emit(); await task; return b.id;
+  }
+  async function undo(batchId = batch && batch.id) {
+    const b = batch;
+    if (!b || b.id !== batchId) return false;
+    if (!b.paused && remaining() === 0) { await closeBatch(b.id); return false; }
+    // Enfileire antes de emitir; o conjunto de confirmações só é lido após softDelete.
+    const task = enqueue(async () => {
+      const ids = [...b.confirmed]; let got = [];
+      try {
+        if (!ids.length) throw new Error("nenhuma exclusão confirmada para restaurar");
+        got = confirmed(await store.restore(ids, context(b)), ids);
+        if (got.length !== ids.length || b.uncertain) throw new Error("restauração parcial ou exclusão não confirmada");
+        return true;
+      } catch (e) { error(e, "restore", ids, got); return false; }
+      finally { release(b); }
+    });
+    detach(b); return task;
+  }
+  function pause() {
+    if (!batch || batch.paused) return;
+    batch.remainingMs = remaining(); batch.paused = true; ++batch.generation;
+    clock.clearTimeout(batch.timer); emit();
+  }
+  function resume({ minMs = 1000 } = {}) {
+    if (!batch || !batch.paused) return;
+    batch.paused = false; batch.deadline = clock.now() + Math.max(batch.remainingMs, minMs); arm(batch); emit();
+  }
+  return {remove, undo, pause, resume, commitNow: () => batch ? closeBatch(batch.id) : undefined,
+    state: snapshot, isPending: id => pending.has(id)};
+}
+
+// Adaptador demonstrativo. Todo escritor deve usar o MESMO lock, inclusive criação/edição/migração.
+// Navegadores sem Web Locks: falha fechada, a menos que o chamador garanta um único escritor.
+// Para produção multiusuário: transações/versionamento do servidor ou IndexedDB transacional.
+function localStorageStore(key, { storage = globalThis.localStorage, now = () => Date.now(),
+  retentionMs = 7 * 864e5, locks = globalThis.navigator?.locks, singleWriter = false } = {}) {
+  if (!Number.isFinite(retentionMs) || retentionMs <= 0) throw new RangeError("retenção inválida");
+  const validate = rows => {
+    if (!Array.isArray(rows) || rows.some(x => !x || x.id == null) || new Set(rows.map(x => x.id)).size !== rows.length)
+      throw new Error("armazenamento inválido; não sobrescrever");
+    return rows;
+  };
+  const read = () => validate(JSON.parse(storage.getItem(key) ?? "[]"));
+  const mutate = fn => {
+    const run = () => { const [rows, result] = fn(read()); storage.setItem(key, JSON.stringify(validate(rows))); return result; };
+    if (locks?.request) return locks.request(`ux-ui-storage:${key}`, run);
+    if (singleWriter) return run();
+    throw new Error("Web Locks indisponível: utilize transação ou garanta escritor único");
+  };
+  const mark = (ids, value, operationId) => mutate(rows => {
+    if (!operationId) throw new Error("operationId obrigatório");
+    const confirmedIds = [];
+    const next = rows.map(it => {
+      if (!ids.includes(it.id)) return it;
+      if (value !== null && it.deletedAt == null) { confirmedIds.push(it.id); return {...it, deletedAt: value, deleteOperationId: operationId}; }
+      if (value !== null && it.deletedAt != null && it.deleteOperationId === operationId) confirmedIds.push(it.id);
+      if (value === null && it.deletedAt != null && it.deleteOperationId === operationId) {
+        confirmedIds.push(it.id); return {...it, deletedAt: null, deleteOperationId: null};
+      }
+      return it;
+    });
+    return [next, {confirmedIds}];
+  });
+  return { all: read, visible: () => read().filter(it => it.deletedAt == null), mutate,
+    softDelete: (ids, {operationId} = {}) => mark(ids, now(), operationId),
+    restore: (ids, {operationId} = {}) => mark(ids, null, operationId),
+    // Sem purge imediato. Expurgo explícito, fora do aviso, somente após política de retenção e autorização.
+    purgeExpired: () => mutate(rows => [rows.filter(it => it.deletedAt == null || it.deletedAt > now() - retentionMs), undefined]),
+  };
+}
+
+const fmt = formatMoney;
+const KEY = "gastos";
+const store = localStorageStore(KEY);
+const novoId = () => crypto.randomUUID();
+const avisoErro = texto => { mostrarToast(texto); };
+let ready = false;
+let actionVisible = false;
+async function migrate() {
+  const raw = localStorage.getItem(KEY);
+  const rows = JSON.parse(raw ?? "[]");
+  if (!Array.isArray(rows)) throw new Error("Dados inválidos");
+  if (!rows.every(g => g && g.id && Number.isSafeInteger(g.cents))) {
+    if (!navigator.locks) throw new Error("Migração precisa de armazenamento transacional");
+    await navigator.locks.request(`ux-ui-storage:${KEY}`, () => {
+      const current = JSON.parse(localStorage.getItem(KEY) ?? "[]");
+      if (!Array.isArray(current)) throw new Error("Dados inválidos");
+      const next = current.map(g => {
+        if (g && g.id && Number.isSafeInteger(g.cents)) return g;
+        if (!g || typeof g.desc !== "string" || typeof g.valor !== "number" || !Number.isFinite(g.valor)) throw new Error("Registro antigo inválido");
+        const cents = Math.round(g.valor * 100);
+        if (!Number.isSafeInteger(cents) || Math.abs(g.valor * 100 - cents) > 0.000001) throw new Error("Valor antigo exige revisão");
+        return {...g, id: g.id || novoId(), cents, deletedAt: g.deletedAt ?? null};
+      });
+      if (new Set(next.map(g => g.id)).size !== next.length) throw new Error("IDs repetidos");
+      localStorage.setItem(KEY, JSON.stringify(next));
+    });
+  }
+  store.all(); // valida antes de permitir qualquer gravação
+}
+const dd = createDeferredDelete({store, onChange: estado => {
+  if (!ready) return;
+  render();
+  if (!estado.batch && actionVisible) { actionVisible = false; esconderToast(); }
+}, onError: (erro, ctx) => {
+  actionVisible = false;
+  avisoErro(ctx.op === "restore" ? "Não foi possível restaurar todos os gastos. Confira os registros." : "Operação não confirmada. Confira os registros antes de repetir.");
+}});
+async function excluir(id) {
+  if (!ready || dd.isPending(id)) return;
+  const op = dd.remove([id]);
+  const b = dd.state().batch;
+  if (b) {
+    actionVisible = true;
+    const n = b.ids.length;
+    mostrarToast(n === 1 ? "Gasto excluído." : `${n} gastos excluídos.`, "Desfazer", () => desfazer(b.id)).focus();
+  }
+  await op;
+}
+async function desfazer(id) {
+  const ok = await dd.undo(id);
+  if (ok) document.getElementById("titulo").focus();
+}
+function pausar() { dd.pause(); }
+function retomar() { dd.resume(); }
+// Sem expurgo automático no navegador. A política de retenção é uma decisão separada.
+window.addEventListener("storage", e => {
+  if (ready && e.key === KEY) { try { render(); } catch { avisoErro("Dados indisponíveis. Nenhuma alteração foi feita."); } }
+});
+
+// ---------- Toast acessível (contêiner fixo no DOM) ----------
+const toastEl = document.getElementById("toast");
+let toastInfoTimer = null;
+function mostrarToast(texto, acao, aoAgir) {
+  clearTimeout(toastInfoTimer);
+  const caixa = document.createElement("div");
+  const span = document.createElement("span"); span.textContent = texto; caixa.append(span);
+  let b = null;
+  if (acao) { b = document.createElement("button"); b.type = "button"; b.textContent = acao; b.onclick = aoAgir; caixa.append(b); }
+  toastEl.replaceChildren(caixa);
+  return b;
+}
+function esconderToast() {
+  const tinhaFoco = toastEl.contains(document.activeElement);
+  toastEl.replaceChildren();
+  if (tinhaFoco) document.getElementById("titulo").focus();
+}
+function avisoInformativo(texto) {
+  if (dd.state().batch) return; // não substitui um aviso com ação pendente
+  mostrarToast(texto);
+  toastInfoTimer = setTimeout(esconderToast, 3500);
+}
+toastEl.addEventListener("mouseenter", pausar);
+toastEl.addEventListener("focusin", pausar);
+toastEl.addEventListener("mouseleave", () => { if (!toastEl.contains(document.activeElement)) retomar(); });
+toastEl.addEventListener("focusout", (e) => { if (!toastEl.contains(e.relatedTarget) && !toastEl.matches(":hover")) retomar(); });
+
+// ---------- Erro de formulário inline ----------
+function limparErro(form) {
+  form.querySelector(".form-err")?.remove();
+  form.querySelectorAll("[aria-invalid]").forEach((el) => { el.removeAttribute("aria-invalid"); el.removeAttribute("aria-errormessage"); });
+}
+function mostrarErro(form, campo, mensagem) {
+  limparErro(form);
+  const el = form.elements[campo];
+  const p = document.createElement("p");
+  p.className = "form-err"; p.id = campo + "-erro"; p.setAttribute("role", "alert"); p.textContent = mensagem;
+  (el.getAttribute("aria-describedby") ? document.getElementById(el.getAttribute("aria-describedby")) : el).after(p);
+  el.setAttribute("aria-invalid", "true"); el.setAttribute("aria-errormessage", p.id);
+  el.focus();
+  el.addEventListener("input", () => limparErro(form), { once: true });
+}
+
+// ---------- Interface ----------
+function render() {
+  const ul = document.getElementById("lista");
+  const visiveis = store.visible().filter(g => !dd.isPending(g.id));
+  ul.replaceChildren();
+  if (!visiveis.length) {
+    const li = document.createElement("li"); li.className = "vazio"; li.textContent = "Nenhum gasto ainda. Cadastre o primeiro acima."; ul.append(li);
+  }
+  for (const g of visiveis) {
+    const li = document.createElement("li"); li.dataset.id = g.id;
+    const d = document.createElement("span"); d.className = "desc"; d.textContent = g.desc;
+    const v = document.createElement("span"); v.className = "valor" + (g.cents < 0 ? " neg" : ""); v.textContent = fmt(g.cents);
+    const b = document.createElement("button"); b.type = "button"; b.className = "del"; b.textContent = "×";
+    b.setAttribute("aria-label", "Excluir gasto: " + g.desc);
+    b.onclick = () => excluir(g.id);
+    li.append(d, v, b); ul.append(li);
+  }
+  document.getElementById("total").textContent = fmt(sumCents(visiveis.map(g => g.cents)));
+}
+
+document.getElementById("novo").onsubmit = async (e) => {
+  e.preventDefault();
+  const f = e.target;
+  if (!ready) return;
+  const desc = f.desc.value.trim();
+  if (!desc) return mostrarErro(f, "desc", "Escreva uma descrição para o gasto. Ex.: Mercado");
+  const r = parseMoney(f.valor.value, { allowNegative: true });
+  if (!r.ok) return mostrarErro(f, "valor", r.message);
+  limparErro(f);
+  try {
+    await store.mutate(rows => {
+      const next = [...rows, {id: novoId(), desc, cents: r.cents, deletedAt: null}];
+      sumCents(next.filter(g => g.deletedAt == null).map(g => g.cents));
+      return [next, undefined];
+    });
+  } catch { return mostrarErro(f, "valor", "Não foi possível salvar. Confira o armazenamento e tente novamente."); }
+  f.reset(); render();
+  avisoInformativo("Gasto salvo.");
+  f.desc.focus();
+};
+(async () => {
+  try { await migrate(); ready = true; render(); }
+  catch { avisoErro("Dados indisponíveis ou inválidos. Nenhum registro foi sobrescrito."); }
+})();
+</script>
+</body>
+</html>

@@ -6,8 +6,9 @@
 - **NÃO TESTADO**: implementado sem verificação — diga isso.
 - **BLOQUEADO**: não foi possível verificar (sem navegador, sem servidor) — diga o motivo.
 
-## 2. Ordem de verificação
-1. Suíte existente do projeto (não quebre o que passava).
+## 2. Ordem de verificação (proporcional ao risco)
+Rápido: teste direcionado, não faça auditoria integral. Completo: execute testes afetados e use navegador quando houver UI/comportamento visual a validar. Profundo: testes de falhas, segurança, dados e concorrência; navegador somente se houver UI. Não repita suites sem mudança ou evidência de instabilidade. Registre verificações omitidas e o motivo.
+1. Suíte pertinente do projeto; amplie a suíte se o risco ou regressões justificarem.
 2. Testes unitários novos para funções puras alteradas (parser, formatação, validação, regras).
 3. Navegador: cada fluxo alterado com dados temporários (contexto novo, `localStorage` limpo ou banco de teste).
 4. Medidas: contraste, tamanho de alvo, foco após cada ação, overflow em 320 px.

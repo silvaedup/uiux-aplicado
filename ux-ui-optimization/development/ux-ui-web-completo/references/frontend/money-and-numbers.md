@@ -48,3 +48,6 @@ Mensagens dizem o que fazer, com exemplo: "Use no máximo 2 casas decimais. Ex.:
 - Revisão antes de confirmar (valor, destinatário, data, taxas) e possibilidade de corrigir (WCAG 3.3.4).
 - `Idempotency-Key` em pagamento/transferência; botão desabilitado durante o envio; resultado com comprovante e id da operação.
 - Limites e alçadas no servidor; registro de auditoria; nunca confie em valor calculado no cliente.
+
+## Validação definitiva e digitação
+Durante digitação permita estado incompleto, sem convertê-lo em valor persistível. No envio rejeite `1 2`, dígitos separados por tabulação/espaço não separável e separador decimal sem dígitos (`1,`). Espaço só nas bordas ou no prefixo de moeda/sinal. `parseMoney` aceita ponto alternativo com 1–2 casas quando configurado; desative `acceptOtherDecimal` em campos que exigem estritamente o locale. Formate no blur somente valor válido. `formatMoney` usa centavos inteiros também nos limites seguros; não aceita moedas sem duas casas. Round-trip documentado para pt-BR/BRL e en-US/USD.

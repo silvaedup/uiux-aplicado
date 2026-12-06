@@ -1,0 +1,274 @@
+{
+ "substring": {
+  "n": 30,
+  "P@1": 0.667,
+  "Recall@3": 0.8,
+  "MRR@5": 0.746,
+  "misses_at_1": [
+   {
+    "q": "acompanhar se as integrações com as seguradoras estão funcionando",
+    "top3": [
+     "arch-acl",
+     "dash-monitoring",
+     "pal-operar-petroleo"
+    ],
+    "relevant": [
+     "dash-monitoring"
+    ]
+   },
+   {
+    "q": "autocomplete acessível",
+    "top3": [
+     "comp-file-upload",
+     "comp-search",
+     "dash-monitoring"
+    ],
+    "relevant": [
+     "comp-search"
+    ]
+   },
+   {
+    "q": "apagar sem medo de errar",
+    "top3": [],
+    "relevant": [
+     "pat-undo-vs-confirm",
+     "comp-confirm-dialog"
+    ]
+   },
+   {
+    "q": "onde mostrar a mensagem de erro do campo",
+    "top3": [
+     "comp-form-layout",
+     "pat-inline-edit",
+     "pat-inline-validation"
+    ],
+    "relevant": [
+     "pat-inline-validation"
+    ]
+   },
+   {
+    "q": "selecionar várias apólices e excluir de uma vez",
+    "top3": [
+     "comp-confirm-dialog",
+     "arch-bff",
+     "arch-strangler"
+    ],
+    "relevant": [
+     "pat-bulk-actions"
+    ]
+   },
+   {
+    "q": "font pairing for documentation site",
+    "top3": [
+     "arch-cache-aside",
+     "type-atkinson",
+     "type-bricolage"
+    ],
+    "relevant": [
+     "type-source",
+     "type-literata"
+    ]
+   },
+   {
+    "q": "fonte que funcione em árabe e japonês",
+    "top3": [
+     "arch-cache-aside",
+     "type-system-stack"
+    ],
+    "relevant": [
+     "type-noto"
+    ]
+   },
+   {
+    "q": "vários clientes no mesmo banco sem vazar dados",
+    "top3": [
+     "arch-acl",
+     "arch-tenancy-silo",
+     "arch-event-driven"
+    ],
+    "relevant": [
+     "arch-tenancy-pool"
+    ]
+   },
+   {
+    "q": "cliente exige banco de dados só dele",
+    "top3": [
+     "arch-acl",
+     "arch-tenancy-pool",
+     "arch-tenancy-silo"
+    ],
+    "relevant": [
+     "arch-tenancy-silo"
+    ]
+   },
+   {
+    "q": "evitar pagamento duplicado quando a rede cai",
+    "top3": [
+     "arch-cache-aside",
+     "arch-idempotency",
+     "arch-saga"
+    ],
+    "relevant": [
+     "arch-idempotency"
+    ]
+   }
+  ]
+ },
+ "bm25-plain": {
+  "n": 30,
+  "P@1": 0.767,
+  "Recall@3": 0.817,
+  "MRR@5": 0.801,
+  "misses_at_1": [
+   {
+    "q": "data table with sorting and row selection",
+    "top3": [
+     "comp-date-input",
+     "comp-data-table",
+     "arch-tenancy-pool"
+    ],
+    "relevant": [
+     "comp-data-table"
+    ]
+   },
+   {
+    "q": "apagar sem medo de errar",
+    "top3": [],
+    "relevant": [
+     "pat-undo-vs-confirm",
+     "comp-confirm-dialog"
+    ]
+   },
+   {
+    "q": "selecionar várias apólices e excluir de uma vez",
+    "top3": [
+     "comp-confirm-dialog",
+     "comp-empty-state",
+     "pat-bulk-actions"
+    ],
+    "relevant": [
+     "pat-bulk-actions"
+    ]
+   },
+   {
+    "q": "font pairing for documentation site",
+    "top3": [],
+    "relevant": [
+     "type-source",
+     "type-literata"
+    ]
+   },
+   {
+    "q": "fonte que funcione em árabe e japonês",
+    "top3": [
+     "arch-cache-aside"
+    ],
+    "relevant": [
+     "type-noto"
+    ]
+   },
+   {
+    "q": "should we split into microservices with a small team",
+    "top3": [],
+    "relevant": [
+     "arch-modular-monolith",
+     "arch-microservices"
+    ]
+   },
+   {
+    "q": "vários clientes no mesmo banco sem vazar dados",
+    "top3": [
+     "arch-tenancy-silo",
+     "arch-idempotency",
+     "arch-event-driven"
+    ],
+    "relevant": [
+     "arch-tenancy-pool"
+    ]
+   }
+  ]
+ },
+ "bm25": {
+  "n": 30,
+  "P@1": 0.767,
+  "Recall@3": 0.867,
+  "MRR@5": 0.814,
+  "misses_at_1": [
+   {
+    "q": "acompanhar se as integrações com as seguradoras estão funcionando",
+    "top3": [
+     "arch-acl",
+     "pal-operar-petroleo",
+     "dash-monitoring"
+    ],
+    "relevant": [
+     "dash-monitoring"
+    ]
+   },
+   {
+    "q": "data table with sorting and row selection",
+    "top3": [
+     "comp-date-input",
+     "comp-data-table",
+     "arch-tenancy-pool"
+    ],
+    "relevant": [
+     "comp-data-table"
+    ]
+   },
+   {
+    "q": "selecionar várias apólices e excluir de uma vez",
+    "top3": [
+     "comp-confirm-dialog",
+     "comp-empty-state",
+     "pat-bulk-actions"
+    ],
+    "relevant": [
+     "pat-bulk-actions"
+    ]
+   },
+   {
+    "q": "font pairing for documentation site",
+    "top3": [
+     "type-newsreader",
+     "type-public-sans",
+     "type-bricolage"
+    ],
+    "relevant": [
+     "type-source",
+     "type-literata"
+    ]
+   },
+   {
+    "q": "fonte que funcione em árabe e japonês",
+    "top3": [
+     "type-system-stack",
+     "arch-cache-aside",
+     "type-newsreader"
+    ],
+    "relevant": [
+     "type-noto"
+    ]
+   },
+   {
+    "q": "should we split into microservices with a small team",
+    "top3": [],
+    "relevant": [
+     "arch-modular-monolith",
+     "arch-microservices"
+    ]
+   },
+   {
+    "q": "vários clientes no mesmo banco sem vazar dados",
+    "top3": [
+     "arch-tenancy-silo",
+     "arch-idempotency",
+     "arch-acl"
+    ],
+    "relevant": [
+     "arch-tenancy-pool"
+    ]
+   }
+  ]
+ }
+}

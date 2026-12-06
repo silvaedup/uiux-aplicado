@@ -33,7 +33,7 @@ function axePath() { try { return require.resolve("axe-core/axe.min.js", { paths
 
 (async () => {
   fs.mkdirSync(outDir, { recursive: true });
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.CHROMIUM_EXECUTABLE ? { executablePath: process.env.CHROMIUM_EXECUTABLE } : {});
   const report = { url, viewports: [], focus: null, axe: null, failures: 0 };
   try {
     for (const [idx, w] of viewports.entries()) {

@@ -1,0 +1,15 @@
+{"q": "lista de pedidos atrasados para a equipe de atendimento", "relevant": ["dash-operational-queue"]}
+{"q": "relatório comparando filiais lado a lado", "relevant": ["dash-report-comparison"]}
+{"q": "como fazer paginação de uma lista que muda o tempo todo", "relevant": ["comp-pagination"]}
+{"q": "confirm dialog for irreversible bulk delete", "relevant": ["comp-confirm-dialog", "pat-undo-vs-confirm"]}
+{"q": "atalhos de teclado para usuário avançado", "relevant": ["comp-command-palette"]}
+{"q": "formulário muito longo dividido em passos", "relevant": ["comp-stepper"]}
+{"q": "página de planos e preços honesta", "relevant": ["pat-pricing"]}
+{"q": "editar valor direto na célula da tabela", "relevant": ["pat-inline-edit"]}
+{"q": "typeface for a news site", "relevant": ["type-newsreader"]}
+{"q": "cores para clínica médica", "relevant": ["pal-saude-azul-calmo"]}
+{"q": "landing page colors for a tech startup", "relevant": ["pal-persuadir-indigo-lima"]}
+{"q": "processo que passa por vários serviços e precisa desfazer se falhar", "relevant": ["arch-saga"]}
+{"q": "integrar com API de terceiro instável", "relevant": ["arch-resilience", "arch-acl"]}
+{"q": "separar modelo de leitura e escrita", "relevant": ["arch-cqrs"]}
+{"q": "frontend precisa chamar cinco APIs e guardar token com segurança", "relevant": ["arch-bff"]}

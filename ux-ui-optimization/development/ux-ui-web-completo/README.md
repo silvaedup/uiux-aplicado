@@ -1,4 +1,4 @@
-# ux-ui-web-completo 2.0.2
+# ux-ui-web-completo 2.0.3 (candidata)
 
 Skill do Claude Code para **melhorar**, **projetar** e **arquitetar** produtos web com evidência.
 Um único ponto de entrada (`SKILL.md`) faz a triagem e carrega só as referências necessárias.
@@ -17,7 +17,7 @@ servidor, dados pessoais, multi-tenant, migração sobem o nível), não pelo ta
 Por projeto (recomendado; não altera nada global):
 ```bash
 mkdir -p .claude/skills
-unzip ux-ui-web-completo-2.0.2.zip -d .claude/skills/
+unzip ux-ui-web-completo-2.0.3.zip -d .claude/skills/
 ```
 Para todos os projetos do seu usuário, copie para `~/.claude/skills/ux-ui-web-completo/` (decisão sua).
 Requisitos opcionais: Python 3.9+ (scripts `.py`, só biblioteca padrão; PyYAML é usado se existir),
@@ -56,7 +56,7 @@ Limites declarados em cada cabeçalho: auditorias automáticas não provam confo
 
 ```
 SKILL.md                 roteador (triagem, mapa de carregamento, regras, modos)
-references/              29 arquivos por tema, carregados sob demanda
+references/              30 arquivos por tema, carregados sob demanda
 assets/patterns/         money.mjs (entrada monetária), deferred-delete.mjs (exclusão com desfazer)
 knowledge/               base pesquisável (67 entradas): componentes, padrões, paletas verificadas, tipografia, arquitetura
 scripts/                 ferramentas determinísticas (stdlib)
@@ -69,8 +69,8 @@ licenses/, THIRD_PARTY_NOTICES.md, SOURCES.md, CHANGELOG.md
 ## Testes
 
 ```bash
-python3 -m pytest -q tests/                 # scripts Python (40 testes)
-node --test tests/*.test.mjs                # padrões JS + browser_audit (27 testes; browser_audit pula sem Playwright)
+python3 -m pytest -q tests/                 # scripts Python (43 testes no workspace)
+node --test tests/*.test.mjs                # padrões JS + browser_audit (36 testes; UI exige navegador)
 python3 scripts/validate_skill.py --strict  # estrutura
 node evals/functional/gastos-checks.cjs evals/functional/melhora-ux-geral/referencia/gastos.html --suite all
 ```
@@ -81,7 +81,7 @@ node evals/functional/gastos-checks.cjs evals/functional/melhora-ux-geral/refere
 - Toda mudança: rode os testes e `validate_skill.py --strict`; atualize `CHANGELOG.md`.
 - Nova referência: crie em `references/<tema>/`, adicione a linha no mapa do SKILL.md (o validador acusa órfãs e links quebrados).
 - Nova entrada da base: uma linha JSON em `knowledge/*.jsonl` (campos `id`, `category`, `title`); paletas precisam passar no `contrast_check.py` (há teste para isso).
-- Mudou SKILL.md ou descrição? Rode as evals de ativação (`benchmarks/harness/run_activation.py`) antes de publicar.
+- Mudou SKILL.md ou descrição? Rode as evals de ativação (`benchmarks/v203/run.py --suite activation`) antes de publicar.
 
 ## Contribuição
 
@@ -92,10 +92,17 @@ positivos e negativos; nenhuma eval pode depender de arquivo instalado com a ski
 ## Rollback
 
 A versão 1.x original está preservada byte a byte em `ux-ui-optimization/original/` (SHA-256 em
-`original/inventory.tsv`). Para voltar: remova `.claude/skills/ux-ui-web-completo/` e descompacte
+`original/inventory.tsv`). Para voltar: renomeie a pasta `.claude/skills/ux-ui-web-completo/` para um backup fora de `.claude/skills/` e descompacte
 `original/8fa955b6-ux-ui-web-completo.zip` no mesmo lugar. Nenhum dado de projeto é alterado pela troca.
 
 ## Licença
 
 A 1.x não declarava licença; a decisão de licença desta versão cabe ao proprietário. Trechos adaptados
 de terceiros seguem as licenças originais (MIT e Apache-2.0) listadas em `THIRD_PARTY_NOTICES.md`.
+
+## Alterações e limites da 2.0.3
+Núcleo compacto, ativação de arquitetura explícita e verificação proporcional ao risco. Expurgo imediato desativado por padrão; o adaptador demonstrativo usa operação por ID e Web Locks (todos os escritores devem cooperar). Não é uma biblioteca de persistência de produção. A revisão humana dos padrões críticos e a validação de navegador em ambiente autorizado permanecem necessárias. Parser definitivo rejeita espaços internos e valores incompletos.
+
+A redução de bytes é medida, não é uma medição de custo real. Não há benchmark de Claude Code da 2.0.2 ou 2.0.3 neste pacote. O workspace de desenvolvimento traz o protocolo e o harness de avaliação. O custo histórico +45% refere-se à 2.0.1. Não instale globalmente antes do piloto. A licença própria permanece decisão do autor; licenças e avisos de terceiros foram preservados.
+
+Testes: `python -m pytest -q tests/` e `node --test tests/*.test.mjs`. Se Chromium não for o navegador distribuído com Playwright, defina CHROMIUM_EXECUTABLE com um executável autorizado. Se o ambiente impedir navegação, registre a falha e não afirme cobertura de UI. SKILL_SKIP_BROWSER_REASON permite repetir a suíte local indicando explicitamente o bloqueio.

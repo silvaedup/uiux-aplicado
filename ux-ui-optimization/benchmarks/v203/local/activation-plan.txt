@@ -1,0 +1,13 @@
+Plano: 12 execuções sequenciais, teto estimado/run US$ 0.15, soma dos tetos US$ 1.80, teto acumulado US$ 1.80; custos podem exceder estimativas. Sem juiz automático.
+dev-negative-01 D r1
+dev-negative-02 B r1
+dev-backend-02 D r1
+dev-negative-02 D r1
+dev-backend-01 D r1
+dev-backend-02 C r1
+dev-negative-01 B r1
+dev-negative-02 C r1
+dev-backend-02 B r1
+dev-negative-01 C r1
+dev-backend-01 B r1
+dev-backend-01 C r1

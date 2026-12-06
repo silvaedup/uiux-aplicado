@@ -1,0 +1,142 @@
+{
+ "substring": {
+  "n": 15,
+  "P@1": 0.667,
+  "Recall@3": 0.9,
+  "MRR@5": 0.817,
+  "misses_at_1": [
+   {
+    "q": "como fazer paginação de uma lista que muda o tempo todo",
+    "top3": [
+     "dash-operational-queue",
+     "comp-pagination",
+     "comp-toast"
+    ],
+    "relevant": [
+     "comp-pagination"
+    ]
+   },
+   {
+    "q": "formulário muito longo dividido em passos",
+    "top3": [
+     "arch-saga",
+     "comp-stepper",
+     "pat-inline-validation"
+    ],
+    "relevant": [
+     "comp-stepper"
+    ]
+   },
+   {
+    "q": "editar valor direto na célula da tabela",
+    "top3": [
+     "dash-mobile",
+     "comp-data-table",
+     "dash-executive"
+    ],
+    "relevant": [
+     "pat-inline-edit"
+    ]
+   },
+   {
+    "q": "processo que passa por vários serviços e precisa desfazer se falhar",
+    "top3": [
+     "arch-event-driven",
+     "arch-saga",
+     "arch-bff"
+    ],
+    "relevant": [
+     "arch-saga"
+    ]
+   },
+   {
+    "q": "integrar com API de terceiro instável",
+    "top3": [
+     "arch-idempotency",
+     "arch-resilience",
+     "arch-acl"
+    ],
+    "relevant": [
+     "arch-resilience",
+     "arch-acl"
+    ]
+   }
+  ]
+ },
+ "bm25-plain": {
+  "n": 15,
+  "P@1": 0.733,
+  "Recall@3": 0.733,
+  "MRR@5": 0.767,
+  "misses_at_1": [
+   {
+    "q": "confirm dialog for irreversible bulk delete",
+    "top3": [],
+    "relevant": [
+     "comp-confirm-dialog",
+     "pat-undo-vs-confirm"
+    ]
+   },
+   {
+    "q": "typeface for a news site",
+    "top3": [],
+    "relevant": [
+     "type-newsreader"
+    ]
+   },
+   {
+    "q": "landing page colors for a tech startup",
+    "top3": [
+     "pat-landing-hero",
+     "type-bricolage",
+     "pal-persuadir-terra-oliva"
+    ],
+    "relevant": [
+     "pal-persuadir-indigo-lima"
+    ]
+   },
+   {
+    "q": "integrar com API de terceiro instável",
+    "top3": [
+     "arch-idempotency",
+     "arch-bff",
+     "pat-optimistic-ui"
+    ],
+    "relevant": [
+     "arch-resilience",
+     "arch-acl"
+    ]
+   }
+  ]
+ },
+ "bm25": {
+  "n": 15,
+  "P@1": 0.867,
+  "Recall@3": 1.0,
+  "MRR@5": 0.933,
+  "misses_at_1": [
+   {
+    "q": "landing page colors for a tech startup",
+    "top3": [
+     "pat-landing-hero",
+     "pal-persuadir-indigo-lima",
+     "pal-persuadir-terra-oliva"
+    ],
+    "relevant": [
+     "pal-persuadir-indigo-lima"
+    ]
+   },
+   {
+    "q": "processo que passa por vários serviços e precisa desfazer se falhar",
+    "top3": [
+     "pat-undo-vs-confirm",
+     "arch-saga",
+     "pat-bulk-actions"
+    ],
+    "relevant": [
+     "arch-saga"
+    ]
+   }
+  ]
+ }
+}

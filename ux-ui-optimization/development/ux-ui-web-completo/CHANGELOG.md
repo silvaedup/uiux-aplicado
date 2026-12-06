@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.3 — 2026-12-06 (candidata)
+- Núcleo e descrição compactados, roteamento de backend explícito, auditoria proporcional ao risco. Entregáveis mínimos preservados.
+- Parser: espaços internos e fração incompleta rejeitados; formatação exata até MAX_SAFE_INTEGER de centavos; validação de cada parcela.
+- Exclusão: confirmações por ID, restauração parcial visível, operação vinculada ao tombstone, expurgo padrão desligado, Web Locks para escritores cooperativos, armazenamento inválido não sobrescrito.
+- Busca: sinônimos únicos, cliente genérico não é tenant, expansão deduplicada, corte de relevância opcional.
+- Fixture autocontido usa os mesmos módulos; testes de regressão e protocolo de avaliação separados.
+- Benchmarks de Claude Code e revisão humana pendentes; não implica superioridade nem redução real de custo.
+
 ## 2.0.2 — 2026-12-04
 ### Corrigido (revisão adversarial independente)
 - **Perda de dados** em `deferred-delete.mjs`: se `softDelete` fosse lento e falhasse depois do prazo, o expurgo

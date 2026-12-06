@@ -7,7 +7,7 @@
 //   - Resultado em CENTAVOS INTEIROS (Number seguro até MAX_SAFE_INTEGER).
 //     Some e compare centavos; converta para reais só na exibição.
 //   - Entrada aceita: dígitos, separadores do locale, sinal (- ou − U+2212) quando
-//     permitido, símbolo "R$" e espaços (inclusive U+00A0 e U+202F, usados pelo Intl).
+//     permitido, símbolo local (R$ ou $), espaços apenas ao redor do prefixo/valor.
 //   - Rejeita: notação científica (1e3), hexadecimal (0xFF), "NaN", "Infinity",
 //     agrupamento inválido (12.34,56), mais de 2 casas decimais (1,500), vazio.
 //   opcoes:
@@ -59,8 +59,10 @@ export function parseMoney(texto, opcoes = {}) {
 
   // 1. Normaliza espaços, símbolo e sinal. Formas aceitas: [-]R$valor, R$-valor, [-]valor.
   //    O símbolo aparece no máximo uma vez e só antes do número ("R$R$10" e "10R$" são rejeitados).
-  let s = String(texto).replace(/[\s  ]/g, "");
-  const m = s.match(/^([-−]?)(R\$)?([-−]?)(.*)$/i);
+  let s = String(texto).trim();
+  const symbol = locale === "pt-BR" ? "R\\$" : "\\$";
+  const m = s.match(new RegExp(`^([-−]?)[ \u00a0\u202f]*(${symbol})?[ \u00a0\u202f]*([-−]?)[ \u00a0\u202f]*(.*)$`, "i"));
+  if (!m) return fail("chars");
   if (m[1] && m[3]) return fail("chars"); // dois sinais
   const negativo = Boolean(m[1] || m[3]);
   s = m[4];
@@ -76,7 +78,7 @@ export function parseMoney(texto, opcoes = {}) {
   if (nDec > 1) return fail("format");
   if (nDec === 1) {
     [inteira, frac] = s.split(D);
-    if (frac.includes(G)) return fail("format");
+    if (frac === "" || frac.includes(G)) return fail("format");
   } else if (acceptOtherDecimal && s.split(G).length - 1 === 1) {
     // Só um separador "de milhar": é decimal se seguido de 1 ou 2 dígitos
     const [a, b] = s.split(G);
@@ -97,7 +99,7 @@ export function parseMoney(texto, opcoes = {}) {
   const centavos = Number((frac + "00").slice(0, 2));
   if (!Number.isSafeInteger(reais) || reais > Math.floor(maxCents / 100)) return fail("max");
   let cents = reais * 100 + centavos;
-  if (cents > maxCents) return fail("max");
+  if (!Number.isSafeInteger(cents) || cents > maxCents) return fail("max");
   if (negativo) {
     if (!allowNegative) return fail("negative");
     cents = -cents;
@@ -111,15 +113,24 @@ export function parseMoney(texto, opcoes = {}) {
 
 // Formata centavos para exibição. Usa o sinal de menos tipográfico (U+2212),
 // e parseMoney aceita esse sinal de volta.
-export function formatMoney(cents, { locale = "pt-BR", currency = "BRL" } = {}) {
+export function formatMoney(cents, { locale = "pt-BR", currency = locale === "en-US" ? "USD" : "BRL" } = {}) {
   if (!Number.isSafeInteger(cents)) throw new TypeError("cents deve ser inteiro seguro");
+  if (!LOCALES[locale]) throw new RangeError(`locale não suportado: ${locale}`);
   const fmt = new Intl.NumberFormat(locale, { style: "currency", currency });
-  return fmt.format(cents / 100).replace("-", "−");
+  if (fmt.resolvedOptions().maximumFractionDigits !== 2 || fmt.resolvedOptions().minimumFractionDigits !== 2)
+    throw new RangeError("formatMoney exige moeda com duas casas decimais");
+  // Formata a parte inteira como BigInt e substitui os centavos sem divisão em float.
+  const abs = BigInt(Math.abs(cents));
+  const whole = abs / 100n;
+  const parts = fmt.formatToParts(cents < 0 ? -(whole || 1n) : whole);
+  return parts.map(p => p.type === "fraction" ? String(abs % 100n).padStart(2, "0") :
+    p.type === "integer" && whole === 0n ? "0" : p.type === "minusSign" ? "−" : p.value).join("");
 }
 
 // Soma sem erro de ponto flutuante (0,1 + 0,2 = 0,30 exato).
 export function sumCents(lista) {
   return lista.reduce((s, c) => {
+    if (!Number.isSafeInteger(c)) throw new TypeError("cada valor deve ser inteiro seguro");
     const r = s + c;
     if (!Number.isSafeInteger(r)) throw new RangeError("soma excede o limite seguro");
     return r;

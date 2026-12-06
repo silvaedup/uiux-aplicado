@@ -262,3 +262,25 @@ def test_a11y_review_additions():
     assert ("error", "1.1.1") in levels(base % '<input type="image" src="ok.png">')
     assert ("warning", "2.1.1") in levels(base % '<div role="button">Salvar</div>')
     assert ("warning", "2.1.1") not in levels(base % '<div role="button" tabindex="0">Salvar</div>')
+
+
+def test_synonyms_unique_and_not_tenant_for_generic_client():
+    import ast
+    tree=ast.parse((SCRIPTS/'search_knowledge.py').read_text())
+    assignment=next(n for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='SYNONYMS' for t in n.targets))
+    keys=[ast.literal_eval(k) for k in assignment.value.keys]
+    assert len(keys)==len(set(keys))
+    assert 'tenant' not in dict(sk.expand(sk.tokens('cliente')))
+    assert len(sk.expand(sk.tokens('fonte fontes fonte')))==len(dict(sk.expand(sk.tokens('fonte fontes fonte'))))
+
+
+def test_search_relevance_cutoff():
+    assert run('search_knowledge.py','dashboard','--min-score','10000')[0]==1
+    assert run('search_knowledge.py','dashboard','--min-score','nan')[0]==2
+
+
+def test_fixture_uses_exact_shared_patterns():
+    fixture=(ROOT/'evals/functional/melhora-ux-geral/referencia/gastos.html').read_text(encoding='utf-8')
+    for name in ['money.mjs','deferred-delete.mjs']:
+        module=(ROOT/'assets/patterns'/name).read_text(encoding='utf-8').replace('export function','function')
+        assert module.strip() in fixture

@@ -1,0 +1,10 @@
+{"note":"Casos de desenvolvimento novos, não holdout independente.","cases":[
+{"id":"dev-backend-01","trigger":true,"prompt":"quero separar meu backend Python em serviços; como decido os limites e a consistência dos dados?","expect_refs":["workflow","patterns"]},
+{"id":"dev-backend-02","trigger":true,"prompt":"os imports dos módulos de faturamento e estoque formam um ciclo; preciso de uma estratégia de refatoração estrutural","expect_refs":["code-analysis"]},
+{"id":"dev-backend-03","trigger":true,"prompt":"nossa API precisa servir 60 empresas com dados isolados; compare bancos por cliente e banco compartilhado","expect_refs":["workflow","saas-multitenancy"]},
+{"id":"dev-backend-04","trigger":true,"prompt":"quero planejar a migração do monólito sem indisponibilidade e com rollback","expect_refs":["operations","patterns"]},
+{"id":"dev-negative-01","trigger":false,"prompt":"o que significa API REST em uma frase?"},
+{"id":"dev-negative-02","trigger":false,"prompt":"corrija a sintaxe desta função Python: def soma(a,b) return a+b"},
+{"id":"dev-negative-03","trigger":false,"prompt":"qual comando do Docker lista containers ativos?"},
+{"id":"dev-negative-04","trigger":false,"prompt":"traduza microservice para português"}
+]}

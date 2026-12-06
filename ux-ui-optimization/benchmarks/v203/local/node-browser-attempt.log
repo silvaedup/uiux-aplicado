@@ -1,0 +1,246 @@
+TAP version 13
+# Subtest: detecta cada defeito plantado
+not ok 1 - detecta cada defeito plantado
+  ---
+  duration_ms: 1354.883022
+  type: 'test'
+  location: '/mnt/data/work/ux-ui-optimization/development/ux-ui-web-completo/tests/browser-audit.test.mjs:23:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/tmp/ba-l9Kzgj/relatorio.json'"
+  code: 'ENOENT'
+  stack: |-
+    readFileSync (node:fs:442:20)
+    audit (file:///mnt/data/work/ux-ui-optimization/development/ux-ui-web-completo/tests/browser-audit.test.mjs:20:44)
+    TestContext.<anonymous> (file:///mnt/data/work/ux-ui-optimization/development/ux-ui-web-completo/tests/browser-audit.test.mjs:24:25)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: página de referência não gera falso positivo
+not ok 2 - página de referência não gera falso positivo
+  ---
+  duration_ms: 714.54771
+  type: 'test'
+  location: '/mnt/data/work/ux-ui-optimization/development/ux-ui-web-completo/tests/browser-audit.test.mjs:35:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/tmp/ba-3YuNEZ/relatorio.json'"
+  code: 'ENOENT'
+  stack: |-
+    readFileSync (node:fs:442:20)
+    audit (file:///mnt/data/work/ux-ui-optimization/development/ux-ui-web-completo/tests/browser-audit.test.mjs:20:44)
+    TestContext.<anonymous> (file:///mnt/data/work/ux-ui-optimization/development/ux-ui-web-completo/tests/browser-audit.test.mjs:36:25)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: erro de uso sai com 2
+ok 3 - erro de uso sai com 2
+  ---
+  duration_ms: 262.273543
+  type: 'test'
+  ...
+# Subtest: exclusões consecutivas removem exatamente os itens clicados (regressão do bug de índice)
+ok 4 - exclusões consecutivas removem exatamente os itens clicados (regressão do bug de índice)
+  ---
+  duration_ms: 26.946232
+  type: 'test'
+  ...
+# Subtest: desfazer restaura o lote inteiro de exclusões consecutivas
+ok 5 - desfazer restaura o lote inteiro de exclusões consecutivas
+  ---
+  duration_ms: 20.729214
+  type: 'test'
+  ...
+# Subtest: exclusão simultânea de vários ids e ids duplicados é idempotente
+ok 6 - exclusão simultânea de vários ids e ids duplicados é idempotente
+  ---
+  duration_ms: 2.012996
+  type: 'test'
+  ...
+# Subtest: desfazer duas vezes ou depois do prazo não faz nada (idempotente)
+ok 7 - desfazer duas vezes ou depois do prazo não faz nada (idempotente)
+  ---
+  duration_ms: 16.855902
+  type: 'test'
+  ...
+# Subtest: pausa idempotente: mouseenter + focusin não encurtam o prazo; o prazo real acompanha a interface
+ok 8 - pausa idempotente: mouseenter + focusin não encurtam o prazo; o prazo real acompanha a interface
+  ---
+  duration_ms: 32.45221
+  type: 'test'
+  ...
+# Subtest: resposta fora de ordem: desfazer durante softDelete lento não deixa o item apagado
+ok 9 - resposta fora de ordem: desfazer durante softDelete lento não deixa o item apagado
+  ---
+  duration_ms: 35.538519
+  type: 'test'
+  ...
+# Subtest: falha de rede ao excluir: item volta a aparecer e a pessoa é avisada
+ok 10 - falha de rede ao excluir: item volta a aparecer e a pessoa é avisada
+  ---
+  duration_ms: 2.110767
+  type: 'test'
+  ...
+# Subtest: falha de rede ao desfazer: item continua excluído logicamente (recuperável), sem purge, e há aviso
+ok 11 - falha de rede ao desfazer: item continua excluído logicamente (recuperável), sem purge, e há aviso
+  ---
+  duration_ms: 2.859992
+  type: 'test'
+  ...
+# Subtest: falha no purge não perde nem ressuscita dados
+ok 12 - falha no purge não perde nem ressuscita dados
+  ---
+  duration_ms: 17.588652
+  type: 'test'
+  ...
+# Subtest: fechar a página durante o prazo: estado persistido já é consistente (localStorage)
+ok 13 - fechar a página durante o prazo: estado persistido já é consistente (localStorage)
+  ---
+  duration_ms: 1.562466
+  type: 'test'
+  ...
+# Subtest: commitNow (logout, fechar o aviso) conclui sem depender de pagehide
+ok 14 - commitNow (logout, fechar o aviso) conclui sem depender de pagehide
+  ---
+  duration_ms: 3.884698
+  type: 'test'
+  ...
+# Subtest: softDelete lento que falha depois do prazo NÃO é expurgado (revisão \#1)
+ok 15 - softDelete lento que falha depois do prazo NÃO é expurgado (revisão \#1)
+  ---
+  duration_ms: 200.748279
+  type: 'test'
+  ...
+# Subtest: purgeExpired respeita a retenção: outra aba ainda consegue desfazer (revisão \#2)
+ok 16 - purgeExpired respeita a retenção: outra aba ainda consegue desfazer (revisão \#2)
+  ---
+  duration_ms: 0.869191
+  type: 'test'
+  ...
+# Subtest: undo devolve false se o restore não encontrou nada (item já expurgado)
+ok 17 - undo devolve false se o restore não encontrou nada (item já expurgado)
+  ---
+  duration_ms: 0.331741
+  type: 'test'
+  ...
+# Subtest: sem autorização explícita, fechar lote jamais expurga
+ok 18 - sem autorização explícita, fechar lote jamais expurga
+  ---
+  duration_ms: 18.052331
+  type: 'test'
+  ...
+# Subtest: restore parcial numérico nunca informa sucesso
+ok 19 - restore parcial numérico nunca informa sucesso
+  ---
+  duration_ms: 0.396487
+  type: 'test'
+  ...
+# Subtest: exclusão parcial por ID restaura somente itens confirmados
+ok 20 - exclusão parcial por ID restaura somente itens confirmados
+  ---
+  duration_ms: 0.266903
+  type: 'test'
+  ...
+# Subtest: falha de rede após commit não autoriza expurgo
+ok 21 - falha de rede após commit não autoriza expurgo
+  ---
+  duration_ms: 6.584889
+  type: 'test'
+  ...
+# Subtest: operação antiga não restaura tombstone de outra aba
+ok 22 - operação antiga não restaura tombstone de outra aba
+  ---
+  duration_ms: 0.672905
+  type: 'test'
+  ...
+# Subtest: lock serializa todos os escritores cooperativos e protege contra armazenamento corrompido
+ok 23 - lock serializa todos os escritores cooperativos e protege contra armazenamento corrompido
+  ---
+  duration_ms: 0.830322
+  type: 'test'
+  ...
+# Subtest: formatos válidos pt-BR
+ok 24 - formatos válidos pt-BR
+  ---
+  duration_ms: 4.134895
+  type: 'test'
+  ...
+# Subtest: ambíguos e inválidos são rejeitados com código e mensagem
+ok 25 - ambíguos e inválidos são rejeitados com código e mensagem
+  ---
+  duration_ms: 0.669719
+  type: 'test'
+  ...
+# Subtest: zero e negativos dependem de opção explícita
+ok 26 - zero e negativos dependem de opção explícita
+  ---
+  duration_ms: 0.380403
+  type: 'test'
+  ...
+# Subtest: limites
+ok 27 - limites
+  ---
+  duration_ms: 0.333173
+  type: 'test'
+  ...
+# Subtest: en-US
+ok 28 - en-US
+  ---
+  duration_ms: 0.828609
+  type: 'test'
+  ...
+# Subtest: ida e volta: formatMoney -> parseMoney
+ok 29 - ida e volta: formatMoney -> parseMoney
+  ---
+  duration_ms: 20.755597
+  type: 'test'
+  ...
+# Subtest: soma inteira sem erro de ponto flutuante
+ok 30 - soma inteira sem erro de ponto flutuante
+  ---
+  duration_ms: 0.381565
+  type: 'test'
+  ...
+# Subtest: propriedade: todo inteiro formatado volta igual (amostra determinística)
+ok 31 - propriedade: todo inteiro formatado volta igual (amostra determinística)
+  ---
+  duration_ms: 178.693138
+  type: 'test'
+  ...
+# Subtest: símbolo R$ só uma vez e antes do número
+ok 32 - símbolo R$ só uma vez e antes do número
+  ---
+  duration_ms: 0.691072
+  type: 'test'
+  ...
+# Subtest: maxCents precisa ser inteiro seguro
+ok 33 - maxCents precisa ser inteiro seguro
+  ---
+  duration_ms: 0.572202
+  type: 'test'
+  ...
+# Subtest: espaços internos e decimais incompletos nunca viram dinheiro
+ok 34 - espaços internos e decimais incompletos nunca viram dinheiro
+  ---
+  duration_ms: 0.358841
+  type: 'test'
+  ...
+# Subtest: limite seguro exato, incluindo dígitos que arredondavam na formatação
+ok 35 - limite seguro exato, incluindo dígitos que arredondavam na formatação
+  ---
+  duration_ms: 2.143231
+  type: 'test'
+  ...
+1..35
+# tests 35
+# suites 0
+# pass 33
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6480.34058

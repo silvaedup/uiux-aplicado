@@ -1,0 +1,7 @@
+Plano: 6 execuções sequenciais, teto estimado/run US$ 1.00, soma dos tetos US$ 6.00, teto acumulado US$ 6.00; custos podem exceder estimativas. Sem juiz automático.
+arquitetura-corretora C r1
+erro-formulario-confuso C r1
+arquitetura-corretora D r1
+erro-formulario-confuso B r1
+erro-formulario-confuso D r1
+arquitetura-corretora B r1

@@ -1,0 +1,30 @@
+{"q": "fila de trabalho dos analistas com prazo vencendo", "relevant": ["dash-operational-queue"]}
+{"q": "tela para a diretoria ver os números do mês", "relevant": ["dash-executive", "dash-kpi-tile"]}
+{"q": "investigar por que a sinistralidade subiu", "relevant": ["dash-analytical"]}
+{"q": "como mostrar um KPI com variação", "relevant": ["dash-kpi-tile"]}
+{"q": "acompanhar se as integrações com as seguradoras estão funcionando", "relevant": ["dash-monitoring"]}
+{"q": "dashboard no celular para vendedor em campo", "relevant": ["dash-mobile"]}
+{"q": "data table with sorting and row selection", "relevant": ["comp-data-table"]}
+{"q": "chips de filtros ativos e limpar filtros", "relevant": ["comp-filter-bar"]}
+{"q": "autocomplete acessível", "relevant": ["comp-search"]}
+{"q": "carregar mais ou páginas numeradas", "relevant": ["comp-pagination"]}
+{"q": "enviar fotos do carro batido pelo celular", "relevant": ["comp-file-upload"]}
+{"q": "status colorido que daltônico não entende", "relevant": ["comp-status-badge"]}
+{"q": "campo de data de nascimento", "relevant": ["comp-date-input"]}
+{"q": "skeleton enquanto carrega", "relevant": ["comp-skeleton"]}
+{"q": "apagar sem medo de errar", "relevant": ["pat-undo-vs-confirm", "comp-confirm-dialog"]}
+{"q": "onde mostrar a mensagem de erro do campo", "relevant": ["pat-inline-validation"]}
+{"q": "selecionar várias apólices e excluir de uma vez", "relevant": ["pat-bulk-actions"]}
+{"q": "primeira vez que a pessoa abre o app e está tudo vazio", "relevant": ["pat-onboarding", "comp-empty-state"]}
+{"q": "hero da landing page sem parecer template", "relevant": ["pat-landing-hero"]}
+{"q": "fonte para pessoas idosas com baixa visão", "relevant": ["type-atkinson"]}
+{"q": "font pairing for documentation site", "relevant": ["type-source", "type-literata"]}
+{"q": "fonte que funcione em árabe e japonês", "relevant": ["type-noto"]}
+{"q": "cores escuras para sala de monitoramento", "relevant": ["pal-operar-escuro"]}
+{"q": "paleta para banco de investimentos", "relevant": ["pal-financeiro-tinta"]}
+{"q": "should we split into microservices with a small team", "relevant": ["arch-modular-monolith", "arch-microservices"]}
+{"q": "publicar evento depois de salvar sem perder mensagem", "relevant": ["arch-outbox"]}
+{"q": "substituir o sistema antigo aos poucos", "relevant": ["arch-strangler"]}
+{"q": "vários clientes no mesmo banco sem vazar dados", "relevant": ["arch-tenancy-pool"]}
+{"q": "cliente exige banco de dados só dele", "relevant": ["arch-tenancy-silo"]}
+{"q": "evitar pagamento duplicado quando a rede cai", "relevant": ["arch-idempotency"]}

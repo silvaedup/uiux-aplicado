@@ -108,3 +108,21 @@ test("maxCents precisa ser inteiro seguro", () => {
   assert.throws(() => parseMoney("1", { maxCents: Infinity }), RangeError);
   assert.throws(() => parseMoney("1", { maxCents: NaN }), RangeError);
 });
+
+test("espaços internos e decimais incompletos nunca viram dinheiro", () => {
+  for (const x of ["1 2", "1\t2", "1\n2", "1\u00a02", "1\u202f2", "1,", "1.", "1. 50", "R $10"]) {
+    assert.equal(parseMoney(x).ok, false, x);
+  }
+  ok(" R$\u202f1.234,56 ", 123456);
+  err("1,", "format");
+  err("12.34", "format", {acceptOtherDecimal:false});
+});
+test("limite seguro exato, incluindo dígitos que arredondavam na formatação", () => {
+  for (const c of [Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER - 1, 9007199254740989, -1]) {
+    assert.equal(parseMoney(formatMoney(c), {maxCents:Number.MAX_SAFE_INTEGER, allowNegative:true}).cents, c);
+    assert.equal(parseMoney(formatMoney(c,{locale:"en-US"}), {locale:"en-US",maxCents:Number.MAX_SAFE_INTEGER,allowNegative:true}).cents,c);
+  }
+  err("90071992547409,92", "max", {maxCents:Number.MAX_SAFE_INTEGER});
+  assert.throws(() => sumCents([1.5,-0.5]), TypeError);
+  assert.throws(() => formatMoney(100,{currency:"JPY"}), RangeError);
+});

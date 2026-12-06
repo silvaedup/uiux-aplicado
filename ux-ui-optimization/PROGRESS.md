@@ -60,3 +60,10 @@ node ../../benchmarks/repro/repro_original_defects.cjs "$PWD/../../original/extr
 4. Refazer ablação sobre a versão entregue (SKILL.md sem ponteiros), n ≥ 3.
 
 Ponto seguro de retomada: commit mais recente do branch; tudo acima está versionado.
+
+## 2026-12-06 — candidata 2.0.3 (auditoria e implementação externa)
+- Preservadas as versões originais, 2.0.0–2.0.2 e os resultados históricos; árvore de desenvolvimento atualizada, snapshot em `versions/2.0.3/`.
+- Corrigidos parser de dinheiro, expurgo padrão, restauração parcial, ownership de operação e controle de concorrência cooperativa; fixture compartilha os mesmos módulos; roteamento/descrição compactos; BM25 deduplicado.
+- 43 pytest + 34 Node + 5 testes de harness aprovados. Duas verificações de navegador bloqueadas por política; nenhuma sessão Claude executada nesta revisão.
+- Novos harness, ablações geradas por mecanismo, hash por execução, plano sequencial e orçamento, protocolo de revisão independente e projeto real em `benchmarks/v203/`.
+- Relatório e limitações em `reports/14-release-2.0.3.md`. Manter como candidata; próximo ponto seguro: preparar VM de teste, revisão humana e piloto conforme protocolo. Histórico Git recebido permanece inalterado; a evolução 2.0.3 está no snapshot, diff e manifestos, não em commit do bundle anterior.

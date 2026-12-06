@@ -1,0 +1,226 @@
+TAP version 13
+# Subtest: detecta cada defeito plantado
+ok 1 - detecta cada defeito plantado # SKIP Chromium bloqueou file:// e HTTP local: ERR_BLOCKED_BY_ADMINISTRATOR
+  ---
+  duration_ms: 0.797695
+  type: 'test'
+  ...
+# Subtest: página de referência não gera falso positivo
+ok 2 - página de referência não gera falso positivo # SKIP Chromium bloqueou file:// e HTTP local: ERR_BLOCKED_BY_ADMINISTRATOR
+  ---
+  duration_ms: 0.138619
+  type: 'test'
+  ...
+# Subtest: erro de uso sai com 2
+ok 3 - erro de uso sai com 2
+  ---
+  duration_ms: 350.97455
+  type: 'test'
+  ...
+# Subtest: exclusões consecutivas removem exatamente os itens clicados (regressão do bug de índice)
+ok 4 - exclusões consecutivas removem exatamente os itens clicados (regressão do bug de índice)
+  ---
+  duration_ms: 26.512861
+  type: 'test'
+  ...
+# Subtest: desfazer restaura o lote inteiro de exclusões consecutivas
+ok 5 - desfazer restaura o lote inteiro de exclusões consecutivas
+  ---
+  duration_ms: 17.284577
+  type: 'test'
+  ...
+# Subtest: exclusão simultânea de vários ids e ids duplicados é idempotente
+ok 6 - exclusão simultânea de vários ids e ids duplicados é idempotente
+  ---
+  duration_ms: 1.805054
+  type: 'test'
+  ...
+# Subtest: desfazer duas vezes ou depois do prazo não faz nada (idempotente)
+ok 7 - desfazer duas vezes ou depois do prazo não faz nada (idempotente)
+  ---
+  duration_ms: 16.703531
+  type: 'test'
+  ...
+# Subtest: pausa idempotente: mouseenter + focusin não encurtam o prazo; o prazo real acompanha a interface
+ok 8 - pausa idempotente: mouseenter + focusin não encurtam o prazo; o prazo real acompanha a interface
+  ---
+  duration_ms: 35.960304
+  type: 'test'
+  ...
+# Subtest: resposta fora de ordem: desfazer durante softDelete lento não deixa o item apagado
+ok 9 - resposta fora de ordem: desfazer durante softDelete lento não deixa o item apagado
+  ---
+  duration_ms: 34.092611
+  type: 'test'
+  ...
+# Subtest: falha de rede ao excluir: item volta a aparecer e a pessoa é avisada
+ok 10 - falha de rede ao excluir: item volta a aparecer e a pessoa é avisada
+  ---
+  duration_ms: 2.102993
+  type: 'test'
+  ...
+# Subtest: falha de rede ao desfazer: item continua excluído logicamente (recuperável), sem purge, e há aviso
+ok 11 - falha de rede ao desfazer: item continua excluído logicamente (recuperável), sem purge, e há aviso
+  ---
+  duration_ms: 3.241493
+  type: 'test'
+  ...
+# Subtest: falha no purge não perde nem ressuscita dados
+ok 12 - falha no purge não perde nem ressuscita dados
+  ---
+  duration_ms: 15.177553
+  type: 'test'
+  ...
+# Subtest: fechar a página durante o prazo: estado persistido já é consistente (localStorage)
+ok 13 - fechar a página durante o prazo: estado persistido já é consistente (localStorage)
+  ---
+  duration_ms: 1.346643
+  type: 'test'
+  ...
+# Subtest: commitNow (logout, fechar o aviso) conclui sem depender de pagehide
+ok 14 - commitNow (logout, fechar o aviso) conclui sem depender de pagehide
+  ---
+  duration_ms: 4.220209
+  type: 'test'
+  ...
+# Subtest: softDelete lento que falha depois do prazo NÃO é expurgado (revisão \#1)
+ok 15 - softDelete lento que falha depois do prazo NÃO é expurgado (revisão \#1)
+  ---
+  duration_ms: 204.124104
+  type: 'test'
+  ...
+# Subtest: purgeExpired respeita a retenção: outra aba ainda consegue desfazer (revisão \#2)
+ok 16 - purgeExpired respeita a retenção: outra aba ainda consegue desfazer (revisão \#2)
+  ---
+  duration_ms: 0.765655
+  type: 'test'
+  ...
+# Subtest: undo devolve false se o restore não encontrou nada (item já expurgado)
+ok 17 - undo devolve false se o restore não encontrou nada (item já expurgado)
+  ---
+  duration_ms: 0.369037
+  type: 'test'
+  ...
+# Subtest: sem autorização explícita, fechar lote jamais expurga
+ok 18 - sem autorização explícita, fechar lote jamais expurga
+  ---
+  duration_ms: 15.19256
+  type: 'test'
+  ...
+# Subtest: restore parcial numérico nunca informa sucesso
+ok 19 - restore parcial numérico nunca informa sucesso
+  ---
+  duration_ms: 0.422587
+  type: 'test'
+  ...
+# Subtest: exclusão parcial por ID restaura somente itens confirmados
+ok 20 - exclusão parcial por ID restaura somente itens confirmados
+  ---
+  duration_ms: 0.487255
+  type: 'test'
+  ...
+# Subtest: falha de rede após commit não autoriza expurgo
+ok 21 - falha de rede após commit não autoriza expurgo
+  ---
+  duration_ms: 7.390224
+  type: 'test'
+  ...
+# Subtest: operação antiga não restaura tombstone de outra aba
+ok 22 - operação antiga não restaura tombstone de outra aba
+  ---
+  duration_ms: 0.65612
+  type: 'test'
+  ...
+# Subtest: lock serializa todos os escritores cooperativos e protege contra armazenamento corrompido
+ok 23 - lock serializa todos os escritores cooperativos e protege contra armazenamento corrompido
+  ---
+  duration_ms: 1.092429
+  type: 'test'
+  ...
+# Subtest: mutação não grava IDs duplicados
+ok 24 - mutação não grava IDs duplicados
+  ---
+  duration_ms: 0.325381
+  type: 'test'
+  ...
+# Subtest: formatos válidos pt-BR
+ok 25 - formatos válidos pt-BR
+  ---
+  duration_ms: 5.941528
+  type: 'test'
+  ...
+# Subtest: ambíguos e inválidos são rejeitados com código e mensagem
+ok 26 - ambíguos e inválidos são rejeitados com código e mensagem
+  ---
+  duration_ms: 0.682691
+  type: 'test'
+  ...
+# Subtest: zero e negativos dependem de opção explícita
+ok 27 - zero e negativos dependem de opção explícita
+  ---
+  duration_ms: 0.57623
+  type: 'test'
+  ...
+# Subtest: limites
+ok 28 - limites
+  ---
+  duration_ms: 0.289908
+  type: 'test'
+  ...
+# Subtest: en-US
+ok 29 - en-US
+  ---
+  duration_ms: 0.690653
+  type: 'test'
+  ...
+# Subtest: ida e volta: formatMoney -> parseMoney
+ok 30 - ida e volta: formatMoney -> parseMoney
+  ---
+  duration_ms: 20.664979
+  type: 'test'
+  ...
+# Subtest: soma inteira sem erro de ponto flutuante
+ok 31 - soma inteira sem erro de ponto flutuante
+  ---
+  duration_ms: 0.404491
+  type: 'test'
+  ...
+# Subtest: propriedade: todo inteiro formatado volta igual (amostra determinística)
+ok 32 - propriedade: todo inteiro formatado volta igual (amostra determinística)
+  ---
+  duration_ms: 219.799002
+  type: 'test'
+  ...
+# Subtest: símbolo R$ só uma vez e antes do número
+ok 33 - símbolo R$ só uma vez e antes do número
+  ---
+  duration_ms: 0.883944
+  type: 'test'
+  ...
+# Subtest: maxCents precisa ser inteiro seguro
+ok 34 - maxCents precisa ser inteiro seguro
+  ---
+  duration_ms: 0.816523
+  type: 'test'
+  ...
+# Subtest: espaços internos e decimais incompletos nunca viram dinheiro
+ok 35 - espaços internos e decimais incompletos nunca viram dinheiro
+  ---
+  duration_ms: 0.388286
+  type: 'test'
+  ...
+# Subtest: limite seguro exato, incluindo dígitos que arredondavam na formatação
+ok 36 - limite seguro exato, incluindo dígitos que arredondavam na formatação
+  ---
+  duration_ms: 1.724904
+  type: 'test'
+  ...
+1..36
+# tests 36
+# suites 0
+# pass 34
+# fail 0
+# cancelled 0
+# skipped 2
+# todo 0
+# duration_ms 6447.161042

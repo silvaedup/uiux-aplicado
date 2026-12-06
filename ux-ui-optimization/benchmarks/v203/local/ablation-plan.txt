@@ -1,0 +1,19 @@
+Plano: 18 execuções sequenciais, teto estimado/run US$ 1.00, soma dos tetos US$ 18.00, teto acumulado US$ 18.00; custos podem exceder estimativas. Sem juiz automático.
+arquitetura-corretora R r3
+arquitetura-corretora T r3
+arquitetura-corretora K r2
+arquitetura-corretora T r2
+arquitetura-corretora P r3
+arquitetura-corretora P r2
+arquitetura-corretora T r1
+arquitetura-corretora V r1
+arquitetura-corretora V r2
+arquitetura-corretora K r3
+arquitetura-corretora R r2
+arquitetura-corretora V r3
+arquitetura-corretora D r1
+arquitetura-corretora R r1
+arquitetura-corretora K r1
+arquitetura-corretora P r1
+arquitetura-corretora D r2
+arquitetura-corretora D r3

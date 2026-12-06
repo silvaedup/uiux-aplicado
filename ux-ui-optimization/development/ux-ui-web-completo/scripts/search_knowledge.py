@@ -37,12 +37,12 @@ SYNONYMS = {
     "formulario": ["form"], "form": ["formulario"], "erro": ["error", "validacao"], "error": ["erro"],
     "exclusao": ["excluir", "delete", "apagar"], "excluir": ["exclusao"], "delete": ["exclusao"], "apagar": ["exclusao"],
     "desfazer": ["undo"], "undo": ["desfazer"], "cor": ["cores", "paleta"], "cores": ["paleta"], "paleta": ["cores"],
-    "fonte": ["tipografia"], "fontes": ["tipografia"], "tipografia": ["fonte"], "font": ["tipografia"],
+    "fonte": ["tipografia"], "fontes": ["tipografia"], "tipografia": ["fonte"],
     "modal": ["dialogo"], "dialogo": ["modal"], "carregando": ["loading", "skeleton"], "loading": ["carregando"],
-    "vazio": ["empty"], "empty": ["vazio"], "multitenant": ["multi-tenant", "tenant"], "tenant": ["multi-tenant"],
+    "vazio": ["empty"], "empty": ["vazio"], "multitenant": ["multi-tenant", "tenant"],
     "legado": ["legacy", "migracao"], "microservicos": ["microsservicos"], "escuro": ["dark"], "dark": ["escuro"],
     "seguradora": ["seguros"], "corretora": ["seguros"], "sinistro": ["sinistros"], "landing": ["persuadir"],
-    "upload": ["arquivo"], "date": ["data"],
+    "date": ["data"],
     # vocabulário bilíngue genérico de interface e arquitetura (en -> pt)
     "microservice": ["microsservico"], "monolith": ["monolito"], "team": ["equipe"], "small": ["pequena"],
     "font": ["fonte", "tipografia"], "typeface": ["fonte", "tipografia"], "pairing": ["tipografia"],
@@ -53,9 +53,9 @@ SYNONYMS = {
     "legacy": ["legado"], "migration": ["migracao"], "event": ["evento"], "queue": ["fila"], "cache": ["cache"],
     "report": ["relatorio"], "shortcut": ["atalho"], "keyboard": ["teclado"], "step": ["etapa"], "wizard": ["etapa"],
     "pricing": ["preco"], "notification": ["notificacao"], "settings": ["configuracao"], "upload": ["arquivo"],
-    "tenant": ["multi-tenant", "cliente"], "isolation": ["isolamento"], "split": ["separar", "extrair"],
+    "tenant": ["multi-tenant", "isolamento"], "isolation": ["isolamento"], "split": ["separar", "extrair"],
     # pt coloquial -> termo técnico da base
-    "cliente": ["tenant"], "vazar": ["vazamento", "isolamento"], "atrasado": ["atrasados", "prazo", "sla"],
+    "vazar": ["vazamento", "isolamento"], "atrasado": ["atrasados", "prazo", "sla"],
     "passo": ["etapa"], "lote": ["massa"], "varios": ["lote"], "terceiro": ["terceiros", "integracao"],
 }
 
@@ -130,13 +130,16 @@ def doc_terms(d: dict, use_stem=True) -> Counter:
 
 
 def expand(q_tokens: list[str], use_syn=True) -> list[tuple[str, float]]:
-    out = [(t, 1.0) for t in q_tokens]
+    out = dict.fromkeys(q_tokens, 1.0)
     if use_syn:
+        normalized = {}
+        for key, values in SYNONYMS.items():
+            for token in tokens(key):
+                normalized.setdefault(token, set()).update(t for value in values for t in tokens(value))
         for t in q_tokens:
-            for s in SYNONYMS.get(t, []):
-                for st in tokens(s):
-                    out.append((st, 0.5))
-    return out
+            for st in sorted(normalized.get(t, ())):
+                out.setdefault(st, 0.5)
+    return list(out.items())
 
 
 def search(query, docs, category=None, limit=5, mode="bm25"):
@@ -186,6 +189,7 @@ def main(argv=None) -> int:
     ap.add_argument("query", nargs="?")
     ap.add_argument("--category")
     ap.add_argument("--limit", type=int, default=5)
+    ap.add_argument("--min-score", type=float, default=0, help="corte opcional de relevância, não probabilidade calibrada")
     ap.add_argument("--full", action="store_true")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--list", action="store_true")
@@ -209,6 +213,10 @@ def main(argv=None) -> int:
         print(f"ERRO: categoria desconhecida {a.category!r}. Use: {', '.join(sorted(cats))}", file=sys.stderr)
         return 2
     res = search(a.query, docs, a.category, max(1, min(a.limit, 20)), a.mode)
+    if a.min_score < 0 or not math.isfinite(a.min_score):
+        print("ERRO: min-score inválido", file=sys.stderr)
+        return 2
+    res = [(s, d) for s, d in res if s >= a.min_score]
     if a.json:
         print(json.dumps([{"score": s, **(d if a.full else {"id": d["id"], "category": d["category"], "title": d["title"]})} for s, d in res],
                          ensure_ascii=False, indent=1))

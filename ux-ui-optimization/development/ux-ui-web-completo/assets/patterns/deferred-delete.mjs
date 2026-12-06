@@ -1,167 +1,154 @@
-// deferred-delete.mjs — exclusão com "Desfazer" sem perda de dados.
-// Sem dependências. Testado em tests/deferred-delete.test.mjs.
-//
-// PRINCÍPIOS (ver references/usability/destructive-actions.md)
-// 1. Identidade estável: tudo é por `id`, nunca por posição no array.
-// 2. A exclusão é LÓGICA e PERSISTIDA na hora (tombstone / soft delete no servidor).
-//    Fechar a aba, travar o navegador ou perder a rede não perde nem "ressuscita" nada:
-//    o estado salvo já diz "excluído, ainda recuperável". Não dependemos de
-//    pagehide/beforeunload/fetch keepalive para concluir nada.
-// 3. Um único relógio: o prazo de "Desfazer" pertence ao controlador. A interface
-//    pausa e retoma ESTE prazo; pausar o aviso nunca deixa a remoção definitiva
-//    acontecer antes do que a pessoa vê. pause() é idempotente.
-// 4. Lotes: exclusões feitas enquanto o aviso está aberto entram no mesmo lote;
-//    "Desfazer" restaura o lote inteiro. Restaurar é idempotente.
-// 5. A remoção definitiva (purge) é separada e pode nem existir na interface
-//    (o servidor pode reter na lixeira por N dias).
-//
-// ADAPTADOR (store) — você implementa conforme o armazenamento:
-//   softDelete(ids)  -> Promise|void   marca como excluído (ex.: deletedAt = agora)
-//   restore(ids)     -> Promise|void|number  desmarca; se devolver número, 0 = nada restaurado (undo falha)
-//   purge(ids)       -> Promise|void   remove definitivamente (opcional; servidor pode reter).
-//                       Só é chamado com ids cujo softDelete foi CONFIRMADO; o adaptador deve, além
-//                       disso, só remover o que estiver marcado como excluído.
-// Erros do adaptador são repassados a onError e o estado visual é revertido.
-
+// Exclusão lógica com desfazer. Adaptador atômico ou resultado por ID.
+// void = sucesso integral (somente adaptador com contrato atômico); número = contagem integral;
+// { confirmedIds: [...] } = confirmação por item. Erro/contagem parcial exige reconciliação.
+// O servidor deve validar operationId/versão, permissão, tenant e idempotência.
+// Expurgo não é acionado pelo relógio por padrão; retenção é política separada.
 export function createDeferredDelete({
-  store,
-  windowMs = 6000,
-  onChange = () => {},       // (estado) => re-render: { pendingIds:Set, batch:{id,ids,remainingMs,paused}|null }
-  onError = () => {},        // (erro, {op, ids})
-  clock = { now: () => Date.now(), setTimeout: (f, ms) => setTimeout(f, ms), clearTimeout: (t) => clearTimeout(t) },
+  store, windowMs = 6000, allowImmediatePurge = false,
+  onChange = () => {}, onError = () => {},
+  clock = { now: () => Date.now(), setTimeout: (f, ms) => setTimeout(f, ms), clearTimeout: t => clearTimeout(t) },
+  newOperationId = () => globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`,
 }) {
-  let seq = 0;
-  let batch = null;          // lote aberto (com aviso visível)
-  // Operações do adaptador são SERIALIZADAS: "Desfazer" clicado enquanto o softDelete
-  // ainda está em voo só envia restore depois que ele termina (evita chegada fora de ordem).
-  let queue = Promise.resolve();
-  const enqueue = (fn) => { const p = queue.then(fn); queue = p.catch(() => {}); return p; };
-  const pending = new Set(); // ids escondidos aguardando prazo ou operação em curso
-  const persisted = new Set(); // ids cujo softDelete foi confirmado (únicos que podem ser expurgados)
-
-  const snapshot = () => ({
-    pendingIds: new Set(pending),
-    batch: batch && { id: batch.id, ids: [...batch.ids], remainingMs: remaining(), paused: batch.paused },
-  });
+  if (!Number.isFinite(windowMs) || windowMs <= 0) throw new RangeError("windowMs inválido");
+  let seq = 0, batch = null, queue = Promise.resolve();
+  const pending = new Set();
+  const enqueue = fn => { const p = queue.then(fn); queue = p.catch(() => {}); return p; };
+  const remaining = () => !batch ? 0 : batch.paused ? batch.remainingMs : Math.max(0, batch.deadline - clock.now());
+  const snapshot = () => ({ pendingIds: new Set(pending), batch: batch && {
+    id: batch.id, ids: [...batch.ids], remainingMs: remaining(), paused: batch.paused,
+  }});
   const emit = () => onChange(snapshot());
-
-  function remaining() {
-    if (!batch) return 0;
-    if (batch.paused) return batch.remainingMs;
-    return Math.max(0, batch.deadline - clock.now());
+  const error = (e, op, ids, confirmedIds = []) => onError(e, {op, ids, confirmedIds, requiresReconcile: true});
+  const context = b => ({operationId: b.operationId});
+  function confirmed(result, ids) {
+    if (result === undefined || result === ids.length) return [...ids];
+    if (result && Array.isArray(result.confirmedIds)) {
+      const got = result.confirmedIds;
+      if (new Set(got).size !== got.length || got.some(id => !ids.includes(id))) throw new Error("confirmação por ID inválida");
+      return got;
+    }
+    throw new Error("confirmação parcial ou desconhecida; reconcilie no armazenamento");
   }
-  function arm() {
-    clock.clearTimeout(batch.timer);
-    batch.timer = clock.setTimeout(() => closeBatch(batch.id), Math.max(0, batch.deadline - clock.now()));
+  function arm(b) {
+    clock.clearTimeout(b.timer);
+    const generation = ++b.generation;
+    b.timer = clock.setTimeout(() => {
+      if (batch === b && !b.paused && generation === b.generation) void closeBatch(b.id);
+    }, Math.max(0, b.deadline - clock.now()));
   }
-
+  function detach(b) {
+    clock.clearTimeout(b.timer); ++b.generation;
+    if (batch === b) batch = null;
+    emit();
+  }
+  function release(b) { for (const id of b.ids) pending.delete(id); b.confirmed.clear(); emit(); }
   async function closeBatch(batchId) {
-    if (!batch || batch.id !== batchId) return;
-    const ids = [...batch.ids];
-    clock.clearTimeout(batch.timer);
-    batch = null;
-    ids.forEach((id) => pending.delete(id));
-    emit();
-    if (store.purge) {
-      // A fila é serial: quando esta função roda, todo softDelete anterior já terminou.
-      // Expurga só o que foi confirmado (revisão adversarial #1: softDelete lento que falha
-      // depois do prazo não pode virar exclusão definitiva).
-      let ok = [];
+    const b = batch;
+    if (!b || b.id !== batchId) return;
+    detach(b);
+    // Mesmo após vencer o prazo, mantenha IDs reservados até as operações em voo terminarem.
+    return enqueue(async () => {
+      const ids = [...b.confirmed];
       try {
-        await enqueue(() => {
-          ok = ids.filter((id) => persisted.has(id));
-          return ok.length ? store.purge(ok) : undefined;
-        });
-        ok.forEach((id) => persisted.delete(id));
-      } catch (e) { onError(e, { op: "purge", ids: ok }); } // continua excluído logicamente: nada se perde
-    }
+        // Somente adaptador explicitamente autorizado, com versão/operationId e purga atômica.
+        if (allowImmediatePurge && store.purge && ids.length && !b.uncertain) await store.purge(ids, context(b));
+      } catch (e) { error(e, "purge", ids); }
+      finally { release(b); }
+    });
   }
-
   async function remove(ids) {
-    ids = [...new Set(ids)].filter((id) => !pending.has(id)); // duplo clique / repetição: idempotente
+    ids = [...new Set(ids)].filter(id => !pending.has(id));
     if (!ids.length) return batch && batch.id;
-    ids.forEach((id) => pending.add(id));
-    if (batch) {
-      ids.forEach((id) => batch.ids.add(id));
-      // novo item no lote: o prazo recomeça para o lote todo (a pessoa acabou de agir)
-      batch.deadline = clock.now() + windowMs; batch.remainingMs = windowMs;
-      if (!batch.paused) arm();
-    } else {
-      batch = { id: ++seq, ids: new Set(ids), deadline: clock.now() + windowMs, remainingMs: windowMs, paused: false, timer: null };
-      arm();
-    }
-    const batchId = batch.id;
-    emit();
-    try {
-      await enqueue(() => store.softDelete(ids));
-      ids.forEach((id) => persisted.add(id));
-    } catch (e) {
-      // falhou ao persistir: o item volta a aparecer e a pessoa é avisada
-      ids.forEach((id) => { pending.delete(id); batch && batch.ids.delete(id); });
-      if (batch && batch.ids.size === 0) { clock.clearTimeout(batch.timer); batch = null; }
-      emit();
-      onError(e, { op: "softDelete", ids });
-    }
-    return batchId;
+    if (batch && !batch.paused && remaining() === 0) void closeBatch(batch.id);
+    if (!batch) batch = {id: ++seq, operationId: newOperationId(), ids: new Set(), confirmed: new Set(), uncertain: false,
+      deadline: 0, remainingMs: windowMs, paused: false, timer: null, generation: 0};
+    const b = batch;
+    for (const id of ids) { pending.add(id); b.ids.add(id); }
+    b.deadline = clock.now() + windowMs; b.remainingMs = windowMs;
+    if (!b.paused) arm(b);
+    // Enfileire antes de notificar observadores: undo síncrono também respeita a ordem.
+    const task = enqueue(async () => {
+      let got = [];
+      try {
+        got = confirmed(await store.softDelete(ids, context(b)), ids);
+        for (const id of got) b.confirmed.add(id);
+        if (got.length !== ids.length) throw new Error("exclusão parcial");
+      } catch (e) {
+        b.uncertain = true;
+        // Não restaure/expurgue IDs sem confirmação. Consulte o estado real (pode ter aplicado antes da falha de rede).
+        for (const id of ids) if (!b.confirmed.has(id)) { b.ids.delete(id); pending.delete(id); }
+        if (batch === b && b.ids.size === 0) detach(b);
+        emit(); error(e, "softDelete", ids, got);
+      }
+    });
+    emit(); await task; return b.id;
   }
-
   async function undo(batchId = batch && batch.id) {
-    if (!batch || batch.id !== batchId) return false; // já fechado: idempotente
-    const ids = [...batch.ids];
-    clock.clearTimeout(batch.timer);
-    batch = null;
-    try {
-      const n = await enqueue(() => store.restore(ids));
-      if (typeof n === "number" && n === 0) throw new Error("nada foi restaurado (item já removido definitivamente?)");
-      ids.forEach((id) => { pending.delete(id); persisted.delete(id); });
-      emit();
-      return true;
-    } catch (e) {
-      // não conseguiu restaurar: continua excluído (logicamente) e a pessoa é avisada
-      ids.forEach((id) => pending.delete(id));
-      emit();
-      onError(e, { op: "restore", ids });
-      return false;
-    }
+    const b = batch;
+    if (!b || b.id !== batchId) return false;
+    if (!b.paused && remaining() === 0) { await closeBatch(b.id); return false; }
+    // Enfileire antes de emitir; o conjunto de confirmações só é lido após softDelete.
+    const task = enqueue(async () => {
+      const ids = [...b.confirmed]; let got = [];
+      try {
+        if (!ids.length) throw new Error("nenhuma exclusão confirmada para restaurar");
+        got = confirmed(await store.restore(ids, context(b)), ids);
+        if (got.length !== ids.length || b.uncertain) throw new Error("restauração parcial ou exclusão não confirmada");
+        return true;
+      } catch (e) { error(e, "restore", ids, got); return false; }
+      finally { release(b); }
+    });
+    detach(b); return task;
   }
-
   function pause() {
-    if (!batch || batch.paused) return; // idempotente: mouseenter + focusin não descontam duas vezes
-    batch.remainingMs = remaining();
-    batch.paused = true;
-    clock.clearTimeout(batch.timer);
-    emit();
+    if (!batch || batch.paused) return;
+    batch.remainingMs = remaining(); batch.paused = true; ++batch.generation;
+    clock.clearTimeout(batch.timer); emit();
   }
   function resume({ minMs = 1000 } = {}) {
     if (!batch || !batch.paused) return;
-    batch.paused = false;
-    batch.deadline = clock.now() + Math.max(batch.remainingMs, minMs);
-    arm();
-    emit();
+    batch.paused = false; batch.deadline = clock.now() + Math.max(batch.remainingMs, minMs); arm(batch); emit();
   }
-  // Fecha o lote agora (ex.: pessoa fechou o aviso, logout). Não depende do evento de saída da página.
-  function commitNow() { if (batch) return closeBatch(batch.id); }
-
-  return { remove, undo, pause, resume, commitNow, state: snapshot, isPending: (id) => pending.has(id) };
+  return {remove, undo, pause, resume, commitNow: () => batch ? closeBatch(batch.id) : undefined,
+    state: snapshot, isPending: id => pending.has(id)};
 }
 
-// Adaptador para localStorage com tombstones. A lista visível filtra deletedAt.
-// purgeExpired() (ex.: na carga da página) remove só lápides mais antigas que retentionMs.
-// Remover todas apagaria o que outra aba aberta ainda pode desfazer (revisão adversarial #2).
-export function localStorageStore(key, { storage = globalThis.localStorage, now = () => Date.now(), retentionMs = 7 * 24 * 3600 * 1000 } = {}) {
-  const read = () => JSON.parse(storage.getItem(key) || "[]");
-  const write = (items) => storage.setItem(key, JSON.stringify(items));
-  const mark = (ids, value) => {
-    let n = 0;
-    write(read().map((it) => (ids.includes(it.id) && (value == null ? it.deletedAt != null : true) ? (n++, { ...it, deletedAt: value }) : it)));
-    return n; // quantos registros foram afetados
+// Adaptador demonstrativo. Todo escritor deve usar o MESMO lock, inclusive criação/edição/migração.
+// Navegadores sem Web Locks: falha fechada, a menos que o chamador garanta um único escritor.
+// Para produção multiusuário: transações/versionamento do servidor ou IndexedDB transacional.
+export function localStorageStore(key, { storage = globalThis.localStorage, now = () => Date.now(),
+  retentionMs = 7 * 864e5, locks = globalThis.navigator?.locks, singleWriter = false } = {}) {
+  if (!Number.isFinite(retentionMs) || retentionMs <= 0) throw new RangeError("retenção inválida");
+  const validate = rows => {
+    if (!Array.isArray(rows) || rows.some(x => !x || x.id == null) || new Set(rows.map(x => x.id)).size !== rows.length)
+      throw new Error("armazenamento inválido; não sobrescrever");
+    return rows;
   };
-  return {
-    all: read,
-    visible: () => read().filter((it) => it.deletedAt == null),
-    softDelete: (ids) => mark(ids, now()),
-    restore: (ids) => mark(ids, null),
-    purge: (ids) => write(read().filter((it) => !(ids.includes(it.id) && it.deletedAt != null))),
-    purgeExpired: () => write(read().filter((it) => it.deletedAt == null || it.deletedAt > now() - retentionMs)),
+  const read = () => validate(JSON.parse(storage.getItem(key) ?? "[]"));
+  const mutate = fn => {
+    const run = () => { const [rows, result] = fn(read()); storage.setItem(key, JSON.stringify(validate(rows))); return result; };
+    if (locks?.request) return locks.request(`ux-ui-storage:${key}`, run);
+    if (singleWriter) return run();
+    throw new Error("Web Locks indisponível: utilize transação ou garanta escritor único");
+  };
+  const mark = (ids, value, operationId) => mutate(rows => {
+    if (!operationId) throw new Error("operationId obrigatório");
+    const confirmedIds = [];
+    const next = rows.map(it => {
+      if (!ids.includes(it.id)) return it;
+      if (value !== null && it.deletedAt == null) { confirmedIds.push(it.id); return {...it, deletedAt: value, deleteOperationId: operationId}; }
+      if (value !== null && it.deletedAt != null && it.deleteOperationId === operationId) confirmedIds.push(it.id);
+      if (value === null && it.deletedAt != null && it.deleteOperationId === operationId) {
+        confirmedIds.push(it.id); return {...it, deletedAt: null, deleteOperationId: null};
+      }
+      return it;
+    });
+    return [next, {confirmedIds}];
+  });
+  return { all: read, visible: () => read().filter(it => it.deletedAt == null), mutate,
+    softDelete: (ids, {operationId} = {}) => mark(ids, now(), operationId),
+    restore: (ids, {operationId} = {}) => mark(ids, null, operationId),
+    // Sem purge imediato. Expurgo explícito, fora do aviso, somente após política de retenção e autorização.
+    purgeExpired: () => mutate(rows => [rows.filter(it => it.deletedAt == null || it.deletedAt > now() - retentionMs), undefined]),
   };
 }
