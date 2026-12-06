@@ -1,0 +1,4 @@
+repo: https://github.com/wondelai/skills.git
+commit: 436074a61568d7805e94607bdedec4a73784a6da
+path: ux-heuristics
+obtido: git clone + checkout em 2026-12-04 (upstream/clone.sh)

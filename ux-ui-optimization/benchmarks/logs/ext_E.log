@@ -1,0 +1,15 @@
+3 execuções planejadas; teto por execução US$ 4.0; teto total US$ 12.0
+design-tela-nova__E1__r1__20261204T145902: exit=0 turns=11 cost=0.4666624 tools=9 skill=False reads=0 wall=100.2s
+design-tela-nova__E1__r2__20261204T150042: exit=0 turns=16 cost=0.5873854000000001 tools=12 skill=True reads=0 wall=127.3s
+design-tela-nova__E1__r3__20261204T150249: exit=1 turns=5 cost=0.23387239999999998 tools=3 skill=True reads=0 wall=55.1s
+gasto total desta chamada: US$ 1.29
+3 execuções planejadas; teto por execução US$ 4.0; teto total US$ 12.0
+arquitetura-corretora__E2__r1__20261204T150345: exit=1 turns=1 cost=0 tools=0 skill=False reads=0 wall=2.0s
+arquitetura-corretora__E2__r2__20261204T150347: exit=1 turns=1 cost=0 tools=0 skill=False reads=0 wall=1.7s
+arquitetura-corretora__E2__r3__20261204T150348: exit=1 turns=1 cost=0 tools=0 skill=False reads=0 wall=1.7s
+gasto total desta chamada: US$ 0.00
+3 execuções planejadas; teto por execução US$ 4.0; teto total US$ 12.0
+melhora-ux-geral__E3__r1__20261204T150350: exit=1 turns=1 cost=0 tools=0 skill=False reads=0 wall=1.6s
+melhora-ux-geral__E3__r2__20261204T150352: exit=1 turns=1 cost=0 tools=0 skill=False reads=0 wall=1.6s
+melhora-ux-geral__E3__r3__20261204T150353: exit=1 turns=1 cost=0 tools=0 skill=False reads=0 wall=1.7s
+gasto total desta chamada: US$ 0.00

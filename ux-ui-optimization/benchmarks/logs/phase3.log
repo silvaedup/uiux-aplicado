@@ -1,0 +1,83 @@
+act__neg-01__B__r2: invoked=False expected=False refs=[] hits=0/0 cost=0.083129
+act__pos-08__B__r2: invoked=True expected=True refs=['stacks'] hits=0/1 cost=0.184458
+act__neg-04__C__r1: invoked=False expected=False refs=[] hits=0/0 cost=0.0620368
+act__neg-02__B__r2: invoked=False expected=False refs=[] hits=0/0 cost=0.09710479999999999
+act__pos-08__B__r1: invoked=True expected=True refs=['stacks'] hits=0/1 cost=0.1680934
+act__pos-07__B__r2: invoked=False expected=True refs=[] hits=0/1 cost=0.10007760000000002
+act__pos-05__B__r2: invoked=True expected=True refs=['arquitetura'] hits=0/1 cost=0.1962366
+act__neg-07__C__r1: invoked=False expected=False refs=[] hits=0/0 cost=0.0696368
+act__pos-12__B__r2: invoked=True expected=True refs=['arquitetura'] hits=0/1 cost=0.1580742
+act__pos-11__B__r1: invoked=True expected=True refs=['design'] hits=0/1 cost=0.1959222
+act__neg-03__C__r1: invoked=False expected=False refs=[] hits=0/0 cost=0.0990848
+act__pos-01__C__r1: invoked=True expected=True refs=['forms-states-copy'] hits=1/2 cost=0.18869560000000002
+act__neg-02__C__r2: invoked=False expected=False refs=[] hits=0/0 cost=0.0879454
+act__pos-08__C__r1: invoked=True expected=True refs=['destructive-actions'] hits=1/1 cost=0.17360040000000002
+act__neg-03__C__r2: invoked=False expected=False refs=[] hits=0/0 cost=0.0957846
+act__pos-02__B__r1: invoked=True expected=True refs=['checklist'] hits=0/1 cost=0.1774292
+act__pos-02__C__r1: invoked=True expected=True refs=[] hits=0/1 cost=0.138395
+act__pos-03__B__r1: invoked=True expected=True refs=[] hits=0/1 cost=0.253624
+act__neg-05__C__r1: invoked=False expected=False refs=[] hits=0/0 cost=0.0611728
+act__pos-07__C__r2: invoked=True expected=True refs=['money-and-numbers'] hits=1/1 cost=0.2288468
+act__pos-01__B__r1: invoked=True expected=True refs=['stacks'] hits=0/2 cost=0.1547348
+act__pos-10__B__r2: invoked=True expected=True refs=[] hits=0/1 cost=0.1167908
+act__pos-06__B__r1: invoked=True expected=True refs=['arquitetura'] hits=0/1 cost=0.15472740000000001
+act__neg-08__B__r2: invoked=False expected=False refs=[] hits=0/0 cost=0.0876928
+act__neg-08__C__r1: invoked=False expected=False refs=[] hits=0/0 cost=0.08942560000000001
+act__pos-04__C__r2: invoked=True expected=True refs=['data-heavy-ui', 'money-and-numbers'] hits=1/1 cost=0.1855962
+act__pos-01__C__r2: invoked=True expected=True refs=['api-integration', 'forms-states-copy'] hits=2/2 cost=0.22206000000000004
+act__neg-03__B__r1: invoked=False expected=False refs=[] hits=0/0 cost=0.0932926
+act__pos-11__C__r2: invoked=True expected=True refs=['tailwind', 'tokens-and-components'] hits=1/1 cost=0.24044300000000002
+act__pos-06__B__r2: invoked=True expected=True refs=['arquitetura'] hits=0/1 cost=0.1476618
+act__pos-03__C__r1: invoked=True expected=True refs=['art-direction', 'html-vanilla'] hits=1/1 cost=0.3651542
+act__pos-06__C__r1: invoked=False expected=True refs=[] hits=0/1 cost=0.0783886
+act__pos-10__B__r1: invoked=True expected=True refs=['checklist'] hits=0/1 cost=0.1673556
+act__neg-08__B__r1: invoked=False expected=False refs=[] hits=0/0 cost=0.0768736
+act__neg-07__B__r2: invoked=False expected=False refs=[] hits=0/0 cost=0.0640924
+act__pos-07__B__r1: invoked=False expected=True refs=['checklist'] hits=0/1 cost=0.11026639999999999
+act__neg-05__C__r2: invoked=False expected=False refs=[] hits=0/0 cost=0.0568448
+act__pos-11__B__r2: invoked=True expected=True refs=['design'] hits=0/1 cost=0.2122378
+act__neg-06__C__r2: invoked=False expected=False refs=[] hits=0/0 cost=0.0803368
+act__pos-12__C__r1: invoked=True expected=True refs=['code-analysis', 'workflow'] hits=1/1 cost=0.2190386
+act__neg-01__B__r1: invoked=False expected=False refs=[] hits=0/0 cost=0.0707324
+act__neg-01__C__r2: invoked=False expected=False refs=[] hits=0/0 cost=0.0721244
+act__neg-08__C__r2: invoked=False expected=False refs=[] hits=0/0 cost=0.0891856
+act__pos-10__C__r2: invoked=True expected=True refs=[] hits=0/1 cost=0.1380286
+act__neg-04__C__r2: invoked=False expected=False refs=[] hits=0/0 cost=0.0575864
+act__pos-09__C__r2: invoked=True expected=True refs=[] hits=0/2 cost=0.1762574
+B: recall 22/24 · falsos positivos 0/16 · roteamento 0/28 · custo US$ 4.99
+C: recall 20/24 · falsos positivos 0/16 · roteamento 14/28 · custo US$ 5.64
+ATIVACAO COMPLETA
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+arquitetura-corretora__E2__r11__20261204T224401: exit=0 turns=4 cost=0.16843059999999999 tools=2 skill=True reads=0 wall=22.5s
+gasto total desta chamada: US$ 0.17
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+arquitetura-corretora__E2__r12__20261204T224424: exit=0 turns=4 cost=0.17514839999999998 tools=2 skill=True reads=0 wall=32.2s
+gasto total desta chamada: US$ 0.18
+COMPLETO
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+melhora-ux-geral__E3__r11__20261204T224456: exit=0 turns=4 cost=0.2904998 tools=3 skill=False reads=0 wall=57.8s
+gasto total desta chamada: US$ 0.29
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+melhora-ux-geral__E3__r12__20261204T224554: exit=0 turns=4 cost=0.2853272 tools=3 skill=False reads=0 wall=58.7s
+gasto total desta chamada: US$ 0.29
+COMPLETO
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+arquitetura-corretora__X1__r11__20261204T224653: exit=0 turns=9 cost=0.3367296000000001 tools=7 skill=True reads=4 wall=61.7s
+gasto total desta chamada: US$ 0.34
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+arquitetura-corretora__X2__r11__20261204T224755: exit=0 turns=7 cost=0.2423894 tools=5 skill=True reads=2 wall=45.5s
+gasto total desta chamada: US$ 0.24
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+design-tela-nova__X1__r11__20261204T224841: exit=0 turns=20 cost=0.8829959999999999 tools=16 skill=True reads=5 wall=175.8s
+gasto total desta chamada: US$ 0.88
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+design-tela-nova__X2__r11__20261204T225137: exit=0 turns=38 cost=1.3113124000000003 tools=34 skill=True reads=7 wall=284.8s
+gasto total desta chamada: US$ 1.31
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+melhora-ux-geral__X1__r11__20261204T225622: exit=0 turns=14 cost=0.7842252 tools=12 skill=True reads=2 wall=151.9s
+gasto total desta chamada: US$ 0.78
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+melhora-ux-geral__X2__r11__20261204T225854: exit=0 turns=16 cost=0.7658725999999999 tools=14 skill=True reads=5 wall=205.5s
+gasto total desta chamada: US$ 0.77
+COMPLETO
+FASE3 COMPLETA

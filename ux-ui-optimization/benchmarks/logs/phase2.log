@@ -1,0 +1,70 @@
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+h-saas-veterinaria__A__r11__20261204T171925: exit=0 turns=2 cost=0.14547680000000002 tools=1 skill=False reads=0 wall=33.3s
+gasto total desta chamada: US$ 0.15
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+h-saas-veterinaria__A__r12__20261204T171958: exit=0 turns=1 cost=0.1206984 tools=0 skill=False reads=0 wall=26.8s
+gasto total desta chamada: US$ 0.12
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+h-saas-veterinaria__B__r11__20261204T172025: exit=0 turns=5 cost=0.2660108 tools=3 skill=True reads=1 wall=53.6s
+gasto total desta chamada: US$ 0.27
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+h-saas-veterinaria__B__r12__20261204T172119: exit=0 turns=5 cost=0.290832 tools=3 skill=True reads=1 wall=62.6s
+gasto total desta chamada: US$ 0.29
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+h-saas-veterinaria__C1__r11__20261204T172221: exit=0 turns=11 cost=0.552099 tools=9 skill=True reads=4 wall=123.1s
+gasto total desta chamada: US$ 0.55
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+h-saas-veterinaria__C1__r12__20261204T172425: exit=0 turns=8 cost=0.4951204 tools=6 skill=True reads=1 wall=118.9s
+gasto total desta chamada: US$ 0.50
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+h-checkout-assinatura__A__r11__20261204T172624: exit=0 turns=12 cost=0.6202322000000001 tools=11 skill=False reads=0 wall=131.7s
+gasto total desta chamada: US$ 0.62
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+h-checkout-assinatura__A__r12__20261204T172835: exit=0 turns=13 cost=0.6405202 tools=12 skill=False reads=0 wall=142.2s
+gasto total desta chamada: US$ 0.64
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+h-checkout-assinatura__B__r11__20261204T173058: exit=0 turns=21 cost=1.0851157999999999 tools=18 skill=True reads=2 wall=238.3s
+gasto total desta chamada: US$ 1.09
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+h-checkout-assinatura__B__r12__20261204T173456: exit=0 turns=18 cost=0.9875270000000003 tools=16 skill=True reads=1 wall=221.7s
+gasto total desta chamada: US$ 0.99
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+h-checkout-assinatura__C1__r11__20261204T173838: exit=0 turns=24 cost=1.6691660000000004 tools=21 skill=True reads=3 wall=398.3s
+gasto total desta chamada: US$ 1.67
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+h-checkout-assinatura__C1__r12__20261204T174516: exit=0 turns=35 cost=2.0048628 tools=32 skill=True reads=4 wall=501.6s
+gasto total desta chamada: US$ 2.00
+COMPLETO
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+arquitetura-corretora__C1__r11__20261204T175338: exit=0 turns=7 cost=0.3661808 tools=5 skill=True reads=2 wall=66.5s
+gasto total desta chamada: US$ 0.37
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+arquitetura-corretora__C1__r12__20261204T175445: exit=0 turns=9 cost=0.31980359999999997 tools=7 skill=True reads=4 wall=51.4s
+gasto total desta chamada: US$ 0.32
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+design-tela-nova__C1__r11__20261204T175536: exit=0 turns=30 cost=1.2301760000000002 tools=26 skill=True reads=9 wall=248.4s
+gasto total desta chamada: US$ 1.23
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+design-tela-nova__C1__r12__20261204T175945: exit=0 turns=28 cost=1.1985701999999998 tools=24 skill=True reads=7 wall=242.7s
+gasto total desta chamada: US$ 1.20
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+misto-painel-e-estrutura__C1__r11__20261204T180348: exit=0 turns=9 cost=0.6592094 tools=7 skill=True reads=2 wall=142.1s
+gasto total desta chamada: US$ 0.66
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+misto-painel-e-estrutura__C1__r12__20261204T180610: exit=0 turns=6 cost=0.3477408 tools=4 skill=True reads=1 wall=66.8s
+gasto total desta chamada: US$ 0.35
+COMPLETO
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+erro-formulario-confuso__C1__r11__20261204T180717: exit=0 turns=11 cost=0.4598773999999999 tools=9 skill=True reads=2 wall=72.6s
+gasto total desta chamada: US$ 0.46
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+exclusao-sem-arrependimento__C1__r11__20261204T180829: exit=0 turns=13 cost=0.5591142000000001 tools=11 skill=True reads=2 wall=129.9s
+gasto total desta chamada: US$ 0.56
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+melhora-ux-geral__C1__r11__20261204T181039: exit=0 turns=14 cost=0.9987522 tools=12 skill=True reads=3 wall=228.2s
+gasto total desta chamada: US$ 1.00
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+react-erro-formulario__C1__r11__20261204T181427: exit=0 turns=13 cost=0.4694014 tools=11 skill=True reads=1 wall=87.1s
+gasto total desta chamada: US$ 0.47
+COMPLETO
+FASE2 COMPLETA

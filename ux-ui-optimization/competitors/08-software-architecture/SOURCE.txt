@@ -1,0 +1,4 @@
+repo: https://github.com/sickn33/agentic-awesome-skills.git
+commit: 9e05ce648f142a2231fa2f616bb0928f535e0fd7
+path: skills/software-architecture
+obtido: git clone + checkout em 2026-12-04 (upstream/clone.sh)

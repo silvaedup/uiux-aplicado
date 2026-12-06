@@ -4,5 +4,4 @@ __pycache__/
 *.pyc
 node_modules/
 benchmarks/runs/**/workdir/
-benchmarks/ablations/*/
-benchmarks/logs/
+releases/ux-ui-optimization-workspace-completo.zip*

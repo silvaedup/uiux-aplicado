@@ -19,7 +19,7 @@ Diferenças médias medidas: X1 +0,03, X2 +0,01.
 
 A revisão adversarial mostrou que as cópias de ablação **não isolavam o que diziam isolar**:
 1. Foram montadas a partir da 2.0.0 apagando pastas, mas o SKILL.md continuou apontando para os arquivos
-   removidos; em 5 das 6 execuções de ablação os eventos mostram erro de arquivo inexistente. O tratamento foi "skill com
+   removidos; em 4 das 6 execuções de ablação os eventos mostram erro ao acessar exatamente a pasta removida (`references/`, `scripts/`, `assets/patterns`); uma 5ª tem erro de arquivo inexistente sem caminho identificável (recontagem em 2026-12-06, `benchmarks/evidence/derive_claims.py`; a versão anterior deste relatório dizia "5 das 6" sem distinguir). O tratamento foi "skill com
    ponteiros quebrados", não "skill sem referências".
 2. A 2.0.0 é justamente a versão em que o modelo pulava as referências (diagnóstico da 2.0.1); remover algo
    que já não era lido não mede a contribuição desse algo na versão entregue.

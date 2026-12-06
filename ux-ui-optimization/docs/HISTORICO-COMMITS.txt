@@ -1,0 +1,27 @@
+e758351 2026-11-20T00:22:20-03:00 Adiciona skill uiux-aplicado
+5a8be5b 2026-12-04T13:50:03+00:00 Fase 0: preserva skill original ux-ui-web-completo, inventário SHA-256 e reprodução de defeitos
+2dab392 2026-12-04T14:20:55+00:00 Fase 1-2: índice das concorrentes, parser monetário e exclusão segura com testes, verificador comportamental
+d0f6e13 2026-12-04T14:30:24+00:00 Nova skill: SKILL.md roteador e 27 referências modulares
+0824cfe 2026-12-04T14:39:21+00:00 Fase 11: base de conhecimento, busca BM25 com benchmark de recuperação, scripts de contraste, dependências, auditoria estática e no navegador
+c2489e1 2026-12-04T14:41:53+00:00 validate_skill.py, templates, testes pytest e node dos scripts (inclui defeitos plantados para browser_audit)
+1119c0c 2026-12-04T14:45:32+00:00 Evals: avaliador React por comportamento (controles +/-), harness de benchmark isolado; remove da skill ponteiros para soluções de referência das evals (contaminação)
+b3fdb72 2026-12-04T14:53:00+00:00 Benchmark: rubricas cegas (original preservado + justificativa), agregador determinístico + juiz, piloto e calibração do avaliador
+e5acee4 2026-12-04T14:58:30+00:00 Relatórios 01-05, README da skill, medição de contexto com razão de tokens calibrada, evals de ativação
+9a9ca89 2026-12-04T15:01:25+00:00 Auditoria de segurança (corrige queda do servidor do verificador e checagem de prefixo), relatório 06, grupos E/X do benchmark
+0a7276a 2026-12-04T16:36:11+00:00 Benchmark: trava de limite de uso, execução sequencial, correções do avaliador React, script de análise; registro de incidentes
+2c9b2e2 2026-12-04T16:36:24+00:00 Dados brutos do benchmark: execuções concluídas, inválidas por limite de uso (eventos comprimidos) e descartadas
+e5ea1fa 2026-12-04T16:58:33+00:00 Benchmark: execuções de reposição concluídas
+d556362 2026-12-04T17:03:38+00:00 Benchmark: últimas execuções de reposição (n=2 em todos os casos A/B/C)
+5ace448 2026-12-04T17:18:53+00:00 Pré-registro do holdout (2 casos + rubricas) antes da correção 2.0.1; resultados A/B/C avaliados (C abaixo de B em 3 casos)
+ff5387c 2026-12-04T17:19:22+00:00 2.0.1: entrega mínima por modo no SKILL.md (causa da regressão diagnosticada nos traces)
+4aff79e 2026-12-04T17:19:58+00:00 Relatório 07 (contexto e tokens), fase 2 do benchmark em andamento
+f1fc7cc 2026-12-04T18:03:34+00:00 Benchmark fase 2: execuções concluídas até agora
+42efff5 2026-12-04T18:26:12+00:00 Benchmark fase 2 completa (22 execuções); avaliação em andamento
+88e8d79 2026-12-04T18:35:04+00:00 Fase 2 avaliada: holdout, C1 (2.0.1), concordância do juiz 92,7%; fase 3 (ativação, concorrentes, ablações) iniciada
+18bcf0d 2026-12-04T18:35:26+00:00 Relatório 08 (testes e validade dos avaliadores); resultados parciais da fase 3
+eb8b891 2026-12-04T22:29:08+00:00 Ativação: resultados parciais da retomada
+f4d19c6 2026-12-04T23:12:48+00:00 Fase 3: ativação completa (80/80), concorrentes E2/E3, ablações X1/X2; avaliação em andamento
+1faf331 2026-12-04T23:21:45+00:00 Relatórios 09 (benchmark comparativo) e 10 (ablação); análise final com E/X
+5a23725 2026-12-04T23:24:24+00:00 docs/REPRODUCAO.md; integridade do original verificada (38/38 SHA-256, zip OK)
+a63e939 2026-12-04T23:30:48+00:00 Corrige perda de dados no deferred-delete, parse de dinheiro, roteamento Rápido e auditoria a11y (revisão adversarial)
+7d52268 2026-12-04T23:37:38+00:00 Versão 2.0.2: relatórios corrigidos pela revisão adversarial, relatórios 12 e 13, pacote de release

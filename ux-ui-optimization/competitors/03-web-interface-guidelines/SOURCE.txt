@@ -1,0 +1,4 @@
+repo: https://github.com/vercel-labs/web-interface-guidelines.git
+commit: 434b7f91364665f2f733b310ec54809bf8f37937
+path: /
+obtido: git clone + checkout em 2026-12-04 (upstream/clone.sh)

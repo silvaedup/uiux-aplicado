@@ -1,0 +1,4 @@
+repo: https://github.com/pbakaus/impeccable.git
+commit: 63469aab280ac4e0829ef97f85f7a224c85569ca
+path: skill
+obtido: git clone + checkout em 2026-12-04 (upstream/clone.sh)

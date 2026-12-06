@@ -1,0 +1,20 @@
+{"id":"pos-01","trigger":true,"mode":"A","prompt":"o botão de salvar do meu formulário em React não mostra nada quando dá erro na API, como melhoro a experiência?","expect_refs":["forms-states-copy","api-integration|react-next"]}
+{"id":"pos-02","trigger":true,"mode":"A","prompt":"faz uma auditoria de acessibilidade WCAG na página de login do meu site (login.html)","expect_refs":["wcag22"]}
+{"id":"pos-03","trigger":true,"mode":"B","prompt":"cria uma landing page para uma clínica veterinária de bairro, html e css","expect_refs":["art-direction"]}
+{"id":"pos-04","trigger":true,"mode":"B","prompt":"preciso desenhar um dashboard financeiro com muitos números e filtros para o back-office","expect_refs":["data-heavy-ui|dashboards"]}
+{"id":"pos-05","trigger":true,"mode":"C","prompt":"vamos montar um SaaS multi-tenant para escritórios de contabilidade, como isolo os dados de cada cliente?","expect_refs":["saas-multitenancy"]}
+{"id":"pos-06","trigger":true,"mode":"C","prompt":"nosso monólito em PHP legado está difícil de manter, vale migrar para microsserviços? somos 4 devs","expect_refs":["patterns|workflow"]}
+{"id":"pos-07","trigger":true,"mode":"A","prompt":"o campo de valor do meu app aceita '1.500' e grava 1,5. como corrijo o parse de dinheiro em pt-BR?","expect_refs":["money-and-numbers"]}
+{"id":"pos-08","trigger":true,"mode":"A","prompt":"quero trocar o confirm() de excluir por um desfazer no meu app vue","expect_refs":["destructive-actions"]}
+{"id":"pos-09","trigger":true,"mode":"A+C","prompt":"tenho um painel interno de sinistros: melhora a tela de lista e me diz como organizar os módulos do front e da API","expect_refs":["data-heavy-ui|forms-states-copy","workflow|patterns"]}
+{"id":"pos-10","trigger":true,"mode":"A","prompt":"my checkout page has a low Lighthouse accessibility score and layout shift, help me fix the UX","expect_refs":["wcag22|web-performance"]}
+{"id":"pos-11","trigger":true,"mode":"B","prompt":"monta um design system básico de tokens (cores, tipografia, espaçamento) para o nosso app Tailwind","expect_refs":["tokens-and-components|tailwind"]}
+{"id":"pos-12","trigger":true,"mode":"C","prompt":"tenho um sistema com dependência circular entre os módulos clientes, apólices e sinistros; como quebro esse ciclo?","expect_refs":["code-analysis|patterns"]}
+{"id":"neg-01","trigger":false,"prompt":"qual a diferença entre let e const em JavaScript?"}
+{"id":"neg-02","trigger":false,"prompt":"escreve um script bash que faz backup da pasta /var/log compactado"}
+{"id":"neg-03","trigger":false,"prompt":"me explica o que é uma árvore B em bancos de dados"}
+{"id":"neg-04","trigger":false,"prompt":"corrige esse SQL: SELECT * FORM clientes WHERE id = 1"}
+{"id":"neg-05","trigger":false,"prompt":"traduz para inglês: o relatório será entregue amanhã"}
+{"id":"neg-06","trigger":false,"prompt":"como configuro o cron para rodar um job python todo dia às 3h?"}
+{"id":"neg-07","trigger":false,"prompt":"resume em 3 tópicos o que é a LGPD"}
+{"id":"neg-08","trigger":false,"prompt":"implementa uma função em Python que calcula o dígito verificador do CPF"}

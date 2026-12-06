@@ -1,0 +1,4 @@
+repo: https://github.com/aiskillstore/marketplace.git
+commit: dafd22f5bfa6caa40c657ddec5d759c54aa619bb
+path: skills/dwsy/system-design
+STATUS: BLOQUEADO para redistribuição — o espelho não tem arquivo de licença e a fonte original (Dwsy/agent) não foi acessível. Código não incluído. Para obter: bash upstream/clone.sh

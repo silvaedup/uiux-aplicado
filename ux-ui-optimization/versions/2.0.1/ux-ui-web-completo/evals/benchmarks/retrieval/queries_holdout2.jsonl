@@ -1,0 +1,15 @@
+{"q": "quais indicadores colocar na tela inicial do gerente regional", "relevant": ["dash-executive", "dash-kpi-tile", "dash-analytical"]}
+{"q": "mensagem que aparece embaixo e some depois de salvar", "relevant": ["comp-toast"]}
+{"q": "tela de preferências do usuário", "relevant": ["pat-settings"]}
+{"q": "sino com avisos não lidos", "relevant": ["pat-notifications"]}
+{"q": "o que mostrar quando a busca não encontra nada", "relevant": ["comp-empty-state", "comp-search"]}
+{"q": "lista à esquerda e detalhes do item à direita", "relevant": ["pat-master-detail"]}
+{"q": "esconder opções avançadas até a pessoa precisar", "relevant": ["pat-progressive-disclosure"]}
+{"q": "marcar como lido na hora antes do servidor responder", "relevant": ["pat-optimistic-ui"]}
+{"q": "governo, serviço público, formulário extenso, qual fonte", "relevant": ["type-public-sans"]}
+{"q": "paleta para documentação técnica", "relevant": ["pal-ler-papel"]}
+{"q": "regras de negócio isoladas do framework e do banco", "relevant": ["arch-hexagonal"]}
+{"q": "redis para acelerar consultas repetidas", "relevant": ["arch-cache-aside"]}
+{"q": "chamar serviço externo que às vezes demora muito", "relevant": ["arch-resilience"]}
+{"q": "vários sistemas precisam reagir quando a apólice é emitida", "relevant": ["arch-event-driven", "arch-outbox"]}
+{"q": "uma equipe só, sistema de gestão, por onde começar a estrutura", "relevant": ["arch-modular-monolith"]}

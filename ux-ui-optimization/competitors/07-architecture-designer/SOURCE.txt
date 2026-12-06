@@ -1,0 +1,4 @@
+repo: https://github.com/Jeffallan/claude-skills.git
+commit: f5612b3eec5d206d442e7ea38a3989e5407c5487
+path: plugin/skills/architecture-designer
+obtido: git clone + checkout em 2026-12-04 (upstream/clone.sh)

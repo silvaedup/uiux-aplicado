@@ -1,0 +1,288 @@
+{
+ "substring": {
+  "n": 15,
+  "P@1": 0.4,
+  "Recall@3": 0.4,
+  "MRR@5": 0.463,
+  "misses_at_1": [
+   {
+    "q": "quais indicadores colocar na tela inicial do gerente regional",
+    "top3": [
+     "arch-cqrs",
+     "comp-confirm-dialog",
+     "comp-data-table"
+    ],
+    "relevant": [
+     "dash-executive",
+     "dash-kpi-tile",
+     "dash-analytical"
+    ]
+   },
+   {
+    "q": "mensagem que aparece embaixo e some depois de salvar",
+    "top3": [
+     "arch-modular-monolith",
+     "comp-stepper",
+     "pat-saved-filters"
+    ],
+    "relevant": [
+     "comp-toast"
+    ]
+   },
+   {
+    "q": "sino com avisos não lidos",
+    "top3": [
+     "comp-confirm-dialog",
+     "comp-date-input",
+     "comp-status-badge"
+    ],
+    "relevant": [
+     "pat-notifications"
+    ]
+   },
+   {
+    "q": "o que mostrar quando a busca não encontra nada",
+    "top3": [
+     "pat-settings",
+     "arch-cache-aside",
+     "comp-confirm-dialog"
+    ],
+    "relevant": [
+     "comp-empty-state",
+     "comp-search"
+    ]
+   },
+   {
+    "q": "esconder opções avançadas até a pessoa precisar",
+    "top3": [
+     "dash-analytical",
+     "dash-mobile",
+     "dash-operational-queue"
+    ],
+    "relevant": [
+     "pat-progressive-disclosure"
+    ]
+   },
+   {
+    "q": "marcar como lido na hora antes do servidor responder",
+    "top3": [
+     "comp-date-input",
+     "comp-file-upload",
+     "pat-notifications"
+    ],
+    "relevant": [
+     "pat-optimistic-ui"
+    ]
+   },
+   {
+    "q": "chamar serviço externo que às vezes demora muito",
+    "top3": [
+     "arch-acl",
+     "arch-cqrs",
+     "arch-microservices"
+    ],
+    "relevant": [
+     "arch-resilience"
+    ]
+   },
+   {
+    "q": "vários sistemas precisam reagir quando a apólice é emitida",
+    "top3": [
+     "comp-confirm-dialog",
+     "type-system-stack",
+     "arch-cache-aside"
+    ],
+    "relevant": [
+     "arch-event-driven",
+     "arch-outbox"
+    ]
+   },
+   {
+    "q": "uma equipe só, sistema de gestão, por onde começar a estrutura",
+    "top3": [
+     "arch-hexagonal",
+     "arch-microservices",
+     "arch-tenancy-silo"
+    ],
+    "relevant": [
+     "arch-modular-monolith"
+    ]
+   }
+  ]
+ },
+ "bm25-plain": {
+  "n": 15,
+  "P@1": 0.467,
+  "Recall@3": 0.533,
+  "MRR@5": 0.549,
+  "misses_at_1": [
+   {
+    "q": "quais indicadores colocar na tela inicial do gerente regional",
+    "top3": [
+     "type-literata",
+     "comp-confirm-dialog",
+     "dash-mobile"
+    ],
+    "relevant": [
+     "dash-executive",
+     "dash-kpi-tile",
+     "dash-analytical"
+    ]
+   },
+   {
+    "q": "mensagem que aparece embaixo e some depois de salvar",
+    "top3": [
+     "pat-saved-filters",
+     "pat-settings",
+     "arch-modular-monolith"
+    ],
+    "relevant": [
+     "comp-toast"
+    ]
+   },
+   {
+    "q": "sino com avisos não lidos",
+    "top3": [
+     "pat-progressive-disclosure",
+     "dash-operational-queue",
+     "comp-status-badge"
+    ],
+    "relevant": [
+     "pat-notifications"
+    ]
+   },
+   {
+    "q": "o que mostrar quando a busca não encontra nada",
+    "top3": [
+     "pat-settings",
+     "comp-stepper",
+     "comp-search"
+    ],
+    "relevant": [
+     "comp-empty-state",
+     "comp-search"
+    ]
+   },
+   {
+    "q": "marcar como lido na hora antes do servidor responder",
+    "top3": [
+     "pat-notifications",
+     "comp-file-upload",
+     "comp-pagination"
+    ],
+    "relevant": [
+     "pat-optimistic-ui"
+    ]
+   },
+   {
+    "q": "chamar serviço externo que às vezes demora muito",
+    "top3": [
+     "type-public-sans",
+     "arch-cqrs",
+     "arch-microservices"
+    ],
+    "relevant": [
+     "arch-resilience"
+    ]
+   },
+   {
+    "q": "vários sistemas precisam reagir quando a apólice é emitida",
+    "top3": [
+     "type-system-stack",
+     "arch-event-driven",
+     "pat-settings"
+    ],
+    "relevant": [
+     "arch-event-driven",
+     "arch-outbox"
+    ]
+   },
+   {
+    "q": "uma equipe só, sistema de gestão, por onde começar a estrutura",
+    "top3": [
+     "arch-microservices",
+     "type-system-stack",
+     "type-newsreader"
+    ],
+    "relevant": [
+     "arch-modular-monolith"
+    ]
+   }
+  ]
+ },
+ "bm25": {
+  "n": 15,
+  "P@1": 0.6,
+  "Recall@3": 0.589,
+  "MRR@5": 0.65,
+  "misses_at_1": [
+   {
+    "q": "mensagem que aparece embaixo e some depois de salvar",
+    "top3": [
+     "pat-saved-filters",
+     "pat-settings",
+     "arch-modular-monolith"
+    ],
+    "relevant": [
+     "comp-toast"
+    ]
+   },
+   {
+    "q": "sino com avisos não lidos",
+    "top3": [
+     "comp-toast",
+     "pat-progressive-disclosure",
+     "dash-operational-queue"
+    ],
+    "relevant": [
+     "pat-notifications"
+    ]
+   },
+   {
+    "q": "marcar como lido na hora antes do servidor responder",
+    "top3": [
+     "pat-notifications",
+     "comp-file-upload",
+     "comp-pagination"
+    ],
+    "relevant": [
+     "pat-optimistic-ui"
+    ]
+   },
+   {
+    "q": "chamar serviço externo que às vezes demora muito",
+    "top3": [
+     "arch-microservices",
+     "type-public-sans",
+     "arch-acl"
+    ],
+    "relevant": [
+     "arch-resilience"
+    ]
+   },
+   {
+    "q": "vários sistemas precisam reagir quando a apólice é emitida",
+    "top3": [
+     "comp-confirm-dialog",
+     "type-system-stack",
+     "type-newsreader"
+    ],
+    "relevant": [
+     "arch-event-driven",
+     "arch-outbox"
+    ]
+   },
+   {
+    "q": "uma equipe só, sistema de gestão, por onde começar a estrutura",
+    "top3": [
+     "arch-microservices",
+     "arch-modular-monolith",
+     "type-system-stack"
+    ],
+    "relevant": [
+     "arch-modular-monolith"
+    ]
+   }
+  ]
+ }
+}

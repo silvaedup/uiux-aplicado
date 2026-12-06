@@ -1,0 +1,55 @@
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+arquitetura-corretora__A__r12__20261204T163551: exit=0 turns=2 cost=0.12327520000000002 tools=1 skill=False reads=0 wall=26.0s
+gasto total desta chamada: US$ 0.12
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+arquitetura-corretora__B__r11__20261204T163617: exit=0 turns=6 cost=0.23365740000000002 tools=4 skill=True reads=1 wall=40.4s
+gasto total desta chamada: US$ 0.23
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+arquitetura-corretora__B__r12__20261204T163658: exit=0 turns=6 cost=0.229261 tools=4 skill=True reads=1 wall=41.1s
+gasto total desta chamada: US$ 0.23
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+arquitetura-corretora__C__r12__20261204T163739: exit=0 turns=4 cost=0.2189778 tools=2 skill=True reads=1 wall=43.0s
+gasto total desta chamada: US$ 0.22
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+design-tela-nova__A__r11__20261204T163822: exit=0 turns=14 cost=0.4836752 tools=12 skill=False reads=0 wall=127.8s
+gasto total desta chamada: US$ 0.48
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+design-tela-nova__A__r12__20261204T164030: exit=0 turns=9 cost=0.3611536000000001 tools=7 skill=False reads=0 wall=72.5s
+gasto total desta chamada: US$ 0.36
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+design-tela-nova__B__r11__20261204T164143: exit=0 turns=17 cost=0.9817324000000001 tools=14 skill=True reads=2 wall=231.0s
+gasto total desta chamada: US$ 0.98
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+design-tela-nova__B__r12__20261204T164534: exit=0 turns=21 cost=1.127324 tools=17 skill=True reads=2 wall=294.6s
+gasto total desta chamada: US$ 1.13
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+erro-formulario-confuso__B__r12__20261204T165029: exit=0 turns=11 cost=0.2687022 tools=9 skill=True reads=0 wall=45.1s
+gasto total desta chamada: US$ 0.27
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+exclusao-sem-arrependimento__A__r12__20261204T165114: exit=0 turns=4 cost=0.17736439999999998 tools=3 skill=False reads=0 wall=26.5s
+gasto total desta chamada: US$ 0.18
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+exclusao-sem-arrependimento__B__r12__20261204T165140: exit=0 turns=16 cost=0.6530532 tools=14 skill=True reads=2 wall=184.4s
+gasto total desta chamada: US$ 0.65
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+exclusao-sem-arrependimento__C__r12__20261204T165445: exit=0 turns=12 cost=0.5840932 tools=10 skill=True reads=3 wall=105.8s
+gasto total desta chamada: US$ 0.58
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+melhora-ux-geral__B__r11__20261204T165631: exit=0 turns=9 cost=0.43777940000000004 tools=7 skill=True reads=2 wall=82.6s
+gasto total desta chamada: US$ 0.44
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+melhora-ux-geral__B__r12__20261204T165753: exit=0 turns=12 cost=0.5207744 tools=10 skill=True reads=2 wall=123.7s
+gasto total desta chamada: US$ 0.52
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+misto-painel-e-estrutura__A__r11__20261204T165957: exit=0 turns=2 cost=0.1539814 tools=1 skill=False reads=0 wall=36.7s
+gasto total desta chamada: US$ 0.15
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+misto-painel-e-estrutura__A__r12__20261204T170034: exit=0 turns=2 cost=0.146613 tools=1 skill=False reads=0 wall=35.7s
+gasto total desta chamada: US$ 0.15
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+react-erro-formulario__A__r12__20261204T170110: exit=0 turns=6 cost=0.2274216 tools=5 skill=False reads=0 wall=45.1s
+gasto total desta chamada: US$ 0.23
+1 execuções planejadas; teto por execução US$ 4.0; teto total US$ 5.0
+react-erro-formulario__B__r12__20261204T170155: exit=0 turns=14 cost=0.4474706 tools=12 skill=True reads=1 wall=90.8s
+gasto total desta chamada: US$ 0.45
+COMPLETO

@@ -1,0 +1,23 @@
+21 execuções planejadas; teto por execução US$ 4.0; teto total US$ 22.0
+arquitetura-corretora__C__r3__20261204T145057: exit=0 turns=6 cost=0.2384636 tools=4 skill=True reads=2 wall=41.5s
+melhora-ux-geral__C__r3__20261204T145139: exit=0 turns=14 cost=0.9862892000000001 tools=12 skill=True reads=3 wall=211.7s
+erro-formulario-confuso__A__r3__20261204T145511: exit=0 turns=3 cost=0.16009700000000002 tools=2 skill=False reads=0 wall=24.9s
+erro-formulario-confuso__C__r3__20261204T145535: exit=0 turns=10 cost=0.40815119999999994 tools=8 skill=True reads=2 wall=73.8s
+misto-painel-e-estrutura__B__r3__20261204T145649: exit=0 turns=10 cost=0.46581540000000005 tools=8 skill=True reads=2 wall=102.0s
+design-tela-nova__C__r3__20261204T145831: exit=0 turns=17 cost=0.8817736 tools=12 skill=True reads=4 wall=183.2s
+melhora-ux-geral__A__r3__20261204T150135: exit=0 turns=4 cost=0.3192178 tools=3 skill=False reads=0 wall=69.1s
+design-tela-nova__A__r3__20261204T150244: exit=1 turns=5 cost=0.29774799999999996 tools=4 skill=False reads=0 wall=67.7s
+react-erro-formulario__B__r3__20261204T150352: exit=1 turns=1 cost=0 tools=0 skill=False reads=0 wall=2.3s
+react-erro-formulario__C__r3__20261204T150354: exit=1 turns=1 cost=0 tools=0 skill=False reads=0 wall=1.9s
+arquitetura-corretora__A__r3__20261204T150356: exit=1 turns=1 cost=0 tools=0 skill=False reads=0 wall=1.7s
+melhora-ux-geral__B__r3__20261204T150357: exit=1 turns=1 cost=0 tools=0 skill=False reads=0 wall=1.7s
+arquitetura-corretora__B__r3__20261204T150359: exit=1 turns=1 cost=0 tools=0 skill=False reads=0 wall=1.6s
+exclusao-sem-arrependimento__A__r3__20261204T150401: exit=1 turns=1 cost=0 tools=0 skill=False reads=0 wall=1.6s
+exclusao-sem-arrependimento__B__r3__20261204T150402: exit=1 turns=1 cost=0 tools=0 skill=False reads=0 wall=1.7s
+misto-painel-e-estrutura__A__r3__20261204T150404: exit=1 turns=1 cost=0 tools=0 skill=False reads=0 wall=1.6s
+exclusao-sem-arrependimento__C__r3__20261204T150406: exit=1 turns=1 cost=0 tools=0 skill=False reads=0 wall=1.5s
+design-tela-nova__B__r3__20261204T150407: exit=1 turns=1 cost=0 tools=0 skill=False reads=0 wall=1.6s
+misto-painel-e-estrutura__C__r3__20261204T150409: exit=1 turns=1 cost=0 tools=0 skill=False reads=0 wall=1.7s
+react-erro-formulario__A__r3__20261204T150411: exit=1 turns=1 cost=0 tools=0 skill=False reads=0 wall=1.6s
+erro-formulario-confuso__B__r3__20261204T150412: exit=1 turns=1 cost=0 tools=0 skill=False reads=0 wall=1.5s
+gasto total desta chamada: US$ 3.76

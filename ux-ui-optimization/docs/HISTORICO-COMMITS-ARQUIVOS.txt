@@ -1,0 +1,1068 @@
+== 5a8be5b 2026-12-04T13:50:03+00:00
+Fase 0: preserva skill original ux-ui-web-completo, inventário SHA-256 e reprodução de defeitos
+
+ ux-ui-optimization/.gitignore                      |   6 +
+ .../benchmarks/repro/repro_original_defects.cjs    |  44 +++++
+ .../repro/repro_original_defects.out.json          |  38 ++++
+ .../repro/verificar_exitcode_mutacao.txt           |   3 +
+ .../verificar_original_no_app_original.out.txt     |  36 ++++
+ .../original/8fa955b6-ux-ui-web-completo.zip       | Bin 0 -> 47520 bytes
+ .../extracted/ux-ui-web-completo/.gitignore        |   4 +
+ .../extracted/ux-ui-web-completo/README.md         |  79 ++++++++
+ .../original/extracted/ux-ui-web-completo/SKILL.md |  98 ++++++++++
+ .../evals/arquitetura-corretora/case.yaml          |   4 +
+ .../graders/01-expected-output.md                  |   7 +
+ .../evals/arquitetura-corretora/prompt.md          |   8 +
+ .../evals/design-tela-nova/case.yaml               |   4 +
+ .../design-tela-nova/graders/01-expected-output.md |   7 +
+ .../evals/design-tela-nova/prompt.md               |   8 +
+ .../evals/erro-formulario-confuso/case.yaml        |   6 +
+ .../erro-formulario-confuso/files/gastos.html      |  62 ++++++
+ .../graders/01-expected-output.md                  |   7 +
+ .../evals/erro-formulario-confuso/place-files.sh   |   3 +
+ .../evals/erro-formulario-confuso/prompt.md        |  10 +
+ .../evals/exclusao-sem-arrependimento/case.yaml    |   6 +
+ .../exclusao-sem-arrependimento/files/gastos.html  |  62 ++++++
+ .../graders/01-expected-output.md                  |   7 +
+ .../exclusao-sem-arrependimento/place-files.sh     |   3 +
+ .../evals/exclusao-sem-arrependimento/prompt.md    |  10 +
+ .../evals/melhora-ux-geral/case.yaml               |   6 +
+ .../evals/melhora-ux-geral/files/gastos.html       |  62 ++++++
+ .../melhora-ux-geral/graders/01-expected-output.md |   7 +
+ .../evals/melhora-ux-geral/place-files.sh          |   3 +
+ .../evals/melhora-ux-geral/prompt.md               |  10 +
+ .../evals/melhora-ux-geral/referencia/gastos.html  | 175 +++++++++++++++++
+ .../evals/melhora-ux-geral/referencia/verificar.py |  60 ++++++
+ .../evals/misto-painel-e-estrutura/case.yaml       |   4 +
+ .../graders/01-expected-output.md                  |   7 +
+ .../evals/misto-painel-e-estrutura/prompt.md       |   8 +
+ .../evals/react-erro-formulario/case.yaml          |   6 +
+ .../files/CadastroCliente.tsx                      |  26 +++
+ .../graders/01-expected-output.md                  |   7 +
+ .../evals/react-erro-formulario/place-files.sh     |   3 +
+ .../evals/react-erro-formulario/prompt.md          |  10 +
+ .../ux-ui-web-completo/references/arquitetura.md   | 108 +++++++++++
+ .../ux-ui-web-completo/references/checklist.md     | 207 +++++++++++++++++++++
+ .../ux-ui-web-completo/references/design.md        |  88 +++++++++
+ .../ux-ui-web-completo/references/stacks.md        | 125 +++++++++++++
+ ux-ui-optimization/original/inventory.tsv          |  38 ++++
+ ux-ui-optimization/original/zip.sha256             |   1 +
+ 46 files changed, 1483 insertions(+)
+== 2dab392 2026-12-04T14:20:55+00:00
+Fase 1-2: índice das concorrentes, parser monetário e exclusão segura com testes, verificador comportamental
+
+ ux-ui-optimization/PROGRESS.md                     |  44 +++
+ .../benchmarks/phase2/app_original.json            | 174 ++++++++++++
+ .../benchmarks/phase2/app_original.txt             |  26 ++
+ .../benchmarks/phase2/nova_referencia.json         | 168 ++++++++++++
+ .../benchmarks/phase2/nova_referencia.txt          |  26 ++
+ .../benchmarks/phase2/referencia_original.json     | 168 ++++++++++++
+ .../benchmarks/phase2/referencia_original.txt      |  26 ++
+ .../assets/patterns/deferred-delete.mjs            | 149 +++++++++++
+ .../ux-ui-web-completo/assets/patterns/money.mjs   | 125 +++++++++
+ .../evals/functional/gastos-checks.cjs             | 296 +++++++++++++++++++++
+ .../melhora-ux-geral/referencia/gastos.html        | 224 ++++++++++++++++
+ .../tests/deferred-delete.test.mjs                 | 176 ++++++++++++
+ .../ux-ui-web-completo/tests/money.test.mjs        |  98 +++++++
+ ux-ui-optimization/upstream/README.md              |  17 ++
+ ux-ui-optimization/upstream/clone.sh               |  21 ++
+ 15 files changed, 1738 insertions(+)
+== d0f6e13 2026-12-04T14:30:24+00:00
+Nova skill: SKILL.md roteador e 27 referências modulares
+
+ .../development/ux-ui-web-completo/SKILL.md        | 108 ++++++++++++++++++++
+ .../references/accessibility/components.md         |  48 +++++++++
+ .../references/accessibility/wcag22.md             | 111 +++++++++++++++++++++
+ .../references/architecture/code-analysis.md       |  37 +++++++
+ .../references/architecture/operations.md          |  34 +++++++
+ .../references/architecture/patterns.md            |  41 ++++++++
+ .../references/architecture/saas-multitenancy.md   |  41 ++++++++
+ .../references/architecture/workflow.md            |  50 ++++++++++
+ .../design-system/tokens-and-components.md         |  34 +++++++
+ .../domain-modeling/eventstorming-ddd.md           |  51 ++++++++++
+ .../references/frameworks/angular.md               |  41 ++++++++
+ .../references/frameworks/html-vanilla.md          |  43 ++++++++
+ .../references/frameworks/react-next.md            |  57 +++++++++++
+ .../references/frameworks/svelte.md                |  38 +++++++
+ .../references/frameworks/tailwind.md              |  15 +++
+ .../references/frameworks/vue-nuxt.md              |  41 ++++++++
+ .../references/frontend/api-integration.md         |  43 ++++++++
+ .../references/frontend/data-heavy-ui.md           |  43 ++++++++
+ .../references/frontend/money-and-numbers.md       |  50 ++++++++++
+ .../references/frontend/web-interface-checklist.md |  77 ++++++++++++++
+ .../references/performance/web-performance.md      |  37 +++++++
+ .../references/research/ux-research.md             |  46 +++++++++
+ .../references/security/appsec-architecture.md     |  45 +++++++++
+ .../references/security/frontend-security.md       |  42 ++++++++
+ .../references/testing/verification.md             |  47 +++++++++
+ .../references/usability/destructive-actions.md    |  55 ++++++++++
+ .../references/usability/forms-states-copy.md      |  48 +++++++++
+ .../references/usability/heuristics.md             |  64 ++++++++++++
+ .../references/visual-design/art-direction.md      |  53 ++++++++++
+ .../references/visual-design/critique.md           |  42 ++++++++
+ 30 files changed, 1482 insertions(+)
+== 0824cfe 2026-12-04T14:39:21+00:00
+Fase 11: base de conhecimento, busca BM25 com benchmark de recuperação, scripts de contraste, dependências, auditoria estática e no navegador
+
+ .../evals/benchmarks/retrieval/queries_dev.jsonl   |  30 ++
+ .../benchmarks/retrieval/queries_holdout.jsonl     |  15 +
+ .../benchmarks/retrieval/queries_holdout2.jsonl    |  15 +
+ .../evals/benchmarks/retrieval/results.json        | 274 ++++++++++++
+ .../benchmarks/retrieval/results_dev_after.json    | 213 +++++++++
+ .../benchmarks/retrieval/results_dev_before.json   | 274 ++++++++++++
+ .../benchmarks/retrieval/results_holdout2.json     | 288 ++++++++++++
+ .../retrieval/results_holdout_after.json           | 142 ++++++
+ .../retrieval/results_holdout_before.json          | 161 +++++++
+ .../retrieval/run_retrieval_benchmark.py           |  30 ++
+ .../knowledge/architecture-patterns.jsonl          |  15 +
+ .../ux-ui-web-completo/knowledge/colors.jsonl      |   8 +
+ .../ux-ui-web-completo/knowledge/components.jsonl  |  14 +
+ .../ux-ui-web-completo/knowledge/dashboards.jsonl  |   7 +
+ .../knowledge/design-patterns.jsonl                |  13 +
+ .../ux-ui-web-completo/knowledge/typography.jsonl  |  10 +
+ .../scripts/a11y_static_audit.py                   | 219 +++++++++
+ .../scripts/analyze_dependencies.py                | 490 +++++++++++++++++++++
+ .../ux-ui-web-completo/scripts/browser_audit.cjs   | 174 ++++++++
+ .../ux-ui-web-completo/scripts/contrast_check.py   | 153 +++++++
+ .../ux-ui-web-completo/scripts/search_knowledge.py | 227 ++++++++++
+ .../tests/fixtures/defeitos.html                   |  19 +
+ 22 files changed, 2791 insertions(+)
+== c2489e1 2026-12-04T14:41:53+00:00
+validate_skill.py, templates, testes pytest e node dos scripts (inclui defeitos plantados para browser_audit)
+
+ .../ux-ui-web-completo/scripts/validate_skill.py   | 171 ++++++++++++++
+ .../ux-ui-web-completo/templates/ADR.md            |  25 ++
+ .../ux-ui-web-completo/templates/ARCHITECTURE.md   |  33 +++
+ .../ux-ui-web-completo/templates/AUDIT.md          |  20 ++
+ .../ux-ui-web-completo/templates/DESIGN.md         |  32 +++
+ .../ux-ui-web-completo/templates/PRODUCT.md        |  26 +++
+ .../tests/browser-audit.test.mjs                   |  42 ++++
+ .../ux-ui-web-completo/tests/test_scripts.py       | 257 +++++++++++++++++++++
+ 8 files changed, 606 insertions(+)
+== 1119c0c 2026-12-04T14:45:32+00:00
+Evals: avaliador React por comportamento (controles +/-), harness de benchmark isolado; remove da skill ponteiros para soluções de referência das evals (contaminação)
+
+ .../graders/controls/CadastroCliente.ref.tsx       |  57 ++
+ .../benchmarks/graders/grade_react.cjs             | 132 ++++
+ .../benchmarks/graders/package-lock.json           | 807 +++++++++++++++++++++
+ ux-ui-optimization/benchmarks/graders/package.json |  10 +
+ ux-ui-optimization/benchmarks/harness/cases.json   | 124 ++++
+ ux-ui-optimization/benchmarks/harness/run_bench.py | 155 ++++
+ .../development/ux-ui-web-completo/CHANGELOG.md    |  20 +
+ .../development/ux-ui-web-completo/SOURCES.md      |  13 +
+ .../ux-ui-web-completo/THIRD_PARTY_NOTICES.md      |  21 +
+ .../ux-ui-web-completo/licenses/Apache-2.0.txt     | 177 +++++
+ .../licenses/MIT-jeffallan-claude-skills.txt       |  21 +
+ .../MIT-vercel-labs-web-interface-guidelines.txt   |  21 +
+ .../references/frameworks/html-vanilla.md          |   4 +-
+ .../references/usability/destructive-actions.md    |   4 +-
+ .../references/usability/forms-states-copy.md      |   2 +-
+ 15 files changed, 1563 insertions(+), 5 deletions(-)
+== b3fdb72 2026-12-04T14:53:00+00:00
+Benchmark: rubricas cegas (original preservado + justificativa), agregador determinístico + juiz, piloto e calibração do avaliador
+
+ ux-ui-optimization/benchmarks/graders/grade_all.py | 208 +++++
+ ux-ui-optimization/benchmarks/graders/rubrics.json |  79 ++
+ ux-ui-optimization/benchmarks/harness/run_bench.py |  15 +-
+ .../events.jsonl                                   | 947 +++++++++++++++++++++
+ .../files/gastos.html                              | 119 +++
+ .../graded.json                                    |  40 +
+ .../judge.json                                     |  19 +
+ .../meta.json                                      |  36 +
+ .../metrics.json                                   |  74 ++
+ .../evals/functional/gastos-checks.cjs             |  10 +-
+ 10 files changed, 1542 insertions(+), 5 deletions(-)
+== e5acee4 2026-12-04T14:58:30+00:00
+Relatórios 01-05, README da skill, medição de contexto com razão de tokens calibrada, evals de ativação
+
+ ux-ui-optimization/benchmarks/context/context.json |  97 ++++++++++++++++++++
+ .../benchmarks/context/measure_context.py          |  78 ++++++++++++++++
+ .../benchmarks/harness/run_activation.py           | 101 +++++++++++++++++++++
+ .../development/ux-ui-web-completo/README.md       | 101 +++++++++++++++++++++
+ .../evals/activation/cases.jsonl                   |  20 ++++
+ .../ux-ui-web-completo/scripts/validate_skill.py   |   5 +-
+ .../reports/01-auditoria-original.md               |  63 +++++++++++++
+ .../reports/02-analise-skills-concorrentes.md      |  80 ++++++++++++++++
+ .../reports/03-matriz-comparativa.md               |  38 ++++++++
+ .../reports/04-problemas-identificados.md          |  34 +++++++
+ .../reports/05-decisoes-arquiteturais.md           |  49 ++++++++++
+ 11 files changed, 664 insertions(+), 2 deletions(-)
+== 9a9ca89 2026-12-04T15:01:25+00:00
+Auditoria de segurança (corrige queda do servidor do verificador e checagem de prefixo), relatório 06, grupos E/X do benchmark
+
+ ux-ui-optimization/.gitignore                      |   2 +
+ ux-ui-optimization/benchmarks/ablations/README.md  |  10 ++
+ .../benchmarks/harness/cases_ext.json              | 132 +++++++++++++++++++++
+ .../evals/functional/gastos-checks.cjs             |   7 +-
+ .../reports/06-melhorias-implementadas.md          |  25 ++++
+ .../reports/11-auditoria-seguranca.md              |  47 ++++++++
+ 6 files changed, 221 insertions(+), 2 deletions(-)
+== 0a7276a 2026-12-04T16:36:11+00:00
+Benchmark: trava de limite de uso, execução sequencial, correções do avaliador React, script de análise; registro de incidentes
+
+ ux-ui-optimization/PROGRESS.md                     |  22 +++--
+ ux-ui-optimization/benchmarks/graders/analyze.py   | 105 +++++++++++++++++++++
+ .../benchmarks/graders/grade_react.cjs             |  15 ++-
+ .../benchmarks/harness/fill_missing.sh             |  18 ++++
+ .../benchmarks/harness/run_activation.py           |   3 +
+ ux-ui-optimization/benchmarks/harness/run_bench.py |   6 +-
+ 6 files changed, 158 insertions(+), 11 deletions(-)
+== 2c9b2e2 2026-12-04T16:36:24+00:00
+Dados brutos do benchmark: execuções concluídas, inválidas por limite de uso (eventos comprimidos) e descartadas
+
+ .../benchmarks/results/activation.csv              |   81 +
+ .../benchmarks/results/activation.json             | 1169 ++++++
+ .../benchmarks/results/activation_valid_part1.json |  513 +++
+ ux-ui-optimization/benchmarks/results/summary.csv  |   40 +
+ ux-ui-optimization/benchmarks/results/summary.json |  542 +++
+ .../events.jsonl                                   |  438 +++
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   70 +
+ .../events.jsonl                                   |  402 +++
+ .../graded.json                                    |   75 +
+ .../judge.json                                     |   64 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   69 +
+ .../events.jsonl                                   |  545 +++
+ .../graded.json                                    |   75 +
+ .../judge.json                                     |   64 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   74 +
+ .../events.jsonl                                   | 3796 ++++++++++++++++++++
+ .../files/DESIGN.md                                |   33 +
+ .../files/app.js                                   |  295 ++
+ .../files/index.html                               |  201 ++
+ .../files/styles.css                               |  374 ++
+ .../graded.json                                    |   59 +
+ .../judge.json                                     |   39 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   80 +
+ .../events.jsonl                                   | 3095 ++++++++++++++++
+ .../files/app.js                                   |  316 ++
+ .../files/index.html                               |  148 +
+ .../files/styles.css                               |  346 ++
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   77 +
+ .../events.jsonl                                   | 1718 +++++++++
+ .../files/index.html                               |  260 ++
+ .../files/styles.css                               |  296 ++
+ .../graded.json                                    |   62 +
+ .../judge.json                                     |   39 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   71 +
+ .../events.jsonl                                   | 1926 ++++++++++
+ .../files/index.html                               |  248 ++
+ .../files/styles.css                               |  388 ++
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   73 +
+ .../events.jsonl                                   |  598 +++
+ .../files/gastos.html                              |  110 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   71 +
+ .../events.jsonl                                   |  376 ++
+ .../files/gastos.html                              |   83 +
+ .../graded.json                                    |   47 +
+ .../judge.json                                     |   19 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   70 +
+ .../events.jsonl                                   |  849 +++++
+ .../files/gastos.html                              |   97 +
+ .../graded.json                                    |   41 +
+ .../judge.json                                     |   19 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   74 +
+ .../events.jsonl                                   |  732 ++++
+ .../files/gastos.html                              |  108 +
+ .../graded.json                                    |   40 +
+ .../judge.json                                     |   19 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   73 +
+ .../events.jsonl                                   |  832 +++++
+ .../files/gastos.html                              |  114 +
+ .../graded.json                                    |   40 +
+ .../judge.json                                     |   19 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   74 +
+ .../events.jsonl                                   |  437 +++
+ .../files/gastos.html                              |  124 +
+ .../graded.json                                    |   26 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   70 +
+ .../events.jsonl                                   | 1032 ++++++
+ .../files/gastos.html                              |  127 +
+ .../graded.json                                    |   22 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   73 +
+ .../events.jsonl                                   | 1308 +++++++
+ .../files/gastos.html                              |  263 ++
+ .../graded.json                                    |   22 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   76 +
+ .../events.jsonl                                   | 1050 ++++++
+ .../files/gastos.html                              |  342 ++
+ .../graded.json                                    |   27 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   71 +
+ .../events.jsonl                                   | 1133 ++++++
+ .../files/gastos.html                              |  296 ++
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   71 +
+ .../events.jsonl                                   | 2064 +++++++++++
+ .../files/gastos.html                              |  375 ++
+ .../graded.json                                    |   25 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   76 +
+ .../events.jsonl                                   | 2289 ++++++++++++
+ .../files/gastos.html                              |  371 ++
+ .../graded.json                                    |   27 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   77 +
+ .../events.jsonl                                   | 1538 ++++++++
+ .../files/DESIGN.md                                |   97 +
+ .../adr/0001-painel-sinistros-monolito-modular.md  |   40 +
+ .../graded.json                                    |   14 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   76 +
+ .../events.jsonl                                   | 1706 +++++++++
+ .../files/DESIGN.md                                |  104 +
+ .../0001-painel-sinistros-estrutura-e-filtragem.md |  145 +
+ .../graded.json                                    |   14 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   75 +
+ .../events.jsonl                                   |  852 +++++
+ .../graded.json                                    |   14 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   72 +
+ .../events.jsonl                                   |  920 +++++
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   72 +
+ .../events.jsonl                                   |  711 ++++
+ .../files/CadastroCliente.tsx                      |  193 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   70 +
+ .../events.jsonl                                   |  865 +++++
+ .../files/CadastroCliente.tsx                      |  137 +
+ .../graded.json                                    |   22 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   74 +
+ .../events.jsonl                                   | 1205 +++++++
+ .../files/CadastroCliente.tsx                      |  153 +
+ .../graded.json                                    |   22 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   73 +
+ .../events.jsonl                                   |  970 +++++
+ .../files/CadastroCliente.tsx                      |  172 +
+ .../graded.json                                    |   16 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   75 +
+ .../events.jsonl.gz                                |  Bin 0 -> 26643 bytes
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   70 +
+ .../events.jsonl.gz                                |  Bin 0 -> 15379 bytes
+ .../events.jsonl.gz                                |  Bin 0 -> 4035 bytes
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4044 bytes
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4055 bytes
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4056 bytes
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4042 bytes
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4056 bytes
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4055 bytes
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4048 bytes
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4060 bytes
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4051 bytes
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4033 bytes
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4034 bytes
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 66263 bytes
+ .../files/index.html                               |  239 ++
+ .../files/styles.css                               |  400 +++
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   71 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4063 bytes
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4050 bytes
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4047 bytes
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4056 bytes
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 49779 bytes
+ .../files/index.html                               |  232 ++
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   71 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4031 bytes
+ .../files/gastos.html                              |   62 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4071 bytes
+ .../files/gastos.html                              |   62 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4042 bytes
+ .../files/gastos.html                              |   62 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4063 bytes
+ .../files/gastos.html                              |   62 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4050 bytes
+ .../files/gastos.html                              |   62 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4048 bytes
+ .../files/gastos.html                              |   62 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4052 bytes
+ .../files/gastos.html                              |   62 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4072 bytes
+ .../files/gastos.html                              |   62 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4065 bytes
+ .../files/gastos.html                              |   62 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4059 bytes
+ .../files/gastos.html                              |   62 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4036 bytes
+ .../files/gastos.html                              |   62 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4046 bytes
+ .../files/gastos.html                              |   62 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4039 bytes
+ .../files/gastos.html                              |   62 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4045 bytes
+ .../files/gastos.html                              |   62 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 117449 bytes
+ .../files/gastos.html                              |  302 ++
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   76 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4043 bytes
+ .../files/gastos.html                              |   62 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4045 bytes
+ .../files/gastos.html                              |   62 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4046 bytes
+ .../files/gastos.html                              |   62 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4063 bytes
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4037 bytes
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4036 bytes
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4057 bytes
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4052 bytes
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4061 bytes
+ .../files/CadastroCliente.tsx                      |   26 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4036 bytes
+ .../files/CadastroCliente.tsx                      |   26 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4053 bytes
+ .../files/CadastroCliente.tsx                      |   26 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4073 bytes
+ .../files/CadastroCliente.tsx                      |   26 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ .../events.jsonl.gz                                |  Bin 0 -> 4050 bytes
+ .../files/CadastroCliente.tsx                      |   26 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   38 +
+ 313 files changed, 51980 insertions(+)
+== e5ea1fa 2026-12-04T16:58:33+00:00
+Benchmark: execuções de reposição concluídas
+
+ .../events.jsonl                                   |  696 ++++
+ .../files/docs/adr/0001-monolito-modular.md        |   40 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   75 +
+ .../events.jsonl                                   |  683 ++++
+ .../files/docs/adr/0001-monolito-modular.md        |   36 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   75 +
+ .../events.jsonl                                   |  638 ++++
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   73 +
+ .../events.jsonl                                   | 1564 ++++++++
+ .../files/index.html                               |  199 +
+ .../files/styles.css                               |  327 ++
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   74 +
+ .../events.jsonl                                   | 1286 +++++++
+ .../files/index.html                               |  202 +
+ .../files/styles.css                               |  270 ++
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   72 +
+ .../events.jsonl                                   | 3575 ++++++++++++++++++
+ .../files/DESIGN.md                                |   67 +
+ .../files/app.js                                   |  140 +
+ .../files/index.html                               |  221 ++
+ .../files/styles.css                               |  400 ++
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   77 +
+ .../events.jsonl                                   | 3945 ++++++++++++++++++++
+ .../files/DESIGN.md                                |   51 +
+ .../files/index.html                               |  191 +
+ .../files/sinistro.js                              |  211 ++
+ .../files/styles.css                               |  348 ++
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   78 +
+ .../events.jsonl                                   |  700 ++++
+ .../files/gastos.html                              |  101 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   73 +
+ .../events.jsonl                                   |  403 ++
+ .../files/gastos.html                              |   94 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   71 +
+ .../events.jsonl                                   | 1689 +++++++++
+ .../files/gastos.html                              |  147 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   77 +
+ .../events.jsonl                                   | 1470 ++++++++
+ .../files/gastos.html                              |  191 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   77 +
+ .../events.jsonl                                   | 1231 ++++++
+ .../files/gastos.html                              |  194 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   76 +
+ 55 files changed, 22640 insertions(+)
+== d556362 2026-12-04T17:03:38+00:00
+Benchmark: últimas execuções de reposição (n=2 em todos os casos A/B/C)
+
+ .../events.jsonl                                   | 1498 ++++++++++++++++++++
+ .../files/gastos.html                              |  223 +++
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   77 +
+ .../events.jsonl                                   |  666 +++++++++
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   70 +
+ .../events.jsonl                                   |  609 ++++++++
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   70 +
+ .../events.jsonl                                   |  632 +++++++++
+ .../files/CadastroCliente.tsx                      |  136 ++
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   72 +
+ .../events.jsonl                                   | 1328 +++++++++++++++++
+ .../files/CadastroCliente.tsx                      |  152 ++
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   77 +
+ 18 files changed, 5790 insertions(+)
+== 5ace448 2026-12-04T17:18:53+00:00
+Pré-registro do holdout (2 casos + rubricas) antes da correção 2.0.1; resultados A/B/C avaliados (C abaixo de B em 3 casos)
+
+ ux-ui-optimization/benchmarks/graders/grade_all.py |   4 +-
+ ux-ui-optimization/benchmarks/graders/rubrics.json | 239 ++++++-
+ .../benchmarks/harness/cases_holdout.json          |  37 ++
+ .../benchmarks/results/analysis.json               | 697 ++++++++++++++++++++
+ ux-ui-optimization/benchmarks/results/summary.csv  |  67 +-
+ ux-ui-optimization/benchmarks/results/summary.json | 730 +++++++++++++++++++--
+ .../graded.json                                    |  75 +++
+ .../judge.json                                     |  64 ++
+ .../graded.json                                    |  75 +++
+ .../judge.json                                     |  64 ++
+ .../graded.json                                    |  75 +++
+ .../judge.json                                     |  64 ++
+ .../graded.json                                    |  75 +++
+ .../judge.json                                     |  64 ++
+ .../graded.json                                    |  59 ++
+ .../judge.json                                     |  39 ++
+ .../graded.json                                    |  62 ++
+ .../judge.json                                     |  39 ++
+ .../graded.json                                    |  61 ++
+ .../judge.json                                     |  39 ++
+ .../graded.json                                    |  59 ++
+ .../judge.json                                     |  39 ++
+ .../graded.json                                    |  61 ++
+ .../judge.json                                     |  39 ++
+ .../graded.json                                    |  59 ++
+ .../judge.json                                     |  39 ++
+ .../graded.json                                    |  40 ++
+ .../judge.json                                     |  19 +
+ .../graded.json                                    |  41 ++
+ .../judge.json                                     |  19 +
+ .../graded.json                                    |  41 ++
+ .../judge.json                                     |  19 +
+ .../graded.json                                    |  18 +-
+ .../judge.json                                     |  19 +
+ .../graded.json                                    |  38 ++
+ .../judge.json                                     |  19 +
+ .../graded.json                                    |  18 +-
+ .../judge.json                                     |  19 +
+ .../graded.json                                    |  38 ++
+ .../judge.json                                     |  19 +
+ .../graded.json                                    |  18 +-
+ .../judge.json                                     |  19 +
+ .../graded.json                                    |  18 +-
+ .../judge.json                                     |  19 +
+ .../graded.json                                    |  42 ++
+ .../judge.json                                     |  19 +
+ .../graded.json                                    |  42 ++
+ .../judge.json                                     |  19 +
+ .../graded.json                                    |  42 ++
+ .../judge.json                                     |  19 +
+ .../graded.json                                    |  18 +-
+ .../judge.json                                     |  19 +
+ .../graded.json                                    |  18 +-
+ .../judge.json                                     |  19 +
+ .../graded.json                                    |  55 ++
+ .../judge.json                                     |  44 ++
+ .../graded.json                                    |  55 ++
+ .../judge.json                                     |  44 ++
+ .../graded.json                                    |  43 +-
+ .../judge.json                                     |  44 ++
+ .../graded.json                                    |  43 +-
+ .../judge.json                                     |  44 ++
+ .../graded.json                                    |  43 +-
+ .../judge.json                                     |  44 ++
+ .../graded.json                                    |  55 ++
+ .../judge.json                                     |  44 ++
+ .../graded.json                                    |  38 ++
+ .../judge.json                                     |  19 +
+ .../graded.json                                    |  38 ++
+ .../judge.json                                     |  19 +
+ .../graded.json                                    |  38 ++
+ .../judge.json                                     |  19 +
+ .../graded.json                                    |  18 +-
+ .../judge.json                                     |  19 +
+ .../graded.json                                    |  18 +-
+ .../judge.json                                     |  19 +
+ .../graded.json                                    |  26 +-
+ .../judge.json                                     |  19 +
+ 78 files changed, 4351 insertions(+), 120 deletions(-)
+== ff5387c 2026-12-04T17:19:22+00:00
+2.0.1: entrega mínima por modo no SKILL.md (causa da regressão diagnosticada nos traces)
+
+ ux-ui-optimization/development/ux-ui-web-completo/CHANGELOG.md | 6 ++++++
+ ux-ui-optimization/development/ux-ui-web-completo/SKILL.md     | 8 +++++++-
+ 2 files changed, 13 insertions(+), 1 deletion(-)
+== 4aff79e 2026-12-04T17:19:58+00:00
+Relatório 07 (contexto e tokens), fase 2 do benchmark em andamento
+
+ .../benchmarks/harness/cases_ext.json              |   3 +-
+ .../benchmarks/harness/cases_holdout.json          |   5 +-
+ .../benchmarks/harness/run_phase2.sh               |   7 +
+ .../events.jsonl                                   | 494 +++++++++++++++++++++
+ .../meta.json                                      |  36 ++
+ .../metrics.json                                   |  70 +++
+ .../reports/07-otimizacao-contexto.md              |  38 ++
+ 7 files changed, 651 insertions(+), 2 deletions(-)
+== f1fc7cc 2026-12-04T18:03:34+00:00
+Benchmark fase 2: execuções concluídas até agora
+
+ .../events.jsonl                                   | 1040 ++++
+ .../files/docs/adr/0001-monolito-modular.md        |   36 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   75 +
+ .../events.jsonl                                   |  872 +++
+ .../files/docs/adr/0001-monolito-modular.md        |   35 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   78 +
+ .../events.jsonl                                   | 3751 +++++++++++++
+ .../files/DESIGN.md                                |   40 +
+ .../files/app.js                                   |  299 +
+ .../files/index.html                               |  194 +
+ .../files/preview-mobile.png                       |  Bin 0 -> 539429 bytes
+ .../files/styles.css                               |  250 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   84 +
+ .../events.jsonl                                   | 2286 ++++++++
+ .../files/index.html                               |  143 +
+ .../files/script.js                                |  376 ++
+ .../files/styles.css                               |  260 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   73 +
+ .../events.jsonl                                   | 2176 ++++++++
+ .../files/index.html                               |  155 +
+ .../files/script.js                                |  328 ++
+ .../files/styles.css                               |  257 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   73 +
+ .../events.jsonl                                   | 3463 ++++++++++++
+ .../files/DESIGN.md                                |   36 +
+ .../files/app.js                                   |  338 ++
+ .../files/index.html                               |  152 +
+ .../files/styles.css                               |  238 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   77 +
+ .../events.jsonl                                   | 3503 ++++++++++++
+ .../files/DESIGN.md                                |   51 +
+ .../files/checkout.js                              |  352 ++
+ .../files/index.html                               |  154 +
+ .../files/styles.css                               |  231 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   77 +
+ .../events.jsonl                                   | 5347 ++++++++++++++++++
+ .../files/DESIGN.md                                |   38 +
+ .../files/app.js                                   |  427 ++
+ .../files/capturas/cupom-anual-390.png             |  Bin 0 -> 167712 bytes
+ .../files/capturas/erros-390.png                   |  Bin 0 -> 204723 bytes
+ .../files/capturas/preenchido-1280.png             |  Bin 0 -> 182837 bytes
+ .../files/capturas/recusa-390.png                  |  Bin 0 -> 171483 bytes
+ .../files/capturas/sucesso-1280.png                |  Bin 0 -> 71884 bytes
+ .../files/checkout-core.js                         |  219 +
+ .../files/index.html                               |  179 +
+ .../files/styles.css                               |  251 +
+ .../files/tests/checkout-core.test.js              |  109 +
+ .../files/tests/e2e.cjs                            |  161 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   79 +
+ .../events.jsonl                                   | 5780 ++++++++++++++++++++
+ .../files/DESIGN.md                                |   39 +
+ .../files/capturas/2-erros-390.png                 |  Bin 0 -> 194655 bytes
+ .../files/capturas/3-cupom-1280.png                |  Bin 0 -> 230232 bytes
+ .../files/capturas/5-sucesso-1280.png              |  Bin 0 -> 105605 bytes
+ .../files/css/checkout.css                         |  244 +
+ .../files/index.html                               |  190 +
+ .../files/js/api-simulada.js                       |   85 +
+ .../files/js/checkout.js                           |  383 ++
+ .../files/js/regras.js                             |  219 +
+ .../files/tests/regras.test.js                     |   80 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   80 +
+ .../events.jsonl                                   |  490 ++
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   68 +
+ .../events.jsonl                                   |  858 +++
+ .../files/docs/adr/0001-monolito-modular.md        |   30 +
+ .../files/docs/adr/0002-multi-tenancy.md           |   29 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   73 +
+ .../events.jsonl                                   |  943 ++++
+ .../files/docs/adr/0001-monolito-modular.md        |   36 +
+ .../0002-multi-tenancy-banco-compartilhado-rls.md  |   33 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   73 +
+ .../events.jsonl                                   | 2274 ++++++++
+ .../files/docs/adr/0001-monolito-modular.md        |   27 +
+ .../adr/0002-tenancy-banco-compartilhado-rls.md    |   28 +
+ .../files/docs/arquitetura.md                      |  228 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   78 +
+ .../events.jsonl                                   | 1897 +++++++
+ .../files/docs/adr/0001-monolito-modular.md        |   20 +
+ .../adr/0002-tenancy-banco-compartilhado-rls.md    |   22 +
+ .../0003-integridade-prontuario-e-financeiro.md    |   21 +
+ .../files/docs/arquitetura.md                      |  222 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   74 +
+ 96 files changed, 43491 insertions(+)
+== 42efff5 2026-12-04T18:26:12+00:00
+Benchmark fase 2 completa (22 execuções); avaliação em andamento
+
+ .../graded.json                                    |   75 +
+ .../judge.json                                     |   64 +
+ .../graded.json                                    |   75 +
+ .../judge.json                                     |   64 +
+ .../graded.json                                    |   61 +
+ .../judge.json                                     |   39 +
+ .../events.jsonl                                   | 3826 ++++++++++++++++++++
+ .../files/DESIGN.md                                |   38 +
+ .../files/app.js                                   |  277 ++
+ .../files/erros.png                                |  Bin 0 -> 669320 bytes
+ .../files/index.html                               |  162 +
+ .../files/inicial.png                              |  Bin 0 -> 464313 bytes
+ .../files/styles.css                               |  292 ++
+ .../graded.json                                    |   61 +
+ .../judge.json                                     |   39 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   83 +
+ .../events.jsonl                                   | 1014 ++++++
+ .../files/gastos.html                              |  116 +
+ .../graded.json                                    |   38 +
+ .../judge.json                                     |   19 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   75 +
+ .../events.jsonl                                   | 1499 ++++++++
+ .../files/gastos.html                              |  229 ++
+ .../graded.json                                    |   40 +
+ .../judge.json                                     |   19 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   77 +
+ .../graded.json                                    |   59 +
+ .../judge.json                                     |   39 +
+ .../graded.json                                    |   61 +
+ .../judge.json                                     |   39 +
+ .../graded.json                                    |   61 +
+ .../judge.json                                     |   39 +
+ .../graded.json                                    |   59 +
+ .../judge.json                                     |   39 +
+ .../graded.json                                    |   61 +
+ .../judge.json                                     |   39 +
+ .../graded.json                                    |   61 +
+ .../judge.json                                     |   39 +
+ .../graded.json                                    |   70 +
+ .../judge.json                                     |   59 +
+ .../graded.json                                    |   70 +
+ .../judge.json                                     |   59 +
+ .../graded.json                                    |   70 +
+ .../judge.json                                     |   59 +
+ .../graded.json                                    |   70 +
+ .../judge.json                                     |   59 +
+ .../graded.json                                    |   70 +
+ .../judge.json                                     |   59 +
+ .../graded.json                                    |   70 +
+ .../judge.json                                     |   59 +
+ .../events.jsonl                                   | 2350 ++++++++++++
+ .../files/gastos.html                              |  385 ++
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   78 +
+ .../events.jsonl                                   | 2232 ++++++++++++
+ .../adr/0001-monolito-modular-painel-sinistros.md  |   28 +
+ .../files/docs/painel-sinistros.md                 |  279 ++
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   75 +
+ .../events.jsonl                                   | 1108 ++++++
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   73 +
+ .../events.jsonl                                   | 1179 ++++++
+ .../files/CadastroCliente.tsx                      |  162 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   75 +
+ 69 files changed, 17928 insertions(+)
+== 88e8d79 2026-12-04T18:35:04+00:00
+Fase 2 avaliada: holdout, C1 (2.0.1), concordância do juiz 92,7%; fase 3 (ativação, concorrentes, ablações) iniciada
+
+ ux-ui-optimization/benchmarks/graders/analyze.py   |   2 +-
+ .../benchmarks/harness/run_activation.py           |   9 +-
+ .../benchmarks/harness/run_phase3.sh               |   9 +
+ .../benchmarks/results/activation_partial.json     | 526 ++++++++++++++++++
+ .../benchmarks/results/analysis.json               | 588 +++++++++++++++++++-
+ .../benchmarks/results/judge_agreement.json        |  35 ++
+ ux-ui-optimization/benchmarks/results/summary.csv  |  22 +
+ ux-ui-optimization/benchmarks/results/summary.json | 594 +++++++++++++++++++++
+ .../graded.json                                    |  14 +-
+ .../judge_2.json                                   |  39 ++
+ .../graded.json                                    |  18 +-
+ .../judge_2.json                                   |  39 ++
+ .../graded.json                                    |  22 +-
+ .../judge_2.json                                   |  39 ++
+ .../graded.json                                    |  18 +-
+ .../judge_2.json                                   |  39 ++
+ .../graded.json                                    |  14 +-
+ .../judge_2.json                                   |  39 ++
+ .../graded.json                                    |  18 +-
+ .../judge_2.json                                   |  39 ++
+ .../graded.json                                    |  22 +-
+ .../judge_2.json                                   |  59 ++
+ .../graded.json                                    |  20 +-
+ .../judge_2.json                                   |  59 ++
+ .../graded.json                                    |  22 +-
+ .../judge_2.json                                   |  59 ++
+ .../graded.json                                    |  22 +-
+ .../judge_2.json                                   |  59 ++
+ .../graded.json                                    |  22 +-
+ .../judge_2.json                                   |  59 ++
+ .../graded.json                                    |  20 +-
+ .../judge_2.json                                   |  59 ++
+ .../graded.json                                    |  42 ++
+ .../judge.json                                     |  19 +
+ .../graded.json                                    |  55 ++
+ .../judge.json                                     |  44 ++
+ .../graded.json                                    |  55 ++
+ .../judge.json                                     |  44 ++
+ .../graded.json                                    |  38 ++
+ .../judge.json                                     |  19 +
+ 40 files changed, 2801 insertions(+), 120 deletions(-)
+== 18bcf0d 2026-12-04T18:35:26+00:00
+Relatório 08 (testes e validade dos avaliadores); resultados parciais da fase 3
+
+ .../benchmarks/results/activation_partial.json     | 17 ++++++++++
+ ux-ui-optimization/reports/08-resultados-testes.md | 36 ++++++++++++++++++++++
+ 2 files changed, 53 insertions(+)
+== eb8b891 2026-12-04T22:29:08+00:00
+Ativação: resultados parciais da retomada
+
+ .../benchmarks/results/activation_partial.json     | 30 ++++++++++++++++++++--
+ 1 file changed, 28 insertions(+), 2 deletions(-)
+== f4d19c6 2026-12-04T23:12:48+00:00
+Fase 3: ativação completa (80/80), concorrentes E2/E3, ablações X1/X2; avaliação em andamento
+
+ ux-ui-optimization/benchmarks/graders/analyze.py   |    2 +-
+ .../benchmarks/results/activation.csv              |   92 +-
+ .../benchmarks/results/activation.json             |  289 +-
+ .../benchmarks/results/activation_partial.json     |  645 ++++
+ .../events.jsonl                                   |  385 ++
+ .../graded.json                                    |   75 +
+ .../judge.json                                     |   64 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   71 +
+ .../events.jsonl                                   |  429 +++
+ .../graded.json                                    |   75 +
+ .../judge.json                                     |   64 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   71 +
+ .../events.jsonl                                   |  921 +++++
+ .../files/docs/adr/0001-monolito-modular.md        |   34 +
+ .../graded.json                                    |   75 +
+ .../judge.json                                     |   64 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   78 +
+ .../events.jsonl                                   |  643 ++++
+ .../graded.json                                    |   75 +
+ .../judge.json                                     |   64 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   75 +
+ .../events.jsonl                                   | 2921 ++++++++++++++
+ .../files/app.js                                   |  323 ++
+ .../files/index.html                               |  179 +
+ .../files/styles.css                               |  387 ++
+ .../graded.json                                    |   61 +
+ .../judge.json                                     |   39 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   80 +
+ .../events.jsonl                                   | 4046 ++++++++++++++++++++
+ .../files/capturas/2-erros.png                     |  Bin 0 -> 683913 bytes
+ .../files/capturas/3-preenchido.png                |  Bin 0 -> 495003 bytes
+ .../files/capturas/4-sucesso.png                   |  Bin 0 -> 89971 bytes
+ .../files/index.html                               |  206 +
+ .../files/script.js                                |  229 ++
+ .../files/styles.css                               |  445 +++
+ .../graded.json                                    |   59 +
+ .../judge.json                                     |   39 +
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   83 +
+ .../graded.json                                    |   14 +-
+ .../graded.json                                    |   18 +-
+ .../graded.json                                    |   22 +-
+ .../graded.json                                    |   18 +-
+ .../graded.json                                    |   14 +-
+ .../graded.json                                    |   18 +-
+ .../graded.json                                    |   22 +-
+ .../graded.json                                    |   20 +-
+ .../graded.json                                    |   22 +-
+ .../graded.json                                    |   22 +-
+ .../graded.json                                    |   22 +-
+ .../graded.json                                    |   20 +-
+ .../events.jsonl                                   |  939 +++++
+ .../files/gastos.html                              |  269 ++
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   72 +
+ .../events.jsonl                                   |  949 +++++
+ .../files/gastos.html                              |  267 ++
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   72 +
+ .../events.jsonl                                   | 2318 +++++++++++
+ .../files/gastos.html                              |  344 ++
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   76 +
+ .../events.jsonl                                   | 2323 +++++++++++
+ .../files/gastos.html                              |  345 ++
+ .../meta.json                                      |   36 +
+ .../metrics.json                                   |   79 +
+ 72 files changed, 21748 insertions(+), 285 deletions(-)
+== 1faf331 2026-12-04T23:21:45+00:00
+Relatórios 09 (benchmark comparativo) e 10 (ablação); análise final com E/X
+
+ .../benchmarks/results/analysis.json               | 360 ++++++++++++++++++++-
+ ux-ui-optimization/benchmarks/results/summary.csv  |  10 +
+ ux-ui-optimization/benchmarks/results/summary.json | 270 ++++++++++++++++
+ .../graded.json                                    |  43 +++
+ .../judge.json                                     |  19 ++
+ .../graded.json                                    |  42 +++
+ .../judge.json                                     |  19 ++
+ .../graded.json                                    |  43 +++
+ .../judge.json                                     |  19 ++
+ .../graded.json                                    |  40 +++
+ .../judge.json                                     |  19 ++
+ .../reports/09-benchmark-comparativo.md            |  85 +++++
+ ux-ui-optimization/reports/10-testes-ablacao.md    |  38 +++
+ 13 files changed, 1006 insertions(+), 1 deletion(-)
+== 5a23725 2026-12-04T23:24:24+00:00
+docs/REPRODUCAO.md; integridade do original verificada (38/38 SHA-256, zip OK)
+
+ ux-ui-optimization/docs/REPRODUCAO.md | 46 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+== a63e939 2026-12-04T23:30:48+00:00
+Corrige perda de dados no deferred-delete, parse de dinheiro, roteamento Rápido e auditoria a11y (revisão adversarial)
+
+ .../development/ux-ui-web-completo/SKILL.md        |  2 +-
+ .../assets/patterns/deferred-delete.mjs            | 40 +++++++++++++-----
+ .../ux-ui-web-completo/assets/patterns/money.mjs   | 12 +++---
+ .../scripts/a11y_static_audit.py                   |  4 ++
+ .../tests/deferred-delete.test.mjs                 | 48 ++++++++++++++++++++++
+ .../ux-ui-web-completo/tests/money.test.mjs        | 12 ++++++
+ .../ux-ui-web-completo/tests/test_scripts.py       |  7 ++++
+ 7 files changed, 108 insertions(+), 17 deletions(-)
+== 7d52268 2026-12-04T23:37:38+00:00
+Versão 2.0.2: relatórios corrigidos pela revisão adversarial, relatórios 12 e 13, pacote de release
+
+ ux-ui-optimization/PROGRESS.md                     |  40 ++--
+ ux-ui-optimization/benchmarks/context/context.json |  38 ++--
+ .../benchmarks/graders/judge_agreement.py          |  24 +++
+ .../benchmarks/results/activation.csv              | 162 +++++++-------
+ .../benchmarks/results/activation.json             | 240 ++++++++++++++-------
+ .../benchmarks/results/judge_agreement.json        |  70 +++---
+ .../development/ux-ui-web-completo/CHANGELOG.md    |  15 +-
+ .../development/ux-ui-web-completo/README.md       |  10 +-
+ .../releases/ux-ui-web-completo-2.0.2.zip          | Bin 0 -> 165204 bytes
+ .../releases/ux-ui-web-completo-2.0.2.zip.sha256   |   1 +
+ .../reports/03-matriz-comparativa.md               |   2 +-
+ .../reports/04-problemas-identificados.md          |  23 ++
+ .../reports/05-decisoes-arquiteturais.md           |   2 +-
+ .../reports/06-melhorias-implementadas.md          |  10 +-
+ .../reports/07-otimizacao-contexto.md              |  65 ++++--
+ ux-ui-optimization/reports/08-resultados-testes.md |  10 +-
+ .../reports/09-benchmark-comparativo.md            |  58 ++++-
+ ux-ui-optimization/reports/10-testes-ablacao.md    |  34 +--
+ .../reports/11-auditoria-seguranca.md              |   5 +-
+ ux-ui-optimization/reports/12-auditoria-final.md   |  82 +++++++
+ .../reports/13-relatorio-executivo.md              |  46 ++++
+ 21 files changed, 657 insertions(+), 280 deletions(-)

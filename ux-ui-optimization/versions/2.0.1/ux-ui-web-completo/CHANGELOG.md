@@ -1,0 +1,26 @@
+# Changelog
+
+## 2.0.1 — 2026-12-04
+### Corrigido (encontrado no benchmark)
+- A 2.0.0 ficou abaixo da 1.x em 3 de 7 casos porque os entregáveis obrigatórios (ADR, suposições, estados,
+  registro de decisões) estavam só nas referências, e o modelo às vezes não as lia (traces: `wc -l` e nenhuma
+  leitura). Adicionada "Entrega mínima" por modo no SKILL.md e instrução para ler a referência mapeada.
+
+## 2.0.0 — 2026-12-04
+Reestruturação completa a partir da 1.x (preservada em `ux-ui-optimization/original/`).
+
+### Corrigido (defeitos comprovados na 1.x)
+- Exclusão por índice com desfazer apagava o registro errado em exclusões consecutivas (perda de dados) e falhava em silêncio no último item. Agora: ids estáveis, exclusão lógica, lote com relógio único, fila serializada, expurgo por retenção. `assets/patterns/deferred-delete.mjs` + 11 testes.
+- Orientação de confirmar exclusão em `pagehide`/`keepalive` removida (não confiável).
+- `parseValor` aceitava "1.500" como 1,5, "1e3", "0xFF" e "12.34,56". Substituído por `parseMoney` com contrato explícito, centavos inteiros e 8 testes (inclui propriedade e mutação).
+- `verificar.py` saía 0 com falhas e quebrava no app original; substituído por `gastos-checks.cjs` (PASS/FAIL/ERROR/SKIP, níveis, saída 0/1/2, JSON).
+- Pausar o desfazer duas vezes encurtava o prazo; pausa agora é idempotente.
+
+### Removido (regras arbitrárias)
+5–8 mudanças, 4–6 cores, elemento-assinatura obrigatório, mobile-first sempre, só SVG, 150–300 ms universal, dois layouts obrigatórios, monólito modular padrão, limites de 500/300 linhas.
+
+### Adicionado
+- SKILL.md roteador: modos A/B/C combináveis, profundidade Rápido/Completo/Profundo por risco, registro, mapa de carregamento.
+- 27 referências modulares (WCAG 2.2 classificado em normativo/suficiente/recomendação, frameworks, arquitetura, multi-tenant, segurança, desempenho, pesquisa).
+- Scripts: `search_knowledge.py`, `contrast_check.py`, `a11y_static_audit.py`, `browser_audit.cjs`, `analyze_dependencies.py`, `validate_skill.py`; base `knowledge/` (67 entradas).
+- Templates PRODUCT, DESIGN, AUDIT, ADR, ARCHITECTURE. Avisos de terceiros e licenças.

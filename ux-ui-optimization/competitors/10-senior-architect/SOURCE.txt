@@ -1,0 +1,4 @@
+repo: https://github.com/alirezarezvani/claude-skills.git
+commit: 40b19f35dbeb989f87fae219f700cbc7af635a61
+path: engineering-team/skills/senior-architect
+obtido: git clone + checkout em 2026-12-04 (upstream/clone.sh)
