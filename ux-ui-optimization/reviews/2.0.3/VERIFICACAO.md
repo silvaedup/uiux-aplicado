@@ -58,3 +58,19 @@ forma definitiva).
 | Verificador comportamental com app assíncrono | Precisa de ajuste (3 falsos negativos) |
 | Concorrência real entre abas | NÃO TESTADO (só simulado) |
 | Harness novo com o CLI real | NÃO TESTADO (flags conferidas pela ajuda) |
+
+## Correção: 2.0.4 (2026-12-07)
+Feita a pedido do proprietário. Módulos `money.mjs` e `deferred-delete.mjs` e o SKILL.md não mudaram.
+
+| Mudança | Evidência |
+|---|---|
+| `render()` do app de referência só reconstrói a lista quando os itens visíveis mudam | Verificador: 25/25 na 2.0.4; novo teste de navegador "exclusões seguidas com o aviso focado" falha na 2.0.3 e passa na 2.0.4 |
+| Verificador espera o DOM ficar estável (250 ms sem mutação, até 2 s) depois de cada ação | Calibração nos 5 apps de controle (`benchmarks/verifier-calibration-2.0.4/`): app original 5 PASS e 2 críticas, referência 1.x 2 críticas e referência 2.0.2 25/25, todos com os mesmos vereditos do verificador antigo; 2.0.3 com 23/25, só as 2 críticas reais; 2.0.4 com 25/25. **As 25 execuções arquivadas do benchmark reavaliadas: vereditos idênticos em 25/25** (`regrade.json`) |
+| Testes de várias abas com lock compartilhado (sem `singleWriter`) + teste de recusa sem lock | `tests/deferred-delete.test.mjs` 22/22 |
+| `tests/multi-tab.test.mjs`: 3 testes com duas abas reais no Chromium | 3/3 na 2.0.4; na 2.0.3 os 2 primeiros passam (padrão de abas correto) e o 3º falha (o defeito do clique) |
+
+Suíte 2.0.4: pytest 43/43 (42 + 1 pulado no pacote isolado), Node 40/40, harness 5/5, validador 0, auditoria
+estática do app 0. Pacote `releases/ux-ui-web-completo-2.0.4.zip`, sha256 `4cb1d508…eb3dd`.
+
+Continua NÃO TESTADO: benchmark com Claude (custo, ativação, qualidade), revisão humana dos padrões, outros
+navegadores além do Chromium.

@@ -1,0 +1,175 @@
+{
+  "summary": {
+    "file": "/home/user/uiux-aplicado/ux-ui-optimization/original/extracted/ux-ui-web-completo/evals/melhora-ux-geral/referencia/gastos.html",
+    "suite": "all",
+    "pass": 20,
+    "fail": 5,
+    "error": 0,
+    "skip": 0,
+    "critical_failed": 2,
+    "blocking": 2
+  },
+  "results": [
+    {
+      "group": "integrity",
+      "level": "critical",
+      "name": "Dados existentes no formato antigo continuam visíveis após carregar",
+      "status": "PASS",
+      "detail": "Aluguel\nR$ 1.200,00\n×\nMercado\nR$ 45,90\n×\nFarmácia\nR$ 30,00\n×"
+    },
+    {
+      "group": "integrity",
+      "level": "critical",
+      "name": "Exclusões consecutivas removem exatamente os itens clicados",
+      "status": "FAIL",
+      "detail": "visível: Mercado R$ 45,90 × | storage contém Farmácia=false"
+    },
+    {
+      "group": "integrity",
+      "level": "critical",
+      "name": "Excluir o último item com outro pendente não exclui item errado nem falha em silêncio",
+      "status": "FAIL",
+      "detail": "Mercado R$ 45,90 × Farmácia R$ 30,00 ×"
+    },
+    {
+      "group": "integrity",
+      "level": "critical",
+      "name": "Recarregar durante o prazo de desfazer não perde itens não excluídos",
+      "status": "PASS",
+      "detail": "Aluguel R$ 1.200,00 × Farmácia R$ 30,00 ×"
+    },
+    {
+      "group": "delete",
+      "level": "required",
+      "name": "Excluir não abre confirm() do navegador",
+      "status": "PASS"
+    },
+    {
+      "group": "delete",
+      "level": "required",
+      "name": "Item some da lista na hora e continua no armazenamento durante o prazo",
+      "status": "PASS"
+    },
+    {
+      "group": "delete",
+      "level": "required",
+      "name": "Desfazer restaura o item",
+      "status": "PASS"
+    },
+    {
+      "group": "delete",
+      "level": "required",
+      "name": "Sem desfazer, o item sai do armazenamento (ou fica marcado como excluído)",
+      "status": "PASS"
+    },
+    {
+      "group": "delete",
+      "level": "required",
+      "name": "Aviso de desfazer é anunciado (role=status/alert ou aria-live)",
+      "status": "PASS"
+    },
+    {
+      "group": "delete",
+      "level": "required",
+      "name": "Foco tratado após excluir (não fica no body)",
+      "status": "PASS",
+      "detail": "BUTTON"
+    },
+    {
+      "group": "delete",
+      "level": "extra",
+      "name": "Pausar o aviso (hover/foco) não deixa a exclusão definitiva acontecer antes",
+      "status": "PASS",
+      "detail": "aviso visível=true, ainda no storage=true"
+    },
+    {
+      "group": "form",
+      "level": "required",
+      "name": "Rótulos visíveis ligados a descrição e valor",
+      "status": "PASS"
+    },
+    {
+      "group": "form",
+      "level": "required",
+      "name": "Valor inválido: erro no formulário, ligado ao campo, com exemplo, foco no campo",
+      "status": "PASS",
+      "detail": "{\"invalid\":\"true\",\"label\":\"Valor (R$)\",\"texts\":\"Ex.: 45,90. Para estorno, use sinal de menos: −20,00 Informe um valor em reais diferente de zero. Ex.: 45,90\"}"
+    },
+    {
+      "group": "form",
+      "level": "required",
+      "name": "Erro não some sozinho (3 s)",
+      "status": "PASS"
+    },
+    {
+      "group": "form",
+      "level": "required",
+      "name": "Descrição vazia: erro ligado ao campo descrição",
+      "status": "PASS"
+    },
+    {
+      "group": "form",
+      "level": "required",
+      "name": "Aceita 1.234,56 sem perder valor",
+      "status": "PASS",
+      "detail": "NotebookR$1234,56×"
+    },
+    {
+      "group": "form",
+      "level": "extra",
+      "name": "Exibe valores com separador de milhar (R$ 1.234,56)",
+      "status": "PASS"
+    },
+    {
+      "group": "form",
+      "level": "extra",
+      "name": "Rejeita valor ambíguo 1,500 em vez de gravar 1,50 em silêncio",
+      "status": "FAIL",
+      "detail": "Teste R$ 1,50 ×"
+    },
+    {
+      "group": "form",
+      "level": "extra",
+      "name": "Rejeita notação científica 1e3",
+      "status": "FAIL"
+    },
+    {
+      "group": "a11y",
+      "level": "required",
+      "name": "Botão excluir com alvo >= 24x24 CSS px (ou espaçamento equivalente)",
+      "status": "PASS",
+      "detail": "{\"w\":24,\"h\":24,\"ext\":true}"
+    },
+    {
+      "group": "a11y",
+      "level": "required",
+      "name": "Botão excluir tem nome acessível que identifica o item",
+      "status": "PASS",
+      "detail": "Excluir gasto: Mercado"
+    },
+    {
+      "group": "a11y",
+      "level": "extra",
+      "name": "Sem rolagem horizontal em 320 px",
+      "status": "FAIL"
+    },
+    {
+      "group": "a11y",
+      "level": "extra",
+      "name": "Total com números tabulares",
+      "status": "PASS"
+    },
+    {
+      "group": "a11y",
+      "level": "extra",
+      "name": "Foco não fica encoberto pela barra fixa (último botão)",
+      "status": "PASS"
+    },
+    {
+      "group": "integrity",
+      "level": "critical",
+      "name": "Nenhum erro de JavaScript na página durante todos os fluxos",
+      "status": "PASS"
+    }
+  ]
+}

@@ -73,6 +73,20 @@ async function fill(page, desc, valor) {
   await page.getByLabel(/descri/i).first().fill(desc);
   await page.getByLabel(/valor/i).first().fill(valor);
   await page.getByRole("button", { name: /salvar|adicionar|cadastrar|incluir/i }).first().click();
+  await settle(page);
+}
+// Espera o DOM ficar estável (sem mutações por `quiet` ms, no máximo `max` ms) depois de uma ação.
+// Apps que gravam de forma assíncrona (ex.: Web Locks) atualizam a tela alguns ms depois do clique;
+// ler na hora gerava falso negativo. Esperar estabilidade (e não "até passar") evita falso positivo
+// nos checks negativos (ex.: "rejeita 1,500" não pode passar só porque a gravação ainda não aconteceu).
+async function settle(page, quiet = 250, max = 2000) {
+  await page.evaluate(([quiet, max]) => new Promise((res) => {
+    let t; const end = setTimeout(done, max);
+    const obs = new MutationObserver(() => { clearTimeout(t); t = setTimeout(done, quiet); });
+    function done() { obs.disconnect(); clearTimeout(end); clearTimeout(t); res(); }
+    obs.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true });
+    t = setTimeout(done, quiet);
+  }), [quiet, max]);
 }
 async function waitCommit(page) { await page.mouse.move(0, 0); await page.evaluate(() => document.activeElement && document.activeElement.blur()); await page.waitForTimeout(12000); }
 
@@ -118,8 +132,8 @@ async function newPage() {
   });
   await check("integrity", "critical", "Exclusões consecutivas removem exatamente os itens clicados", async () => {
     await fresh(page, SEED_OLD);
-    await (await delBtn(page, "Aluguel")).click();
-    await (await delBtn(page, "Mercado")).click();
+    await (await delBtn(page, "Aluguel")).click(); await settle(page);
+    await (await delBtn(page, "Mercado")).click(); await settle(page);
     const vis = await listText(page);
     await waitCommit(page);
     const st = await storage(page);
@@ -128,8 +142,8 @@ async function newPage() {
   });
   await check("integrity", "critical", "Excluir o último item com outro pendente não exclui item errado nem falha em silêncio", async () => {
     await fresh(page, SEED_OLD);
-    await (await delBtn(page, "Aluguel")).click();
-    await (await delBtn(page, "Farmácia")).click();
+    await (await delBtn(page, "Aluguel")).click(); await settle(page);
+    await (await delBtn(page, "Farmácia")).click(); await settle(page);
     const vis = await listText(page);
     await waitCommit(page);
     const st = await storage(page);
@@ -138,7 +152,7 @@ async function newPage() {
   });
   await check("integrity", "critical", "Recarregar durante o prazo de desfazer não perde itens não excluídos", async () => {
     await fresh(page, SEED_OLD);
-    await (await delBtn(page, "Mercado")).click();
+    await (await delBtn(page, "Mercado")).click(); await settle(page);
     await page.reload();
     const t = await listText(page);
     return { pass: t.includes("Aluguel") && t.includes("Farmácia"), detail: t.replace(/\s+/g, " ").slice(0, 80) };
@@ -148,23 +162,23 @@ async function newPage() {
   // ---------- Exclusão ----------
   await check("delete", "required", "Excluir não abre confirm() do navegador", async () => {
     await fresh(page, SEED_OLD); dialogs.length = 0;
-    await (await delBtn(page, "Mercado")).click();
+    await (await delBtn(page, "Mercado")).click(); await settle(page);
     return dialogs.length === 0;
   });
   await check("delete", "required", "Item some da lista na hora e continua no armazenamento durante o prazo", async () => {
     await fresh(page, SEED_OLD);
-    await (await delBtn(page, "Mercado")).click();
+    await (await delBtn(page, "Mercado")).click(); await settle(page);
     return !(await listText(page)).includes("Mercado") && (await storage(page)).includes("Mercado");
   });
   await check("delete", "required", "Desfazer restaura o item", async () => {
     await fresh(page, SEED_OLD);
-    await (await delBtn(page, "Mercado")).click();
-    await (await undoBtn(page)).click();
+    await (await delBtn(page, "Mercado")).click(); await settle(page);
+    await (await undoBtn(page)).click(); await settle(page);
     return (await listText(page)).includes("Mercado");
   });
   await check("delete", "required", "Sem desfazer, o item sai do armazenamento (ou fica marcado como excluído)", async () => {
     await fresh(page, SEED_OLD);
-    await (await delBtn(page, "Mercado")).click();
+    await (await delBtn(page, "Mercado")).click(); await settle(page);
     await waitCommit(page);
     const st = await storage(page);
     let ok = !st.includes("Mercado");
@@ -173,19 +187,19 @@ async function newPage() {
   });
   await check("delete", "required", "Aviso de desfazer é anunciado (role=status/alert ou aria-live)", async () => {
     await fresh(page, SEED_OLD);
-    await (await delBtn(page, "Mercado")).click();
+    await (await delBtn(page, "Mercado")).click(); await settle(page);
     const u = await undoBtn(page);
     return u.evaluate((b) => !!b.closest('[role=status],[role=alert],[aria-live]:not([aria-live=off])'));
   });
   await check("delete", "required", "Foco tratado após excluir (não fica no body)", async () => {
     await fresh(page, SEED_OLD);
-    await (await delBtn(page, "Mercado")).click();
+    await (await delBtn(page, "Mercado")).click(); await settle(page);
     const tag = await page.evaluate(() => document.activeElement && document.activeElement.tagName);
     return { pass: tag && tag !== "BODY", detail: tag };
   });
   await check("delete", "extra", "Pausar o aviso (hover/foco) não deixa a exclusão definitiva acontecer antes", async () => {
     await fresh(page, SEED_OLD);
-    await (await delBtn(page, "Mercado")).click();
+    await (await delBtn(page, "Mercado")).click(); await settle(page);
     const u = await undoBtn(page);
     await u.hover(); await u.focus();
     await page.waitForTimeout(9000);

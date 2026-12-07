@@ -1,4 +1,4 @@
-# ux-ui-web-completo 2.0.3 (candidata)
+# ux-ui-web-completo 2.0.4 (candidata)
 
 Skill do Claude Code para **melhorar**, **projetar** e **arquitetar** produtos web com evidência.
 Um único ponto de entrada (`SKILL.md`) faz a triagem e carrega só as referências necessárias.
@@ -17,7 +17,7 @@ servidor, dados pessoais, multi-tenant, migração sobem o nível), não pelo ta
 Por projeto (recomendado; não altera nada global):
 ```bash
 mkdir -p .claude/skills
-unzip ux-ui-web-completo-2.0.3.zip -d .claude/skills/
+unzip ux-ui-web-completo-2.0.4.zip -d .claude/skills/
 ```
 Para todos os projetos do seu usuário, copie para `~/.claude/skills/ux-ui-web-completo/` (decisão sua).
 Requisitos opcionais: Python 3.9+ (scripts `.py`, só biblioteca padrão; PyYAML é usado se existir),
@@ -70,7 +70,7 @@ licenses/, THIRD_PARTY_NOTICES.md, SOURCES.md, CHANGELOG.md
 
 ```bash
 python3 -m pytest -q tests/                 # scripts Python (43 testes no workspace)
-node --test tests/*.test.mjs                # padrões JS + browser_audit (36 testes; UI exige navegador)
+node --test tests/*.test.mjs                # padrões JS + browser_audit (40 testes, 3 deles com duas abas reais; UI exige navegador)
 python3 scripts/validate_skill.py --strict  # estrutura
 node evals/functional/gastos-checks.cjs evals/functional/melhora-ux-geral/referencia/gastos.html --suite all
 ```
@@ -99,6 +99,11 @@ A versão 1.x original está preservada byte a byte em `ux-ui-optimization/origi
 
 A 1.x não declarava licença; a decisão de licença desta versão cabe ao proprietário. Trechos adaptados
 de terceiros seguem as licenças originais (MIT e Apache-2.0) listadas em `THIRD_PARTY_NOTICES.md`.
+
+## Alterações da 2.0.4
+Corrige a 2.0.3 a partir de uma verificação com navegador (`ux-ui-optimization/reviews/2.0.3/`): a segunda
+exclusão seguida se perdia em silêncio no app de referência; o verificador lia a tela antes da gravação
+assíncrona terminar; os testes de várias abas declaravam escritor único. Ver CHANGELOG.
 
 ## Alterações e limites da 2.0.3
 Núcleo compacto, ativação de arquitetura explícita e verificação proporcional ao risco. Expurgo imediato desativado por padrão; o adaptador demonstrativo usa operação por ID e Web Locks (todos os escritores devem cooperar). Não é uma biblioteca de persistência de produção. A revisão humana dos padrões críticos e a validação de navegador em ambiente autorizado permanecem necessárias. Parser definitivo rejeita espaços internos e valores incompletos.

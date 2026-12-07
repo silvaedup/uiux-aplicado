@@ -1,4 +1,13 @@
-# MANIFEST — workspace atualizado para 2.0.3 (candidata)
+# MANIFEST — workspace atualizado para 2.0.4 (candidata)
+
+**2026-12-07, 2.0.4:** corrige a 2.0.3 a partir da verificação com navegador (`reviews/2.0.3/VERIFICACAO.md`).
+Pacote `releases/ux-ui-web-completo-2.0.4.zip` (+ `.sha256`); snapshot `versions/2.0.4/`; calibração do
+verificador e reavaliação das execuções arquivadas em `benchmarks/verifier-calibration-2.0.4/`. A 2.0.3 foi
+importada sem alteração no commit anterior ao da correção e segue em `versions/2.0.3/`. `development/` = 2.0.4.
+Benchmark com Claude da 2.0.4: NÃO TESTADO.
+
+---
+
 
 Atualização de 2026-12-06, sobre o workspace recebido. Os dados antigos abaixo são históricos e não devem ser atribuídos à 2.0.3. Manifesto e SHA recebidos preservados em `docs/historico-recebido/`. Novo SHA256SUMS.txt abrange os arquivos da árvore atual, exceto ele próprio. O bundle Git recebido, no nível externo ao workspace, permanece inalterado.
 

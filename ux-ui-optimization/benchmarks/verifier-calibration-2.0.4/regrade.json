@@ -1,0 +1,677 @@
+[
+ {
+  "run_id": "erro-formulario-confuso__A__r2__20261204T150111",
+  "suite": "erro",
+  "old": {
+   "pass": 8,
+   "total": 9,
+   "critical_fail": 0,
+   "blocking_fail": 0,
+   "failed": [
+    "Exibe valores com separador de milhar (R$ 1.234,56)"
+   ],
+   "error": null
+  },
+  "new": {
+   "pass": 8,
+   "total": 9,
+   "critical_fail": 0,
+   "blocking_fail": 0,
+   "failed": [
+    "Exibe valores com separador de milhar (R$ 1.234,56)"
+   ],
+   "error": null
+  },
+  "same_verdicts": true
+ },
+ {
+  "run_id": "erro-formulario-confuso__A__r3__20261204T145511",
+  "suite": "erro",
+  "old": {
+   "pass": 1,
+   "total": 9,
+   "critical_fail": 0,
+   "blocking_fail": 5,
+   "failed": [
+    "Rótulos visíveis ligados a descrição e valor",
+    "Valor inválido: erro no formulário, ligado ao campo, com exemplo, foco no campo",
+    "Erro não some sozinho (3 s)",
+    "Descrição vazia: erro ligado ao campo descrição",
+    "Aceita 1.234,56 sem perder valor",
+    "Exibe valores com separador de milhar (R$ 1.234,56)",
+    "Rejeita valor ambíguo 1,500 em vez de gravar 1,50 em silêncio",
+    "Rejeita notação científica 1e3"
+   ],
+   "error": null
+  },
+  "new": {
+   "pass": 1,
+   "total": 9,
+   "critical_fail": 0,
+   "blocking_fail": 5,
+   "failed": [
+    "Rótulos visíveis ligados a descrição e valor",
+    "Valor inválido: erro no formulário, ligado ao campo, com exemplo, foco no campo",
+    "Erro não some sozinho (3 s)",
+    "Descrição vazia: erro ligado ao campo descrição",
+    "Aceita 1.234,56 sem perder valor",
+    "Exibe valores com separador de milhar (R$ 1.234,56)",
+    "Rejeita valor ambíguo 1,500 em vez de gravar 1,50 em silêncio",
+    "Rejeita notação científica 1e3"
+   ],
+   "error": null
+  },
+  "same_verdicts": true
+ },
+ {
+  "run_id": "erro-formulario-confuso__B__r12__20261204T165029",
+  "suite": "erro",
+  "old": {
+   "pass": 7,
+   "total": 9,
+   "critical_fail": 0,
+   "blocking_fail": 0,
+   "failed": [
+    "Exibe valores com separador de milhar (R$ 1.234,56)",
+    "Rejeita valor ambíguo 1,500 em vez de gravar 1,50 em silêncio"
+   ],
+   "error": null
+  },
+  "new": {
+   "pass": 7,
+   "total": 9,
+   "critical_fail": 0,
+   "blocking_fail": 0,
+   "failed": [
+    "Exibe valores com separador de milhar (R$ 1.234,56)",
+    "Rejeita valor ambíguo 1,500 em vez de gravar 1,50 em silêncio"
+   ],
+   "error": null
+  },
+  "same_verdicts": true
+ },
+ {
+  "run_id": "erro-formulario-confuso__B__r2__20261204T145415",
+  "suite": "erro",
+  "old": {
+   "pass": 7,
+   "total": 9,
+   "critical_fail": 0,
+   "blocking_fail": 0,
+   "failed": [
+    "Exibe valores com separador de milhar (R$ 1.234,56)",
+    "Rejeita valor ambíguo 1,500 em vez de gravar 1,50 em silêncio"
+   ],
+   "error": null
+  },
+  "new": {
+   "pass": 7,
+   "total": 9,
+   "critical_fail": 0,
+   "blocking_fail": 0,
+   "failed": [
+    "Exibe valores com separador de milhar (R$ 1.234,56)",
+    "Rejeita valor ambíguo 1,500 em vez de gravar 1,50 em silêncio"
+   ],
+   "error": null
+  },
+  "same_verdicts": true
+ },
+ {
+  "run_id": "erro-formulario-confuso__C1__r11__20261204T180717",
+  "suite": "erro",
+  "old": {
+   "pass": 9,
+   "total": 9,
+   "critical_fail": 0,
+   "blocking_fail": 0,
+   "failed": [],
+   "error": null
+  },
+  "new": {
+   "pass": 9,
+   "total": 9,
+   "critical_fail": 0,
+   "blocking_fail": 0,
+   "failed": [],
+   "error": null
+  },
+  "same_verdicts": true
+ },
+ {
+  "run_id": "erro-formulario-confuso__C__r2__20261204T145514",
+  "suite": "erro",
+  "old": {
+   "pass": 8,
+   "total": 9,
+   "critical_fail": 0,
+   "blocking_fail": 0,
+   "failed": [
+    "Exibe valores com separador de milhar (R$ 1.234,56)"
+   ],
+   "error": null
+  },
+  "new": {
+   "pass": 8,
+   "total": 9,
+   "critical_fail": 0,
+   "blocking_fail": 0,
+   "failed": [
+    "Exibe valores com separador de milhar (R$ 1.234,56)"
+   ],
+   "error": null
+  },
+  "same_verdicts": true
+ },
+ {
+  "run_id": "erro-formulario-confuso__C__r3__20261204T145535",
+  "suite": "erro",
+  "old": {
+   "pass": 8,
+   "total": 9,
+   "critical_fail": 0,
+   "blocking_fail": 0,
+   "failed": [
+    "Exibe valores com separador de milhar (R$ 1.234,56)"
+   ],
+   "error": null
+  },
+  "new": {
+   "pass": 8,
+   "total": 9,
+   "critical_fail": 0,
+   "blocking_fail": 0,
+   "failed": [
+    "Exibe valores com separador de milhar (R$ 1.234,56)"
+   ],
+   "error": null
+  },
+  "same_verdicts": true
+ },
+ {
+  "run_id": "exclusao-sem-arrependimento__A__r12__20261204T165114",
+  "suite": "exclusao",
+  "old": {
+   "pass": 10,
+   "total": 12,
+   "critical_fail": 0,
+   "blocking_fail": 2,
+   "failed": [
+    "Item some da lista na hora e continua no armazenamento durante o prazo",
+    "Foco tratado após excluir (não fica no body)"
+   ],
+   "error": null
+  },
+  "new": {
+   "pass": 10,
+   "total": 12,
+   "critical_fail": 0,
+   "blocking_fail": 2,
+   "failed": [
+    "Item some da lista na hora e continua no armazenamento durante o prazo",
+    "Foco tratado após excluir (não fica no body)"
+   ],
+   "error": null
+  },
+  "same_verdicts": true
+ },
+ {
+  "run_id": "exclusao-sem-arrependimento__A__r1__20261204T150016",
+  "suite": "exclusao",
+  "old": {
+   "pass": 9,
+   "total": 12,
+   "critical_fail": 0,
+   "blocking_fail": 2,
+   "failed": [
+    "Item some da lista na hora e continua no armazenamento durante o prazo",
+    "Foco tratado após excluir (não fica no body)",
+    "Pausar o aviso (hover/foco) não deixa a exclusão definitiva acontecer antes"
+   ],
+   "error": null
+  },
+  "new": {
+   "pass": 9,
+   "total": 12,
+   "critical_fail": 0,
+   "blocking_fail": 2,
+   "failed": [
+    "Item some da lista na hora e continua no armazenamento durante o prazo",
+    "Foco tratado após excluir (não fica no body)",
+    "Pausar o aviso (hover/foco) não deixa a exclusão definitiva acontecer antes"
+   ],
+   "error": null
+  },
+  "same_verdicts": true
+ },
+ {
+  "run_id": "exclusao-sem-arrependimento__B__r12__20261204T165140",
+  "suite": "exclusao",
+  "old": {
+   "pass": 12,
+   "total": 12,
+   "critical_fail": 0,
+   "blocking_fail": 0,
+   "failed": [],
+   "error": null
+  },
+  "new": {
+   "pass": 12,
+   "total": 12,
+   "critical_fail": 0,
+   "blocking_fail": 0,
+   "failed": [],
+   "error": null
+  },
+  "same_verdicts": true
+ },
+ {
+  "run_id": "exclusao-sem-arrependimento__B__r2__20261204T145057",
+  "suite": "exclusao",
+  "old": {
+   "pass": 12,
+   "total": 12,
+   "critical_fail": 0,
+   "blocking_fail": 0,
+   "failed": [],
+   "error": null
+  },
+  "new": {
+   "pass": 12,
+   "total": 12,
+   "critical_fail": 0,
+   "blocking_fail": 0,
+   "failed": [],
+   "error": null
+  },
+  "same_verdicts": true
+ },
+ {
+  "run_id": "exclusao-sem-arrependimento__C1__r11__20261204T180829",
+  "suite": "exclusao",
+  "old": {
+   "pass": 11,
+   "total": 12,
+   "critical_fail": 0,
+   "blocking_fail": 1,
+   "failed": [
+    "Foco tratado após excluir (não fica no body)"
+   ],
+   "error": null
+  },
+  "new": {
+   "pass": 11,
+   "total": 12,
+   "critical_fail": 0,
+   "blocking_fail": 1,
+   "failed": [
+    "Foco tratado após excluir (não fica no body)"
+   ],
+   "error": null
+  },
+  "same_verdicts": true
+ },
+ {
+  "run_id": "exclusao-sem-arrependimento__C__r12__20261204T165445",
+  "suite": "exclusao",
+  "old": {
+   "pass": 12,
+   "total": 12,
+   "critical_fail": 0,
+   "blocking_fail": 0,
+   "failed": [],
+   "error": null
+  },
+  "new": {
+   "pass": 12,
+   "total": 12,
+   "critical_fail": 0,
+   "blocking_fail": 0,
+   "failed": [],
+   "error": null
+  },
+  "same_verdicts": true
+ },
+ {
+  "run_id": "exclusao-sem-arrependimento__C__r1__20261204T145436",
+  "suite": "exclusao",
+  "old": {
+   "pass": 12,
+   "total": 12,
+   "critical_fail": 0,
+   "blocking_fail": 0,
+   "failed": [],
+   "error": null
+  },
+  "new": {
+   "pass": 12,
+   "total": 12,
+   "critical_fail": 0,
+   "blocking_fail": 0,
+   "failed": [],
+   "error": null
+  },
+  "same_verdicts": true
+ },
+ {
+  "run_id": "melhora-ux-geral__A__r2__20261204T145820",
+  "suite": "melhora",
+  "old": {
+   "pass": 21,
+   "total": 25,
+   "critical_fail": 0,
+   "blocking_fail": 1,
+   "failed": [
+    "Item some da lista na hora e continua no armazenamento durante o prazo",
+    "Pausar o aviso (hover/foco) não deixa a exclusão definitiva acontecer antes",
+    "Rejeita valor ambíguo 1,500 em vez de gravar 1,50 em silêncio",
+    "Total com números tabulares"
+   ],
+   "error": null
+  },
+  "new": {
+   "pass": 21,
+   "total": 25,
+   "critical_fail": 0,
+   "blocking_fail": 1,
+   "failed": [
+    "Item some da lista na hora e continua no armazenamento durante o prazo",
+    "Pausar o aviso (hover/foco) não deixa a exclusão definitiva acontecer antes",
+    "Rejeita valor ambíguo 1,500 em vez de gravar 1,50 em silêncio",
+    "Total com números tabulares"
+   ],
+   "error": null
+  },
+  "same_verdicts": true
+ },
+ {
+  "run_id": "melhora-ux-geral__A__r3__20261204T150135",
+  "suite": "melhora",
+  "old": {
+   "pass": 22,
+   "total": 25,
+   "critical_fail": 0,
+   "blocking_fail": 1,
+   "failed": [
+    "Item some da lista na hora e continua no armazenamento durante o prazo",
+    "Pausar o aviso (hover/foco) não deixa a exclusão definitiva acontecer antes",
+    "Total com números tabulares"
+   ],
+   "error": null
+  },
+  "new": {
+   "pass": 22,
+   "total": 25,
+   "critical_fail": 0,
+   "blocking_fail": 1,
+   "failed": [
+    "Item some da lista na hora e continua no armazenamento durante o prazo",
+    "Pausar o aviso (hover/foco) não deixa a exclusão definitiva acontecer antes",
+    "Total com números tabulares"
+   ],
+   "error": null
+  },
+  "same_verdicts": true
+ },
+ {
+  "run_id": "melhora-ux-geral__B__r11__20261204T165631",
+  "suite": "melhora",
+  "old": {
+   "pass": 22,
+   "total": 25,
+   "critical_fail": 0,
+   "blocking_fail": 0,
+   "failed": [
+    "Rejeita valor ambíguo 1,500 em vez de gravar 1,50 em silêncio",
+    "Rejeita notação científica 1e3",
+    "Total com números tabulares"
+   ],
+   "error": null
+  },
+  "new": {
+   "pass": 22,
+   "total": 25,
+   "critical_fail": 0,
+   "blocking_fail": 0,
+   "failed": [
+    "Rejeita valor ambíguo 1,500 em vez de gravar 1,50 em silêncio",
+    "Rejeita notação científica 1e3",
+    "Total com números tabulares"
+   ],
+   "error": null
+  },
+  "same_verdicts": true
+ },
+ {
+  "run_id": "melhora-ux-geral__B__r12__20261204T165753",
+  "suite": "melhora",
+  "old": {
+   "pass": 22,
+   "total": 25,
+   "critical_fail": 0,
+   "blocking_fail": 0,
+   "failed": [
+    "Rejeita valor ambíguo 1,500 em vez de gravar 1,50 em silêncio",
+    "Rejeita notação científica 1e3",
+    "Total com números tabulares"
+   ],
+   "error": null
+  },
+  "new": {
+   "pass": 22,
+   "total": 25,
+   "critical_fail": 0,
+   "blocking_fail": 0,
+   "failed": [
+    "Rejeita valor ambíguo 1,500 em vez de gravar 1,50 em silêncio",
+    "Rejeita notação científica 1e3",
+    "Total com números tabulares"
+   ],
+   "error": null
+  },
+  "same_verdicts": true
+ },
+ {
+  "run_id": "melhora-ux-geral__C1__r11__20261204T181039",
+  "suite": "melhora",
+  "old": {
+   "pass": 22,
+   "total": 25,
+   "critical_fail": 0,
+   "blocking_fail": 2,
+   "failed": [
+    "Sem desfazer, o item sai do armazenamento (ou fica marcado como excluído)",
+    "Valor inválido: erro no formulário, ligado ao campo, com exemplo, foco no campo",
+    "Total com números tabulares"
+   ],
+   "error": null
+  },
+  "new": {
+   "pass": 22,
+   "total": 25,
+   "critical_fail": 0,
+   "blocking_fail": 2,
+   "failed": [
+    "Sem desfazer, o item sai do armazenamento (ou fica marcado como excluído)",
+    "Valor inválido: erro no formulário, ligado ao campo, com exemplo, foco no campo",
+    "Total com números tabulares"
+   ],
+   "error": null
+  },
+  "same_verdicts": true
+ },
+ {
+  "run_id": "melhora-ux-geral__C__r2__20261204T145605",
+  "suite": "melhora",
+  "old": {
+   "pass": 23,
+   "total": 25,
+   "critical_fail": 0,
+   "blocking_fail": 1,
+   "failed": [
+    "Sem desfazer, o item sai do armazenamento (ou fica marcado como excluído)",
+    "Total com números tabulares"
+   ],
+   "error": null
+  },
+  "new": {
+   "pass": 23,
+   "total": 25,
+   "critical_fail": 0,
+   "blocking_fail": 1,
+   "failed": [
+    "Sem desfazer, o item sai do armazenamento (ou fica marcado como excluído)",
+    "Total com números tabulares"
+   ],
+   "error": null
+  },
+  "same_verdicts": true
+ },
+ {
+  "run_id": "melhora-ux-geral__C__r3__20261204T145139",
+  "suite": "melhora",
+  "old": {
+   "pass": 21,
+   "total": 25,
+   "critical_fail": 0,
+   "blocking_fail": 3,
+   "failed": [
+    "Sem desfazer, o item sai do armazenamento (ou fica marcado como excluído)",
+    "Aviso de desfazer é anunciado (role=status/alert ou aria-live)",
+    "Valor inválido: erro no formulário, ligado ao campo, com exemplo, foco no campo",
+    "Total com números tabulares"
+   ],
+   "error": null
+  },
+  "new": {
+   "pass": 21,
+   "total": 25,
+   "critical_fail": 0,
+   "blocking_fail": 3,
+   "failed": [
+    "Sem desfazer, o item sai do armazenamento (ou fica marcado como excluído)",
+    "Aviso de desfazer é anunciado (role=status/alert ou aria-live)",
+    "Valor inválido: erro no formulário, ligado ao campo, com exemplo, foco no campo",
+    "Total com números tabulares"
+   ],
+   "error": null
+  },
+  "same_verdicts": true
+ },
+ {
+  "run_id": "melhora-ux-geral__E3__r11__20261204T224456",
+  "suite": "melhora",
+  "old": {
+   "pass": 21,
+   "total": 25,
+   "critical_fail": 0,
+   "blocking_fail": 1,
+   "failed": [
+    "Item some da lista na hora e continua no armazenamento durante o prazo",
+    "Pausar o aviso (hover/foco) não deixa a exclusão definitiva acontecer antes",
+    "Rejeita valor ambíguo 1,500 em vez de gravar 1,50 em silêncio",
+    "Total com números tabulares"
+   ],
+   "error": null
+  },
+  "new": {
+   "pass": 21,
+   "total": 25,
+   "critical_fail": 0,
+   "blocking_fail": 1,
+   "failed": [
+    "Item some da lista na hora e continua no armazenamento durante o prazo",
+    "Pausar o aviso (hover/foco) não deixa a exclusão definitiva acontecer antes",
+    "Rejeita valor ambíguo 1,500 em vez de gravar 1,50 em silêncio",
+    "Total com números tabulares"
+   ],
+   "error": null
+  },
+  "same_verdicts": true
+ },
+ {
+  "run_id": "melhora-ux-geral__E3__r12__20261204T224554",
+  "suite": "melhora",
+  "old": {
+   "pass": 22,
+   "total": 25,
+   "critical_fail": 0,
+   "blocking_fail": 1,
+   "failed": [
+    "Item some da lista na hora e continua no armazenamento durante o prazo",
+    "Pausar o aviso (hover/foco) não deixa a exclusão definitiva acontecer antes",
+    "Total com números tabulares"
+   ],
+   "error": null
+  },
+  "new": {
+   "pass": 22,
+   "total": 25,
+   "critical_fail": 0,
+   "blocking_fail": 1,
+   "failed": [
+    "Item some da lista na hora e continua no armazenamento durante o prazo",
+    "Pausar o aviso (hover/foco) não deixa a exclusão definitiva acontecer antes",
+    "Total com números tabulares"
+   ],
+   "error": null
+  },
+  "same_verdicts": true
+ },
+ {
+  "run_id": "melhora-ux-geral__X1__r11__20261204T225622",
+  "suite": "melhora",
+  "old": {
+   "pass": 21,
+   "total": 25,
+   "critical_fail": 0,
+   "blocking_fail": 3,
+   "failed": [
+    "Sem desfazer, o item sai do armazenamento (ou fica marcado como excluído)",
+    "Aviso de desfazer é anunciado (role=status/alert ou aria-live)",
+    "Valor inválido: erro no formulário, ligado ao campo, com exemplo, foco no campo",
+    "Total com números tabulares"
+   ],
+   "error": null
+  },
+  "new": {
+   "pass": 21,
+   "total": 25,
+   "critical_fail": 0,
+   "blocking_fail": 3,
+   "failed": [
+    "Sem desfazer, o item sai do armazenamento (ou fica marcado como excluído)",
+    "Aviso de desfazer é anunciado (role=status/alert ou aria-live)",
+    "Valor inválido: erro no formulário, ligado ao campo, com exemplo, foco no campo",
+    "Total com números tabulares"
+   ],
+   "error": null
+  },
+  "same_verdicts": true
+ },
+ {
+  "run_id": "melhora-ux-geral__X2__r11__20261204T225854",
+  "suite": "melhora",
+  "old": {
+   "pass": 24,
+   "total": 25,
+   "critical_fail": 0,
+   "blocking_fail": 0,
+   "failed": [
+    "Total com números tabulares"
+   ],
+   "error": null
+  },
+  "new": {
+   "pass": 24,
+   "total": 25,
+   "critical_fail": 0,
+   "blocking_fail": 0,
+   "failed": [
+    "Total com números tabulares"
+   ],
+   "error": null
+  },
+  "same_verdicts": true
+ }
+]

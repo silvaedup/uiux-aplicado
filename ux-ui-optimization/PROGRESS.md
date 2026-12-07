@@ -67,3 +67,10 @@ Ponto seguro de retomada: commit mais recente do branch; tudo acima está versio
 - 43 pytest + 34 Node + 5 testes de harness aprovados. Duas verificações de navegador bloqueadas por política; nenhuma sessão Claude executada nesta revisão.
 - Novos harness, ablações geradas por mecanismo, hash por execução, plano sequencial e orçamento, protocolo de revisão independente e projeto real em `benchmarks/v203/`.
 - Relatório e limitações em `reports/14-release-2.0.3.md`. Manter como candidata; próximo ponto seguro: preparar VM de teste, revisão humana e piloto conforme protocolo. Histórico Git recebido permanece inalterado; a evolução 2.0.3 está no snapshot, diff e manifestos, não em commit do bundle anterior.
+
+## 2026-12-07 — 2.0.4 (correções da verificação da 2.0.3)
+- Workspace 2.0.3 importado como recebido (hashes conferidos; só bits de execução restaurados) e verificado com navegador: app de referência com 2 checagens críticas falhando (segunda exclusão perdida em silêncio) e 3 falsos negativos do verificador.
+- 2.0.4: render da lista corrigido; verificador espera estabilidade do DOM; testes de várias abas com lock compartilhado; teste com duas abas reais no Chromium.
+- Calibração do verificador: controles com os mesmos vereditos; 25/25 execuções arquivadas com vereditos idênticos.
+- Testes: pytest 43, Node 40, harness 5, validador 0; pacote instalado testado.
+- Próximo ponto seguro: revisão humana + piloto do protocolo `benchmarks/v203/PROTOCOLO.md` incluindo a 2.0.4 (requer autorização de cota).

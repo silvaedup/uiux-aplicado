@@ -453,6 +453,12 @@ function mostrarErro(form, campo, mensagem) {
 function render() {
   const ul = document.getElementById("lista");
   const visiveis = store.visible().filter(g => !dd.isPending(g.id));
+  // Só reconstrua a lista quando os itens visíveis mudarem. Pausar/retomar o aviso (foco, hover) também
+  // notifica mudança de estado; reconstruir nesse momento destruía o botão entre mousedown e mouseup e o
+  // clique na exclusão seguinte se perdia em silêncio (verificação independente da 2.0.3).
+  const chave = JSON.stringify(visiveis.map(g => [g.id, g.desc, g.cents]));
+  if (chave === render.ultima) return;
+  render.ultima = chave;
   ul.replaceChildren();
   if (!visiveis.length) {
     const li = document.createElement("li"); li.className = "vazio"; li.textContent = "Nenhum gasto ainda. Cadastre o primeiro acima."; ul.append(li);

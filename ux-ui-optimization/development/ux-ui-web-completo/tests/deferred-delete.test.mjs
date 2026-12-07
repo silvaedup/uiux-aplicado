@@ -193,22 +193,39 @@ test("softDelete lento que falha depois do prazo NÃO é expurgado (revisão #1)
   assert.ok(!log.some((l) => l.startsWith("purge:1")));
 });
 
-test("purgeExpired respeita a retenção: outra aba ainda consegue desfazer (revisão #2)", async () => {
+// Várias abas: cada aba tem sua própria instância de store; o navegador serializa as gravações pelo
+// mesmo nome de lock (Web Locks). Este mock reproduz isso: uma fila por nome, compartilhada entre as abas.
+function sharedLocks() {
+  const queues = new Map();
+  return { request: (name, fn) => { const q = (queues.get(name) || Promise.resolve()).then(fn); queues.set(name, q.catch(() => {})); return q; } };
+}
+
+test("várias abas com lock: expurgo de outra aba respeita a retenção e o desfazer funciona (revisão #2)", async () => {
   const mem = new Map(); const storage = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v) };
+  const locks = sharedLocks();
   let t = 1_000_000;
-  const aba1 = localStorageStore("g", { storage, singleWriter: true, now: () => t });
   storage.setItem("g", JSON.stringify([{ id: 1 }, { id: 2 }]));
+  const aba1 = localStorageStore("g", { storage, locks, now: () => t });
+  const aba2 = localStorageStore("g", { storage, locks, now: () => t + 1000, retentionMs: 7 * 864e5 });
   const dd = createDeferredDelete({ store: { ...aba1, purge: undefined }, windowMs: 6000 });
   await dd.remove([1]);
-  const aba2 = localStorageStore("g", { storage, singleWriter: true, now: () => t + 1000, retentionMs: 7 * 864e5 });
-  aba2.purgeExpired(); // carga da segunda aba
-  assert.equal(await dd.undo(), true);
-  assert.deepEqual(aba1.visible().map((i) => i.id), [1, 2], "o item desfeito precisa voltar");
+  // aba2 expurga e grava ao mesmo tempo que aba1 desfaz: o lock serializa, nada se perde
+  const [, desfeito] = await Promise.all([aba2.purgeExpired(), dd.undo(), aba2.mutate((rows) => [[...rows, { id: 3 }], null])]);
+  assert.equal(desfeito, true);
+  assert.deepEqual(aba1.visible().map((i) => i.id).sort(), [1, 2, 3], "o item desfeito volta e a gravação da outra aba fica");
   // depois da retenção, a lápide sai
   await dd.remove([2]);
-  const aba3 = localStorageStore("g", { storage, singleWriter: true, now: () => t + 8 * 864e5, retentionMs: 7 * 864e5 });
-  aba3.purgeExpired();
-  assert.deepEqual(aba3.all().map((i) => i.id), [1]);
+  const aba3 = localStorageStore("g", { storage, locks, now: () => t + 8 * 864e5, retentionMs: 7 * 864e5 });
+  await aba3.purgeExpired();
+  assert.deepEqual(aba3.all().map((i) => i.id).sort(), [1, 3]);
+});
+
+test("várias abas sem lock: gravação é recusada em vez de arriscar sobrescrita", () => {
+  const mem = new Map(); const storage = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v) };
+  storage.setItem("g", JSON.stringify([{ id: 1 }]));
+  const aba = localStorageStore("g", { storage, locks: null });
+  assert.throws(() => aba.softDelete([1], { operationId: "x" }), /Web Locks/);
+  assert.equal(storage.getItem("g"), JSON.stringify([{ id: 1 }]));
 });
 
 test("undo devolve false se o restore não encontrou nada (item já expurgado)", async () => {
@@ -253,10 +270,12 @@ test("falha de rede após commit não autoriza expurgo", async()=>{
 test("operação antiga não restaura tombstone de outra aba", async()=>{
   const mem=new Map();const storage={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v)};
   storage.setItem("g",JSON.stringify([{id:"a"}]));
-  const s=localStorageStore("g",{storage,singleWriter:true,now:()=>1});
+  const locks=sharedLocks();
+  const s=localStorageStore("g",{storage,locks,now:()=>1});
+  const outra=localStorageStore("g",{storage,locks,now:()=>2}); // outra aba, instância própria
   const dd=createDeferredDelete({store:s,clock:fakeClock(),newOperationId:()=>"old"});
   await dd.remove(["a"]);
-  await s.restore(["a"],{operationId:"old"});await s.softDelete(["a"],{operationId:"new"});
+  await outra.restore(["a"],{operationId:"old"});await outra.softDelete(["a"],{operationId:"new"});
   assert.equal(await dd.undo(),false);assert.equal(s.visible().length,0);assert.equal(s.all()[0].deleteOperationId,"new");
 });
 test("lock serializa todos os escritores cooperativos e protege contra armazenamento corrompido", async()=>{

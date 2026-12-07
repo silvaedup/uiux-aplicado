@@ -1,0 +1,27 @@
+PASS  critical Dados existentes no formato antigo continuam visíveis após carregar
+FAIL  critical Exclusões consecutivas removem exatamente os itens clicados  ← visível: Mercado R$ 45,90 × | storage contém Farmácia=false
+FAIL  critical Excluir o último item com outro pendente não exclui item errado nem falha em silêncio  ← Mercado R$ 45,90 × Farmácia R$ 30,00 ×
+PASS  critical Recarregar durante o prazo de desfazer não perde itens não excluídos
+PASS  required Excluir não abre confirm() do navegador
+PASS  required Item some da lista na hora e continua no armazenamento durante o prazo
+PASS  required Desfazer restaura o item
+PASS  required Sem desfazer, o item sai do armazenamento (ou fica marcado como excluído)
+PASS  required Aviso de desfazer é anunciado (role=status/alert ou aria-live)
+PASS  required Foco tratado após excluir (não fica no body)
+PASS  extra    Pausar o aviso (hover/foco) não deixa a exclusão definitiva acontecer antes
+PASS  required Rótulos visíveis ligados a descrição e valor
+PASS  required Valor inválido: erro no formulário, ligado ao campo, com exemplo, foco no campo
+PASS  required Erro não some sozinho (3 s)
+PASS  required Descrição vazia: erro ligado ao campo descrição
+PASS  required Aceita 1.234,56 sem perder valor
+PASS  extra    Exibe valores com separador de milhar (R$ 1.234,56)
+FAIL  extra    Rejeita valor ambíguo 1,500 em vez de gravar 1,50 em silêncio  ← Teste R$ 1,50 ×
+FAIL  extra    Rejeita notação científica 1e3
+PASS  required Botão excluir com alvo >= 24x24 CSS px (ou espaçamento equivalente)
+PASS  required Botão excluir tem nome acessível que identifica o item
+FAIL  extra    Sem rolagem horizontal em 320 px
+PASS  extra    Total com números tabulares
+PASS  extra    Foco não fica encoberto pela barra fixa (último botão)
+PASS  critical Nenhum erro de JavaScript na página durante todos os fluxos
+
+PASS 20 · FAIL 5 · ERROR 0 · SKIP 0 · bloqueantes 2 (críticos 2)

@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.0.4 — 2026-12-06 (candidata)
+Correções da verificação independente da 2.0.3 com navegador (`reviews/2.0.3/VERIFICACAO.md` no workspace).
+- **App de referência:** a segunda exclusão seguida era perdida em silêncio. O foco no aviso pausava/retomava o
+  prazo e a lista era reconstruída entre `mousedown` e `mouseup`, destruindo o botão clicado. `render()` agora só
+  reconstrói a lista quando os itens visíveis mudam. Verificador: 2 checagens críticas voltam a passar.
+- **Verificador (`gastos-checks.cjs`):** depois de cada ação, espera o DOM ficar estável (250 ms sem mutação, até
+  2 s) antes de ler. Lia na hora e reprovava apps com gravação assíncrona (3 falsos negativos na 2.0.3).
+  Espera por estabilidade, não "até passar", para não aprovar checks negativos antes da gravação.
+  Recalibrado nos 5 apps de controle (`benchmarks/verifier-calibration-2.0.4/`).
+- **Testes de várias abas:** os 2 testes que simulavam abas usavam `singleWriter: true`, o que anulava o cenário.
+  Agora cada aba tem sua instância com lock compartilhado; novo teste de recusa sem lock; novo
+  `tests/multi-tab.test.mjs` com duas abas reais no Chromium (exclusão + cadastro simultâneos, desfazer,
+  exclusões simultâneas, exclusões seguidas com aviso focado). O 3º teste falha na 2.0.3 e passa na 2.0.4.
+- Módulos `money.mjs` e `deferred-delete.mjs` e o SKILL.md: sem mudança em relação à 2.0.3.
+
 ## 2.0.3 — 2026-12-06 (candidata)
 - Núcleo e descrição compactados, roteamento de backend explícito, auditoria proporcional ao risco. Entregáveis mínimos preservados.
 - Parser: espaços internos e fração incompleta rejeitados; formatação exata até MAX_SAFE_INTEGER de centavos; validação de cada parcela.
