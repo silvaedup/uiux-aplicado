@@ -5,3 +5,4 @@ __pycache__/
 node_modules/
 benchmarks/runs/**/workdir/
 releases/ux-ui-optimization-workspace-completo.zip*
+releases/partes/
